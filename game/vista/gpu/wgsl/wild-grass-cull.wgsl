@@ -7,10 +7,12 @@ struct Arg{n:u32,k:atomic<u32>,f:u32,b:u32,i:u32}
 @bind var tGust:texture_2d<f32>;
 @bind var tGrows:texture_2d<f32>;
 @bind var tPlan:texture_2d<f32>;
+@bind var tTrod:texture_2d<f32>;
 @bindU var tLand:texture_2d<f32>;
 fn land(q:vec2i)->vec2f{return textureLoad(tLand,q,0).rg;}
 @compute @workgroup_size(8,8) fn main(@builtin(global_invocation_id) id:vec3u){let n=u32(Lw.o.z);if(id.x>=n||id.y>=n){return;}let c=vec2i(Lw.o.xy)+vec2i(id.xy);let own=stir((u32(c.x+40000)*73856093u)^(u32(c.y+40000)*19349663u));
- var p=(vec2f(c)+.5+(vec2f(die(own),die(own+1u))-.5)*.95)*Lw.r.y;let d=distance(p,Lw.h.xy);if(d>Lw.r.x){return;}let u=(p-Lw.m.xy)*Lw.m.zw;if(any(u<vec2f(0.))||any(u>vec2f(1.))){return;}let g=textureSampleLevel(tGrows,sCla,u,0.);
+ var p=(vec2f(c)+.5+(vec2f(die(own),die(own+1u))-.5)*.95)*Lw.r.y;let d=distance(p,Lw.h.xy);if(d>Lw.r.x){return;}let u=(p-Lw.m.xy)*Lw.m.zw;if(any(u<vec2f(0.))||any(u>vec2f(1.))){return;}var g=textureSampleLevel(tGrows,sCla,u,0.);
+ /* who walks there (js/wild/dress/trodden.js): none on their paths, bitten short beside them, and straw where nothing goes */{let v=(p-Lw.t.xy)*Lw.t.zw;if(all(v>vec2f(0.))&&all(v<vec2f(1.))){let t=textureSampleLevel(tTrod,sCla,v,0.);var high=sat(t.b*1.15-.5*(die(own+31u)-.3)*(1.-t.b));/* and round what they have dropped nobody bites: rank tufts all over the short turf */let rank=textureSampleLevel(tGust,sRep,p*.137+.21,0.).b*.62+textureSampleLevel(tGust,sRep,p*.049+.7,0.).g*.38;high=max(high,.70*smoothstep(.555,.63,rank)*(1.-t.a*.9)*(1.-smoothstep(.1,.4,t.r)));g.r=mix(g.r,.98,high)*(1.-smoothstep(.34,.62,t.r+(die(own+33u)-.5)*.25))*(1.-smoothstep(.15,.5,t.g));g.g=mix(mix(g.g,.10,t.a*.8),.70,high);g.b=mix(g.b*(1.-.5*t.a),.88,high);}}
  let broad=textureSampleLevel(tGust,sRep,p*.043,0.).rgb;let fine=textureSampleLevel(tGust,sRep,p*.21+.4,0.).rg;
  /* the way and the river out of the plan's picture of distances: 16 to the metre, .502 the edge */let P0=p+vec2f(Lw.o.w,Lw.q.x);let edge=margin(tGust,P0);let plan=textureSampleLevel(tPlan,sCla,P0/(2.*Lw.q.y)+.5,0.);let way=(plan.r-.502)*16.+edge.x-edge.y*1.35+.42;let bed=(plan.g-.502)*16.;/* earth that was torn up: none in it, and only tufts at its edge */let torn=(plan.a-.502)*16.+edge.x-edge.y*1.1+.3;
  let x=d/Lw.r.x;let k=mix(1.,.15,pow(smoothstep(.08,.95,x),.7));var thick=g.r*Lw.r.w*mix(.55,1.25,smoothstep(.25,.70,broad.r*.6+fine.y*.4));thick=min(thick*1.5,1.);thick*=max(smoothstep(.10,-.45,way),.07*step(.5,fine.y))*smoothstep(.1,-.5,bed)*smoothstep(.15,-.55,torn);let size=clamp((thick*k-die(own+2u))*7.,0.,1.)*smoothstep(1.,.86,x);if(size<=.02){return;}
