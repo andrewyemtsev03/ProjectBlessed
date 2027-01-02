@@ -49,3 +49,8 @@ They are a plain swap of `game/vista/assets/steps/frieze.glb` (nodes `haul`, `do
 
 `rafts.py <works> <plain> raft_decking|raft_bed|great_raft_far` on top of `cove.py`. The two go through `works.mjs`; the far one through `far.mjs <works> great_raft_far 12000`, which writes every part's own colour into its corners and makes it one piece with one small picture. `raft_decking` and `raft_bed` stand at size 1 where the stand-in `raft` stood at .72 and .68.
 `great_raft_far` is a file of its own with the corners of `great_raft`. Whoever draws it changes one for the other by distance (35 m and more).
+
+## The reeds of the Slow Water
+
+`reeds.py <folder>` (numpy only) then `reeds.mjs <folder>`: ten clumps and their `_far`. Every stem, leaf and head is geometry; a whole reed is one connected piece, so the world's list maker (`tools/vista/world/kit.mjs`) leaves out whole reeds with the distance. The material says MASK, the game's word for leaves (both sides, light through them, `sway`), but its picture has no hole in it.
+`game/vista/assets/world/green/reeds.js` is how they are placed: `bed(box,ask,{on:{level}})` and `bank(line,ask,{on:{level}})`, where `ask(x,z)` gives the height wanted there.

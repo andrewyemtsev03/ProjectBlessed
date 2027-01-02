@@ -10,6 +10,7 @@ export const HELD=new Set([
  'town-squeak',     //   the iron of signs: two fragments, very quiet. She may leave them out for good
  'fordcrabs',       // fordcrab-own-snd.js is their borrowed voice until this goes
  'ape-arms',        // ape-own-snd.js: their arms through the air (ape-arm, ape-arms); without it a club's, as before
+ 'hermit',          // hermit-own-snd.js: the Hermit is his borrowed self (hermit-snd.js) until this goes
 ]);
 if(/[?&]unheard=1\b/.test(globalThis.location?.search||''))HELD.clear();
 export const held=n=>HELD.has(n);
