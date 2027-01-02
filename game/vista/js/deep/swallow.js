@@ -1,0 +1,24 @@
+/* THE SWALLOW in plain grey: the first stretch of the Black Breath, from under the rock of the Last Step down to where the Glass Throat will begin (design/world/deep/BUILD.md, stretch 9; its points: stretches.json, swallow). A spiral round a black hole, steps first, then black glass in folds with the first five ribs. No wave yet: that is js/deep/wave.js of the trial.
+   A STRETCH is what js/wild/under.js says it is: make({land,door}) => {id,root,ground,closed,under,light,lamps,yaw}. Everything in the numbers of the page */
+import * as THREE from 'three';import {way,cl,ss,rnd} from './pipe.js';import {MAT,net,box} from './shapes.js';
+/* metres of the plan, and how high. The sheet's first point lies in the middle of the hole; he comes in beside it, so the line sets out from the door instead */
+const LINE=[[-1650,1334,-3.5],[-1656,1352,-6.3],[-1640,1368,-10],[-1610,1372,-14.8],[-1575,1366,-19],[-1569,1365,-19]],RIBS=[[-1640,1368],[-1625,1371],[-1610,1372],[-1592,1370],[-1575,1366]],DRAIN=[-1630,1351],DEEP=-20;
+export async function make({land,door}){const here=([x,z])=>land.here(x,z),[x,z]=door.at,[a,b]=door.dir,out=(t)=>[...here([x+a*t,z+b*t]),door.y],W=way({points:[out(-6),out(0),out(2.6),...LINE.map(([x,z,y])=>[...here([x,z]),y])],ribs:RIBS.map(here),
+  /* as wide as the door, then seven metres */half:s=>door.half+(3.5-door.half)*ss(8.6,15,s),stairs:[8.9,25.5],
+  /* only where its left side lies up the screen (the eye looks south-east), and not before the hole in the middle of the spiral is behind him */wall:s=>{const p=W0.at(s);return ss(.25,.7,(-p.dz+p.dx)*Math.SQRT1_2)*ss(FIRST-3,FIRST+6,s)}}),W0=W,FIRST=W.ribs[0],IN=6,END=W.length-3;
+ const root=new THREE.Group();root.name='the Swallow, grey';const add=m=>{root.add(m);return m},H=4;/* not before the door: what lies there is the door's own slab */for(let i=0;i<H;i++)add(W.mesh(IN+2.2+(W.length-IN-1.9)*i/H,IN+2.2+(W.length-IN-1.9)*(i+1)/H,MAT.glass)).name='way';
+ /* the hole in the middle: from the inner kerb of the way down into the black. Where no way runs (toward the eye's far side, east) one end goes over into the other */
+ {const [cx,cz]=here(DRAIN),n=72,ring=Array(n).fill(null);for(let s=IN+10;s<W.length-22;s+=.4){const p=W.at(s),e=-(W.half(s)+1.0),X=p.x-p.dz*e-cx,Z=p.z+p.dx*e-cz,r=Math.hypot(X,Z),i=Math.round(Math.atan2(Z,X)/(2*Math.PI)*n+n)%n;if(r>7&&r<24&&(!ring[i]||r<ring[i][0]))ring[i]=[r,W.floor(s)-.9]}
+  const known=ring.map((q,i)=>q?i:-1).filter(i=>i>=0);for(let i=0;i<n;i++)if(!ring[i]){let p=i,q=i;while(!known.includes((p+n)%n))p--;while(!known.includes(q%n))q++;const A=ring[(p+n)%n],B=ring[q%n],t=ss(0,1,(i-p)/(q-p));ring[i]=[A[0]+(B[0]-A[0])*t,A[1]+(B[1]-A[1])*t,1]}
+  const g=net(n,14,(v,w)=>{const i=Math.round(v*n)%n,[r,y]=ring[i],A=i/n*2*Math.PI,k=w,R=r+(6.4-r)*k,Y=y+(DEEP-4-y)*Math.pow(k,2.2)*(1)+.25*Math.sin(A*5+k*7)*k*(1-k);return[cx+Math.cos(A)*R,Y,cz+Math.sin(A)*R,.05+.035*(1-k)+.015*rnd(i,Math.round(k*14))]});let up=0;const N=g.attributes.normal;for(let i=0;i<N.count;i++)up+=N.getY(i);if(up<0){const I=g.index.array;for(let i=0;i<I.length;i+=3)[I[i],I[i+1]]=[I[i+1],I[i]];g.computeVertexNormals()}add(new THREE.Mesh(g,MAT.glass)).name='the drain'}
+ /* where this piece ends: fallen stones, lower than he is. The Glass Throat goes on here */{const p=W.at(W.length-.9);for(let i=0;i<8;i++){const u=-3.9+i*1.1,h=.55+.35*rnd(i,4);box(root,MAT.dark,1.1,h*2,.9,p.x-p.dz*u,p.y,p.z+p.dx*u,Math.atan2(p.dx,p.dz)+rnd(i,1)*.9)}}
+ const mouth=here([-1631.6,1330.8]),[dx,dz]=here(DRAIN),rib=W.at(FIRST),end=W.at(W.length-8),deepest=s=>cl((s-IN-4)/12);
+ return{id:'swallow',root,way:W,yaw:225,
+  ground(x,z){const q=W.near(x,z);return q?W.floor(q.s):-60},
+  // pad: how wide who asks is. Behind the door (s less than IN) he is above again before he could be stopped
+  closed(x,z,pad=.24){const q=W.near(x,z);return!q||Math.abs(q.u)>W.half(q.s)-pad+.1||q.s>END-pad?'the edge':q.s<IN-3?'the door':null},
+  under:()=>'rock',hue:[.030,.032,.036],
+  /* the light of the place where he stands. day: what still falls in by the mouth, gone after twelve steps; fill: where no lamp reaches; belt: the lamp he carries, as the trial has it */
+  light(p){const q=W.near(p.x,p.z),k=deepest(q?q.s:0),day=1-k;return{day:[.20*day,.27*day,.36*day],fill:[.0060,.0078,.0100],exp:.85+.35*k,fog:.0012,belt:{color:[1,.52,.24],power:1+13*k,radius:.08,range:3.4+4.6*k}}},
+  lamps:[/* daylight down the mouth, beside the door */{pos:[mouth[0]-.6,6.5,mouth[1]-1],color:[.80,.91,1],power:190,radius:.8,range:17},/* what shines up out of the drain */{pos:[dx,-9,dz],color:[.30,.72,1],power:60,radius:1.2,range:24},
+   /* and the first rib and the last, which are to be seen from afar */{pos:[rib.x,rib.y+5.5,rib.z],color:[.45,.78,1],power:26,radius:.6,range:13},{pos:[end.x,end.y+6,end.z],color:[.45,.78,1],power:26,radius:.6,range:13}]}}

@@ -3882,3 +3882,140 @@ Failed already, not here again: fs_133487 (a voice, steps), fs_763521 (music); j
 |---|---|---|---|---|
 | `01-dunes-1.wav` | FIRST CHOICE: wind over dry sand, the grains to be heard above 2 kHz, even | 1 to 21 s, 20 s | [Desert sand - Dune atmosphere](https://freesound.org/s/825860/), Vrymaa | `fs_825860` |
 | `02-dunes-2.wav` | the same place: four gusts, 13 s apart, each comes and goes; it was cleaned, some of the quiet places sound washed | 66 to 119 s, 53 s | [Desert sand - Dune atmosphere](https://freesound.org/s/825860/), Vrymaa | `fs_825860` |
+
+## slow-reeds-wind
+
+The Slow Water, the marsh track between lanes of still water and straw-coloured reeds: wind in tall dry reeds, all round him
+
+Heard as: nothing yet  
+Wanted: a dry hiss that moves through the stand in waves, with pauses; never rain, no leaves, no sea  
+Failed already, not here again: fs_361915 (a hum at 141 Hz, hardly any reed), fs_169128 (birds, almost silent), fs_411845, fs_411847, fs_613960, fs_795323 (rumble). The four of west-reeds-wind are the West road's, if she takes one there
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-reeds-by-a-river.wav` | FIRST CHOICE: reeds in wind by a river: two clear waves of hiss, near 53 and 70 s, 2 to 9 kHz, calm between them; the river under 1 kHz and all under 200 Hz has to come off | 50 to 97 s, 47 s | [River with Reeds in Wind](https://freesound.org/s/808211/), The_25_Times | `fs_808211` |
+| `02-wind-in-rushes.wav` | wind in rushes, a wave at 46 to 54 s and another at 60 s; rumble under 150 Hz has to come off | 45 to 66 s, 21 s | [tuuli kaisla.wav](https://freesound.org/s/513736/), JanneLaine | `fs_513736` |
+| `03-dry-reeds-nature-reserve.wav` | dry reeds in a nature reserve, even; only the beginning, later birds sing all the time (two faint ones are in it) | 0 to 8 s, 8 s | [Nature reserve birds wind dry reeds ambience Lackford Lakes stereo.wav](https://freesound.org/s/465442/), nickmaysoundmusic | `fs_465442` |
+| `04-dry-corn-stalks.wav` | a relative, already in meadow-grass: stiff dry stalks in a brisk breeze, thicker and darker | 18 to 48 s, 30 s | [wind medium brisk breeze through stiff dry corn stalks or grass gusty rustling.flac](https://freesound.org/s/454363/), kyles | `fs_454363` |
+
+## slow-reeds-touch
+
+The Slow Water, the marsh track between lanes of still water and straw-coloured reeds: he, or something else, pushes through the reeds
+
+Heard as: nothing yet  
+Wanted: stiff dry stalks brushed aside and springing back: a body, half a second to a second; single, each different  
+Failed already, not here again: fs_387338 (weak, a hum at 194 Hz), fs_381194 (nearly only blows on the microphone), fs_767220 (too quiet)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-reed-leaves.wav` | FIRST CHOICE: reed leaves moved by hand, five times, a second and a half each, a front and then it thins out; clean, no line | all of it, 11 s | [Leave reed rustle](https://freesound.org/s/483123/), JonCon_Library | `fs_483123` |
+| `02-steps-on-dry-reeds.wav` | steps on dry reeds on a shore: single cracks and rustling; waves behind them, from 40 s on nothing else | 2 to 27 s, 25 s | [The sound of waves and footsteps on dry reeds](https://freesound.org/s/521418/), tripjazz | `fs_521418` |
+| `03-straw-and-dry-stalks.wav` | dried stalks moved, bright, three times; without the blow at 20 s | 13 to 30 s, 17 s | [Plants or Straw hay - dried cereals](https://freesound.org/s/734643/), Vrymaa | `fs_734643` |
+| `04-dry-grass.wav` | four strokes through dry grass; a place at 215 Hz has to come out | all of it, 10 s | [Dry Grass Rustle.wav](https://freesound.org/s/525268/), TheSupremeMuffinPooter | `fs_525268` |
+| `05-through-a-corn-field.wav` | a walk through a corn field: a body between dry leaves without a pause: for running through a stand | 1 to 25 s, 24 s | [VEGEMisc_Walking Through Corn Field_FC_KOKORIN_8040.ORTF.wav](https://freesound.org/s/613567/), zazz.sound.design | `fs_613567` |
+| `06-straw-bush.wav` | a straw bush shaken, dense; something at 300 to 600 Hz in it that chirps | all of it, 23 s | [Straw bush rustling.wav](https://freesound.org/s/542690/), BonginkosiMakhubu190225 | `fs_542690` |
+
+## slow-lapping
+
+The Slow Water, the marsh track between lanes of still water and straw-coloured reeds: still water against a stilt post, an old boat, a stone
+
+Heard as: nothing yet  
+Wanted: nearly nothing: one small lap against wood, a pause of seconds, another; no surf, no regular beat, no glug  
+Failed already, not here again: fs_568819 (a wave every two seconds, in time), fs_151747 (rumble), fs_573171 (too dense, a second copy of itself in it)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-small-water.wav` | FIRST CHOICE: very small water moved, quiet, in handfuls with silence between; the clicks at 21.9 s are not water | 5 to 34 s, 29 s | [Lapping water sound](https://freesound.org/s/501323/), JappeHallunken | `fs_501323` |
+| `02-lake-by-a-reed-bed.wav` | the right place: small waves on a lake by a reed bed, in groups, pauses between the groups; a hum at 32 to 35 s | 8 to 58 s, 50 s | [Waves of a lake and reed bed](https://freesound.org/s/724599/), Sacha.Julien | `fs_724599` |
+| `03-river-laps.wav` | river water laps, close and lively, 300 Hz to 3 kHz: more than wanted, single ones can be taken | 0 to 40 s, 40 s | [Water_Lapping_River.wav](https://freesound.org/s/318064/), ceich93 | `fs_318064` |
+| `04-tiny-waves.wav` | already in wet-water: the calmest of the small shores | all of it, 70 s | [Tiny waves lapping #2.m4a](https://freesound.org/s/464799/), guyburns | `fs_464799` |
+
+## slow-under-floor
+
+The Slow Water, the marsh track between lanes of still water and straw-coloured reeds: the house on stilts: water under the boards he stands on
+
+Heard as: nothing yet  
+Wanted: low, close, a little hollow, from below: water that touches posts and goes back under the floor; slow  
+Failed already, not here again: fs_457215 (one even roar), fs_571022 and fs_627067 not fetched (a boat, a restaurant)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-under-a-dock.wav` | FIRST CHOICE: water laps and gurgles under a dock, 200 Hz to 1 kHz, uneven, low; does a single gurgle sing? | all of it, 45 s | [Water lapping gurgling under dock 05.mp3](https://freesound.org/s/574869/), TRP | `fs_574869` |
+| `02-under-a-boardwalk.wav` | water under a wooden boardwalk after a small boat has gone by: stronger at first, then calmer; from 44 s on an engine | 8 to 40 s, 32 s | [Small Boat Wake on River lapping under Wooden Boardwalk](https://freesound.org/s/758858/), Alex_hears_things | `fs_758858` |
+| `03-against-a-wooden-boat.wav` | already in west-boat-knocks: water against wood, closer | 15.9 to 24 s, 8 s | [R23-36-Water Against Wooden Boat.flac](https://archive.org/details/Red_Library_Water_2), USC School of Cinematic Arts / Sunset Editorial | `jv_boathull` |
+
+## slow-insects
+
+The Slow Water, the marsh track between lanes of still water and straw-coloured reeds: the heat over the reeds
+
+Heard as: nothing yet  
+Wanted: dry, high, far and near, swelling and sinking; no single insect that holds a note  
+Failed already, not here again: fs_616610, fs_715679, fs_562248 (a line between 6 and 8 kHz that never ends), fs_715689 (three such lines, a motor), fs_376831 (a line at 4 kHz, birds), fs_827357 (hardly audible). Every recording of many insects has some line in it: the broader ones are here
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-swelling-in-august.wav` | FIRST CHOICE: a summer day's insects, a broad band from 2.5 to 6 kHz that swells and sinks; faint lines in it | 3 to 45 s, 42 s | [InsectsSummerSwellingAug16th2013.wav](https://freesound.org/s/198237/), kvgarlic | `fs_198237` |
+| `02-insect-chorus.wav` | many insects, 4 to 12 kHz, two broad bands, swells slowly; some single ones chirp at 2 kHz | 8 to 46 s, 38 s | [SummerInsectChorus.wav](https://freesound.org/s/134950/), kvgarlic | `fs_134950` |
+| `03-grasshoppers.wav` | grasshoppers in Montenegro, quick and dense; they pulse, and a band near 4.8 kHz is stronger than the rest | 1 to 22 s, 21 s | [amb-grasshoppers_montenegro.aif](https://freesound.org/s/101741/), alfrd_jpn | `fs_101741` |
+| `04-single-grasshoppers.wav` | already in meadow-insects: single dry ones, with pauses: nothing that runs on | all of it, 29 s | [Grasshoppers](https://freesound.org/s/198277/), miklovan | `fs_198277` |
+
+## slow-mud-wade
+
+The Slow Water, the marsh track between lanes of still water and straw-coloured reeds: his steps in ankle-deep still water over mud
+
+Heard as: nothing yet  
+Wanted: one step at a time: a soft entry, water closes over the boot, the mud holds it a moment, it comes out and drips; no glug of a vessel, no slap  
+Failed already, not here again: fs_376809 and fs_733590 (hum, hardly a step), fs_508160 (one even hiss), fs_803664 (the river covers it, a tunnel)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-rubber-boots-mud-puddles.wav` | FIRST CHOICE: rubber boots on mud and through puddles, one step a second, 200 Hz to 8 kHz; it says it rains, lightly: is that heard? | 2 to 40 s, 38 s | [Footsteps under the rain with rubber boots, stepping on mud, puddle, splash and water in the forest](https://freesound.org/s/638843/), felix.blume | `fs_638843` |
+| `02-rubber-boots-in-the-puddle.wav` | the same walk, here it goes into deeper water | 52 to 70 s, 18 s | [Footsteps under the rain with rubber boots, stepping on mud, puddle, splash and water in the forest](https://freesound.org/s/638843/), felix.blume | `fs_638843` |
+| `03-thick-wet-mud.wav` | thick wet mud, quick even steps: to lie quietly under a step in water; hum under 200 Hz has to come off | 4 to 30 s, 26 s | [walking through thick wet mud.wav](https://freesound.org/s/543775/), walthamstow_walker | `fs_543775` |
+| `04-wading-in-shallow-water.wav` | already in west-creek-wade: the water without the mud | 0 to 17 s, 17 s | [Wading in Shallow Water.wav](https://freesound.org/s/342932/), ryansitz | `fs_342932` |
+
+## slow-planks
+
+The Slow Water, the marsh track between lanes of still water and straw-coloured reeds: his steps on the floor of the house on stilts
+
+Heard as: nothing yet  
+Wanted: thin old boards over air and water: dull, a little hollow, they give; not a drum, no heel click  
+Failed already, not here again: fs_648337 (weak), fs_635054 (a note at 305 Hz), fs_877196 (crane-planks)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-wooden-bridge.wav` | FIRST CHOICE: thirty-five single steps on a wooden bridge, each by itself, low and short, nothing between them; faint place at 345 Hz | all of it, 28 s | [footsteps-wood-bridge-02-walking.wav](https://freesound.org/s/455066/), audioninja001 | `fs_455066` |
+| `02-wood-deck-soft-soles.wav` | soft soles on a wooden deck, slow, short and dry; a place at 328 Hz | 1 to 32 s, 31 s | [Footsteps - Wood Deck, Sneakers.WAV](https://freesound.org/s/399309/), PMarcy | `fs_399309` |
+| `03-hollow-platform.wav` | shoes on a hollow wooden platform: the most air under it | 2.4 to 13 s, 11 s | [footsteps shoes hollow wood platform.flac](https://freesound.org/s/451142/), kyles | `fs_451142` |
+| `04-wooden-porch.wav` | boots on a wooden porch, heavy, low | 0 to 20 s, 20 s | [Boots walking wooden porch](https://freesound.org/s/855027/), pushkin | `fs_855027` |
+| `05-barefoot-deck.wav` | bare feet on a wooden deck outdoors, quiet | 1 to 18 s, 17 s | [Walking barefoot on wooden deck.MP3](https://freesound.org/s/395654/), SoundsForHim | `fs_395654` |
+
+## slow-plank-creak
+
+The Slow Water, the marsh track between lanes of still water and straw-coloured reeds: the boards and posts of the house on stilts give, under him and by themselves
+
+Heard as: nothing yet  
+Wanted: one short dry creak, low, now and then; no door, no long groan, no note that slides  
+Failed already, not here again: fs_740803 (the same floor as 04, walked on), jv_boatdock (sliding notes); the single creaks fs_802573 to fs_802600 (half a second to two each) were not fetched
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-creaking-pier.wav` | FIRST CHOICE: a pier creaks: single short dry ones, every two seconds or more, 200 Hz to 1 kHz; water far under it | 18 to 58 s, 40 s | [Creaking pier](https://freesound.org/s/191497/), morosopher | `fs_191497` |
+| `02-plank-that-bends.wav` | a plank that bends, twenty short creaks, dry, grains in them; a place at 258 Hz | all of it, 23 s | [Wood - stairs - creak - squeak - plank - bend.wav](https://freesound.org/s/649076/), ValentinPetiteau | `fs_649076` |
+| `03-creaking-floor.wav` | sixteen creaks of a floor, low, very close; a hum at 141 Hz in each of them | all of it, 21 s | [Foley_Creak_Wood_Floor_Sequence_Stereo](https://freesound.org/s/822745/), Nox_Sound | `fs_822745` |
+| `04-floor-planks-leaned-on.wav` | somebody leans on floor planks: from short to one and a half seconds, rougher, louder | 0 to 34 s, 34 s | [Squeaking Floor Planks Leaning](https://freesound.org/s/740802/), qubodup | `fs_740802` |
+
+## slow-cord-knock
+
+The Slow Water, the marsh track between lanes of still water and straw-coloured reeds: a cord with something at its end knocks on a post of the house
+
+Heard as: nothing yet  
+Wanted: small, dry, uneven: one or two soft knocks on solid wood when the wind stirs, then a long pause; no metal, no ring, no beat  
+Failed already, not here again: nobody has recorded a cord on wood: fs_776386 and fs_176789 (halyards: metal, wind, a road), fs_588244 (one bamboo knock: a note at 861 Hz for a second), fs_830460 (almost silent)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-wooden-taps.wav` | FIRST CHOICE: small taps of wood on wood, each another, some jump after; those at 6.5, 12 and 16.5 s hold a note: not those | 0 to 36 s, 36 s | [wooden-taps.aif](https://freesound.org/s/125790/), alienistcog | `fs_125790` |
+| `02-finger-on-wood.wav` | a finger taps on a table, soft and dull, no ring: the cord itself | all of it, 24 s | [finger tap table counter wood various.wav](https://freesound.org/s/452621/), kyles | `fs_452621` |
+| `03-knocks-on-wood.wav` | already in north-log-steps: slower and heavier, a place at 129 Hz: for a post | all of it, 33 s | [Knocking wood.wav](https://freesound.org/s/578136/), ATG65 | `fs_578136` |
+| `04-foley-of-wood.wav` | a long foley take: knocks, scrapes and clicks of wood, some metal; single ones can be taken | 13 to 40 s, 27 s | [clicks, knocks, twangs, scrapes, taps, metal, wood ~ foley sequence](https://freesound.org/s/814238/), CVLTIV8R | `fs_814238` |

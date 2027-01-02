@@ -1,6 +1,6 @@
 // THE FORD CRABS WITH RECORDINGS OF THEIR OWN (snd/fight/shore/fc-*, cut by tools/vista/sound/green/crabs.py from what the listener picked). It hears the same words as fordcrab-snd.js, so one line in roam-fordcrab.js switches it on:
 //     import {Sound,hears} from './fordcrab-own-snd.js';      in the place of      './fordcrab-snd.js'
-// HELD until she has passed them ('fordcrabs', unheard.js): so long this is fordcrab-snd.js itself.
+// Released in the seventh round ('fordcrabs' in HELD, unheard.js, would make it fordcrab-snd.js again).
 //   They have no voice. THE WARNING OUT OF THE SAND is .9 s, as long as NUMBERS.sand.warns: what moves deep down, and then the pull, strongest right before it is out; the burst ends it. THE WARNING OF BOTH CLAWS: the joints creak open and stop as the claws swing. Eight feet are heard as small groups of splashes, no two the same size, never as eight clicks.
 //   The ring that trembles has no sound of its own: it would blur the warning. Nor has one that only stands there: no froth she heard was one.
 //   CLAWS AND BLOWS SEND NOTHING INTO THE PLACE'S ECHO (w:0): the walls of the court and of the open country give a hard short knock back blow by blow, and that was a voice to her: ong, ong, ong. One closure, then silence.

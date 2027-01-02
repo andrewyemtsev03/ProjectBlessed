@@ -145,7 +145,7 @@ What nobody has found: a cough of a large animal close by; the hum of a heavy ro
 
 ## The Bough apes
 
-**In the game (2027-01-02, fifth round):** `js/ape-own-snd.js`, `tools/vista/sound/green/apes.py`. Two hoots. Their arms and the throw are cut and held (`ape-arms`); so long those are a club's. What follows is the plan from before.
+**In the game (2027-01-02, fifth round):** `js/ape-own-snd.js`, `tools/vista/sound/green/apes.py`. Two hoots. Their arms and the throw are their own too since her seventh round. What follows is the plan from before.
 
 They are in the project since e5119d2 (card in `design/world/first-green/creatures.md`), every sound borrowed; the wanted ones stand beside each line in `js/ape-snd.js`. Recordings to choose from lie in eight folders (2027-01-02, nobody has heard them; [SOUND-SOURCES.md](SOUND-SOURCES.md)). Never a laugh, never a tune: so one hoot for each warning, never the same height twice running, and never two apes' hoots so close that they make a row.
 
@@ -199,7 +199,7 @@ Wired in `js/shore-place-snd.js` and in the game (the listener: KEEP, do not rai
 
 Wanted (list of Agent 189, 2027-01-02). Recordings lie in the media folder, `sources/<folder>`. Distances are metres out from the lift. Nothing musical. What moves and where: `gpu/town-stir.js`, `js/town-life.js`.
 
-**Cut and HELD (2027-01-02):** `snd/place/town/`, by `tools/vista/sound/green/town.py` from the seconds the listener gave ([SOUND-REVIEW.md](SOUND-REVIEW.md): sixth round); played by `js/town-snd.js`, which `js/wild-snd.js` loads when he comes within 190 m of the lift and drops beyond 260 m (on the town's own page `js/more-snd.js` does). No other file had to change. Six names in `js/unheard.js`, each goes in by itself: `town-lift`, `town-water`, `town-work`, `town-wind`, `town-gulls`, `town-squeak`; `&unheard=1` plays them all.
+**Cut; the lift is IN THE GAME, the rest HELD (2027-01-02):** `snd/place/town/`, by `tools/vista/sound/green/town.py` from the seconds the listener gave ([SOUND-REVIEW.md](SOUND-REVIEW.md): sixth round); played by `js/town-snd.js`, which `js/wild-snd.js` loads when he comes within 190 m of the lift and drops beyond 260 m (on the town's own page `js/more-snd.js` does). No other file had to change. Five parts; four names are still in `js/unheard.js`, each goes in by itself: `town-water`, `town-work`, `town-wind`, `town-gulls` (the squeaking iron is out for good); `&unheard=1` plays them all.
 
 - Each sound stands where the thing stands (LOOPS and STIRS at the top of `town-snd.js`: arm, metres out, metres to the right, height). Whoever moves a thing in `town-life.js` moves it there as well.
 - The lift jerks with the picture, by the clock of `TAUT`. The loose shutters, the door and the gulls on the parapets are found by their names in the scene (`loose shutter`, `door ajar`, `gull on the parapet`) and asked how they move: a shutter knocks when it has come back to its wall, as hard as it came; the door creaks as it turns; wings are heard the moment a gull goes.
@@ -244,7 +244,7 @@ Wanted (list of Agent 189, 2027-01-02). Recordings lie in the media folder, `sou
 | | his steps: hollow, on planks with a drop under them | a GROUND of its own, `planks over a drop` (the floor: `gpu/town-bridge.js`, FLOORS) | `crane-planks` |
 | the gutters | quiet running water in a stone channel | two rings, 11.0 and 19.2 m from the middle of the lift | `town-gutter` |
 
-**The Ford crabs: cut and HELD (2027-01-02)** (`fordcrabs`): `snd/fight/shore/fc-*`, by `tools/vista/sound/green/crabs.py`; `js/fordcrab-own-snd.js` hears the same words as `fordcrab-snd.js`. One line in `roam-fordcrab.js` switches it on: `import {Sound,hears} from './fordcrab-own-snd.js'`. The warning out of the sand is .9 s long, as `NUMBERS.sand.warns`; whoever changes that number has to have it cut anew. Her verdict was REDO (the table is in SOUND-REVIEW.md): the warning and the claws are cut anew, the froth is gone, claws and blows send nothing into the echo. The Palm thieves and the Shell divers keep voices of their own.
+**The Ford crabs: IN THE GAME (her seventh round)**: `snd/fight/shore/fc-*`, by `tools/vista/sound/green/crabs.py`; `js/fordcrab-own-snd.js` hears the same words as `fordcrab-snd.js`. One line in `roam-fordcrab.js` switches it on: `import {Sound,hears} from './fordcrab-own-snd.js'`. The warning out of the sand is .9 s long, as `NUMBERS.sand.warns`; whoever changes that number has to have it cut anew. Her first verdict was REDO (the table is in SOUND-REVIEW.md): the warning and the claws are cut anew, the froth is gone, claws and blows send nothing into the echo. The Palm thieves and the Shell divers keep voices of their own.
 
 **The Hermit: cut and HELD (2027-01-02)** (`hermit`): `snd/fight/shore/hm-*`, by `tools/vista/sound/green/hermit.py`; `js/hermit-own-snd.js` hears the same words as `hermit-snd.js`. One line in `fight-hermit.js` switches it on: `import {HermitSound} from './hermit-own-snd.js'`. He has no froth at his mouth yet (`bubbles()` is silent). The claw gives way 1.72 s after it has jammed, for a `HERMIT.jam` of 2.2 s; the legs fail for .73 s, as long as he takes to come down.
 
@@ -296,19 +296,8 @@ What is wanted stands beside each line in `js/palmthief-snd.js` and `js/shelldiv
 | Shell divers | `diver-surfaces`, `diver-bubbles` (the warning of the rise), `diver-shell-runs-out`, `diver-breath`, `diver-rim-grinds` (the warning of the push), `diver-shell-hit`, `diver-shell-breaks`, `diver-pieces-fall`, `diver-blade-air`, `diver-shell-into-man`, `diver-wades`, `diver-body-falls`, `diver-wet-feet` |
 | searched again | the Hermit's own drag `hermit-drag-again`; the Foreman's chain `foreman-chain-third`; the apes' grunt `ape-grunt` |
 
-## Handover: sources for the Slow Water (stopped half way, 2027-01-02)
+## The Slow Water: sources to choose from (2027-01-02, nobody has heard them)
 
-**Done.** The West and South gate roads have all their source folders, with Agent 189's additions in them: wading in a shallow creek `west-creek-wade`, a slow trickle `west-trickle`, cracked mud `south-dry-mud-steps`, wet clay steps `south-clay-steps`, a drip in the pit `south-pit-drip`. They wait for the listener's picks.
+Nine folders, 38 passages, in the media folder under `sources/` and in [SOUND-SOURCES.md](SOUND-SOURCES.md). Nothing is cut and nothing plays. `slow-reeds-wind` (a bed that follows the gust), `slow-reeds-touch` (he, or something else, goes through a stand), `slow-lapping` (one lap, a pause of seconds, where water meets a post or a boat), `slow-insects` (a second bed, silent near him), `slow-mud-wade` (his steps in a hand of still water over mud), and for the house on stilts `slow-under-floor`, `slow-planks` (his steps), `slow-plank-creak`, `slow-cord-knock`.
 
-**Half done.** The Slow Water has no folder yet; nothing is in `candidates.json`. First candidates, seen as pictures only (keys are folders in `A:/ProjectBlessed/tmp/odile/dl`):
-
-| wanted | downloaded already | found by name, not downloaded (freesound, CC0) |
-|---|---|---|
-| wind in tall dry reeds, a hiss in waves, never rain | `west-reeds-wind` has four; also `fs_454363`, `fs_666175` (in `meadow-grass`) | 465442, 808211, 361915, 169128, 724599, 513736 |
-| reeds brushed by a body | `fs_521418` 3 to 25 s (steps on dry reeds, the best; after 40 s it is waves), `fs_542690` (straw bush; something at 300 to 600 Hz in it), `fs_559082` (in `meadow-touch`) | 525268, 387338, 734643, 611146, 400705 |
-| still water lapping a stilt post | `fs_501323` 6 to 32 s (small, quiet), `fs_464799`, `fs_843246` (in `wet-water`); `fs_568819` comes in time every 2 s, too regular | 838025, 438839, 758708 |
-| insects in heat, no note that holds | `green-insects` and `meadow-insects` and what failed there | 827357, 376831, 101741, 348570 |
-| his steps, ankle deep, still water over mud | `west-creek-wade` (no mud in it) | 733590, 376809, 638843, 543775, 508160 |
-| planks of a stilt house | `fs_855027`, `fs_863016`, `fs_451142`, `fs_403600` (barefoot), `fs_397670` | 455066, 253090, 740803, 740802, 648337 |
-
-**Next step.** Repeat the searches that the site refused or that were cut off (wind in dry grass, lapping at a dock or pier, marsh insects, wading, wooden deck), ONE after the other with a pause: six at once brought "too many requests". Download, look at the pictures, add six folders `slow-*` to `tools/vista/sound/candidates/candidates.json` and the credits to `sources.json`, run `candidates.py`, run the check.
+Weakest: `slow-cord-knock` (nobody has recorded a cord on wood; taps of wood and of a finger stand in) and `slow-insects` (every recording of many insects has some line in it that runs on). Does any of `slow-reeds-wind` hiss like rain?
