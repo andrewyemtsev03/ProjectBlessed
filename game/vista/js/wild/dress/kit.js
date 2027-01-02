@@ -4,6 +4,7 @@
    solid may be several: [[x, z, radius], [x, z, half x, half z] ...]
    under: he walks on it or inside it: it covers nobody (tools/vista/world/hides.mjs)
    solid: what stops him: a radius in metres, or [half x, half z]; left out: nothing
+   afar: [which, metres from the eye]: a light model its maker has made for the distance, with the same place, turn and size: it stands instead of this one beyond so many metres, never with it. It is an entry of its own, with shade:false (this one goes on throwing the shadow and giving the light copy)
    made: {of: what it is made of, ..} for what is built in code: gpu/wild/hewn.js paints it, its corners carry metres
    After a change of file, base or cut, and after a new model: node tools/vista/world/kit.mjs (the shorter lists of triangles for the distance, their shadows, their light copies) */
 import {SCORED} from './court.js';import {FIRE,PIT} from './camp.js';
@@ -45,6 +46,7 @@ export const KIT={
  old:{file:'shore/oldtree',tint:[1.02,.95,.80],moss:.95,grey:.4,wrap:.92,solid:1.15},
  stem:{file:'shore/trunk',tint:[.80,.74,.66],moss:.35,grey:.2,cut:1.84,solid:.45},
  giant:{file:'shore/giant',tint:[.70,.66,.58],moss:.8,grey:.35,solid:[1.15,6.4]},
+ /* THE HOLLOW ROCK of the Fern Steps: face +z, its water over the lip at x .3, z 3.3; one goes in behind it, and no farther back than half a metre before the middle */grotto:{file:'shore/grotto',tint:[.74,.74,.70],moss:.75,grey:.5,under:true,solid:[[0,-3.25,5.4,3.15],[-5.6,.5,1.45,3],[5.5,.4,1.5,3.2],[-4.2,3.9,1.1,1.4]]},
  rock:{file:'shore/rock',tint:[.84,.81,.73],moss:.5,grey:.62,solid:1.0},
  rockfall:{file:'shore/rockfall',tint:[.78,.75,.68],moss:.55,grey:.62,solid:2.5},
  slab:{file:'shore/slab',tint:[.66,.64,.58],moss:.55,grey:.62,solid:[1.4,.8]},
@@ -114,7 +116,7 @@ Object.assign(KIT,{raft:set('raft',{solid:[4.5,3]}),raft_hull:set('raft_hull',{s
 /* THE COVE BY HAND (assets/world/green, its kit.json, group 15: how each is laid). 0 is the water for cove_catch, great_raft and sunk_raft, the ground for the others. great_raft has a deck he walks on (`decks` of the stretch) and stands once, as does sea_chart */
 /* they are fine work, 50 to 140 thousand triangles each, and large: counted by their size (FAR) they would stand there whole to seventy metres. far: whole to some thirty metres from the eye, a quarter of it to seventy */const NEAR_=[4.3,10,28,200];
 Object.assign(KIT,{cove_catch:set('cove_catch',{solid:[[-5.6,-2.6,.75],[5.9,-1.9,.75]],far:NEAR_}),log_way:set('log_way',{solid:[[0,-1.6,.4],[0,-.7,.4],[0,.2,.4],[0,1.1,.4],[-.05,2,.4],[-.1,2.9,.4],[.15,-5,.25]]}),raft_slip:set('raft_slip',{solid:[3.1,4.4]}),
- great_raft:set('great_raft',{solid:[[-2.55,-1.18,.85],[-2.55,.15,.85],[-3.2,2.2,.9],[-1.9,2.2,.9],[-.6,2.2,.9],[.75,-2.72,.15],[.75,2.72,.15],[-6.6,-5.25,.2],[6.4,-5.05,.2]],under:true,far:[3.1,7,20,160]}),
+ great_raft:set('great_raft',{solid:[[-2.55,-1.18,.85],[-2.55,.15,.85],[-3.2,2.2,.9],[-1.9,2.2,.9],[-.6,2.2,.9],[.75,-2.72,.15],[.75,2.72,.15],[-6.6,-5.25,.2],[6.4,-5.05,.2]],under:true,far:[3.1,7,20,160],afar:['great_raft_far',35]}),great_raft_far:set('great_raft_far',{shade:false}),raft_decking:set('raft_decking',{solid:[3.75,2.2]}),raft_bed:set('raft_bed',{solid:[3.75,2.5]}),
  lashing_yard:set('lashing_yard',{solid:[[-3,0,.8],[-2,0,.3],[-1,0,.3],[0,0,.3],[1,0,.4],[2,0,.6],[3,0,.8],[-.9,-2.05,.55],[.2,-2.15,.55],[1.3,-2.25,.55],[3.05,-2.1,.45],[-3.05,-2.35,.8],[-1.95,2.15,.65]],far:NEAR_}),gourd_store:set('gourd_store',{solid:[[0,0,2.9,1.3],[3.95,.75,.95],[-3.75,.75,.45]]}),
  sunk_raft:set('sunk_raft',{solid:[[0,0,2.3],[2.4,0,1.9],[-2.2,0,1.9]],far:NEAR_}),raft_undone:set('raft_undone',{solid:[[-2.5,-3.1,.8],[-1.2,-3.1,.8],[0,-3.1,.8],[1.2,-3.1,.8],[2.5,-3.1,.8]],far:NEAR_}),sea_chart:set('sea_chart',{solid:[4.9,3.3],far:NEAR_})});
 /* THE SAME PLANTS GONE DRY: the meadow's grasses golden, for the Long Gold and the edge of the marsh, and the reeds the colour of straw */
