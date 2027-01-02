@@ -268,6 +268,17 @@ The south track, metres 460 to 826. 366 m, 1.3 min. Danger 4. Climbs from 54 to 
 - **Landmarks, and how each reads from above:**
   - **The door of the Masters' Tombs** `[-780, 2165]`, 12 x 7.3 x 6.4 m: a dark square in the lowest green step.
 - **Lives there:** the Mason, `[-664, 2122]`, cutting a step that is longer than all the others.
+- **What it was: the bread gardens.** Whoever hauled the guardians to the sea had to be fed, and the people of the Carved Road fed them from this one hill. They cut the steps, 43 of them, each as high as a man's hip. Water begins at the top, and everything on the hill follows its way down:
+  - **The Pourer** `[-787, 2156]`, top, right of the tomb's door: a stone figure over the spring, which comes out of the rock between two posts. Its bowl is gone. The masters are buried beside it, where the water begins.
+  - **The sun basins** `[-747, 2160]`, top, left of the track: six stone basins in two ranks. The spring is too cold for what grew here, so it lay in them for a day, a foot deep, in the sun.
+  - **The channel and the water stair**, four to eight metres right of the track from the first step to the last: one straight line of stone down the whole hill, a chute and a flight of six steps in every edge. The sign of the place from above.
+  - **The beds** `[-566, 2077]`, steps 81 to 84, left: four treads over each other between field walls, for bread palms in rows. Their water comes under the road, and down beside them from wall to wall.
+  - **The grinding floor** `[-547, 2059]`, step 78, left: paved, two carved rollers that crushed the dried pith.
+  - **The washing troughs** `[-534, 2055]`, steps 75 and 76, left: the meal is poison until it has lain in running water for five days.
+  - **The drying floor** `[-506, 2035]`, step 68, left: paved, as wide as three treads, walls below and above it. **The store** `[-520, 2022]`, step 72, right: gourds and jars, as they were left.
+- **What the Watch has done:** shut the spring (a white block before its mouth, five masks on posts), so the channel is dry to the bottom and only rain stands in the basins. Nothing is broken. The turf is clipped over what was sown. The beds are being cleared from the lowest up, each left in its rows: a white stone for each palm, stumps, palms cut short, palms that still bear. The trunks lie stacked, as rollers for the blocks. On the drying floor they dry their hauling ropes. A white stone at the end of each step: they count here too.
+- **The way up:** the track, a ramp for sledges through all steps; beside it the water stair, which he can climb as well.
+- **Open ground for packs**, off the track: `tread_low [-597, 2106]` above the beds, left; `tread_middle [-705, 2160]` above the Mason, left; `tread_high [-753, 2127]` under the top, right. Each 11 m round and level. The Mason alone at metre 690.
 
 ### 16. The Kettle Hills
 The hill track, metres 316 to 1116; the Steam Stair down, metres 0 to 305; the bath road, metres 29 to 719. 1795 m, 6.5 min. Danger 3. From the Ring Wood over Honey Ford to the Steam Stair, down to the cove, and west to the sleeping Warm Room.
