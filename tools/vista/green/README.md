@@ -27,4 +27,6 @@ The Quarry King's court (`king_*`) and the carvers' yard: `thin.mjs <raw> king_g
 
 The yard's worked floor: `rock.py <works> <plain> [pictures|names]`, then `works.mjs`. Height fields with their steep parts under pictures of their own; the rock is square 3 of the land's `grounds.avif`, so the pieces run out into it unseen (after a change of the land's rock: `pictures` again). `works.mjs` and the world's `kit.mjs` want no part under eighty triangles. Put `+z` of a piece to the camera where kit.json says `front`.
 
+The Ford (`ford_*`, `crab_*`): `ford.py <works> <plain> [pictures|names]`, then `works.mjs`; 0 is the sand under the water, which runs toward +z. `crab_cast` is cut out of the crab's own model, so build it again if that changes. A sheet whose inside is seen needs `both()`: the game does not draw backs, Blender does.
+
 The camp's approach: `campside.py <works> <plain> [pictures|names]` (RAW: the folder with `fern-trunk/stem_c.png`), then `works.mjs`. Whatever lies flat against a frame leans far back: the sun there stands up the picture, and a steep frame that looks to the camera is in its own shade. `write_model` in `works.py` splits parts of under ninety triangles finer, for the world's `kit.mjs`.

@@ -26,6 +26,8 @@ export const VIEWS={
  ropemen:{rest:{pitch:26,dist:15,fov:52,max:26},fight:{pitch:41,dist:16.5,fov:43,max:30}},
  apes:{rest:{pitch:26,dist:15,fov:52,max:26},fight:{pitch:41,dist:16,fov:43,max:30}},
  fordcrabs:{rest:{pitch:30,dist:15,fov:50,max:26},fight:{pitch:43,dist:14.6,fov:43,max:28}},
+ palmthieves:{rest:{pitch:30,dist:15,fov:50,max:26},fight:{pitch:43,dist:15.5,fov:43,max:28}},
+ shelldivers:{rest:{pitch:30,dist:15,fov:50,max:26},fight:{pitch:43,dist:14.6,fov:43,max:28}},
  watch:{rest:{pitch:26,dist:15,fov:52,max:26},fight:{pitch:42,dist:17,fov:43,max:31}},
  haulers:{rest:{pitch:26,dist:15,fov:52,max:26},fight:{pitch:40,dist:15.5,fov:43,max:29}},
  /* a block that goes round him at seven metres, and lanes of eleven: far enough back to see the whole ring */
