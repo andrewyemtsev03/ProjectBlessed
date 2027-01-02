@@ -3,8 +3,8 @@
      m, off    metres along the stretch's road from its beginning, and metres beside its middle: + to the right of who walks it that way, - to the left
      x, z      metres of the plan, after the word 'at'
    An area is a ring of plan points, {band:[m0,m1,off0,off1]} along the road, or {spot:[m,off,r,long]} a round one (long: drawn out along the road, so many times) */
-import road from './carved-road.js';import yard from './carvers-yard.js';import falls from './falls.js';import {SHEET} from './sheet.js';import {group,bed} from './groups.js';
-export const STRETCHES=[road,yard,falls];
+import road from './carved-road.js';import yard from './carvers-yard.js';import falls from './falls.js';import gold from './long-gold.js';import {SHEET} from './sheet.js';import {group,bed} from './groups.js';
+export const STRETCHES=[road,yard,falls,gold];
 /* metres, the squares the dressing comes and goes in: those of the ground (js/wild/squares.js) */export const TILE=160;
 const mix=(a,b,t)=>a+(b-a)*t;
 export class Stretch{
