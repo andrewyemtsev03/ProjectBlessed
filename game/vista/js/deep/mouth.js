@@ -1,0 +1,14 @@
+/* THE ROCK OVER THE LAST STEP, A GREY STAND-IN. The mouth as it stands (assets/steps/laststep.glb) is a sheer pipe, its crest at most half a metre over the sand: nothing of it stands between him and the eye. This says in plain grey what has to stand there, and only that: a wave of glass or a leaning rock on the eye's side of the line he crosses. It takes nothing away from the place and changes none of its files.
+   t: metres in beyond the door's line, w: metres beside its middle, minus toward the eye */
+import * as THREE from 'three';import {MAT,net,box} from './shapes.js';import {rnd} from './pipe.js';
+/* its section, from the foot on the eye's side over the top to the foot on his: w, y over the floor. It leans over him: the eye looks down at 50 degrees, so a wall a metre beside him would have to be that much higher */
+const SECTION=[[-3.1,-.9],[-2.95,.6],[-2.75,1.9],[-2.35,3.1],[-1.75,3.95],[-1.05,4.35],[-.45,4.3],[-.15,4.0],[-.35,3.65],[-.95,3.05],[-1.2,2.1],[-1.3,1.0],[-1.3,-.9]],LONG=3.3;
+export function mouth(door,land){const [p,q]=door.dir,[X,Z]=land.here(...door.at),put=(t,w,y)=>[X+p*t+q*w,door.y+y,Z+q*t-p*w],yaw=Math.atan2(p,q);
+ const both=new THREE.Group(),up=new THREE.Group();both.name='the rock over the Last Step, a stand-in';up.name='its closed end, seen from above';
+ const n=22,m=SECTION.length-1,g=net(n,m,(v,u)=>{const i=Math.round(v*n),j=Math.round(u*m),t=(v*2-1)*LONG,e=Math.abs(v*2-1),h=1-.30*Math.pow(e,5),[w,y]=SECTION[j],r=.16*(rnd(i,j)-.5);return[...put(t+r,w+r*.8+(1-h)*.8*(w<-1.2?1:-1),y>0?y*h+r:y),.16+.05*rnd(i,j+9)]});
+ let a=0;const N=g.attributes.normal;for(let i=0;i<=n;i++)a+=N.getY(i*(m+1)+5);if(a<0){const I=g.index.array;for(let i=0;i<I.length;i+=3)[I[i],I[i+1]]=[I[i+1],I[i]];g.computeVertexNormals()}const hood=new THREE.Mesh(g,MAT.glass);hood.name='hood';both.add(hood);
+ /* its two ends, and the slab he goes in on */const block=(to,mat,w,h,d,t,s,y)=>{const [x,Y,z]=put(t,s,y);return box(to,mat,w,h,d,x,Y,z,yaw)};
+ for(const e of [-1,1]){const s=SECTION.map(([w,y])=>new THREE.Vector2(w,y*(y>0?.72:1))),G=new THREE.ShapeGeometry(new THREE.Shape(s)),P=G.attributes.position;for(let i=0;i<P.count;i++)P.setXYZ(i,...put(e*(LONG-.03),P.getX(i),P.getY(i)));if(!G.index)G.setIndex([...Array(P.count).keys()]);G.setAttribute('color',new THREE.BufferAttribute(new Float32Array(P.count*3).fill(.17),3));G.computeVertexNormals();const c=new THREE.Mesh(G,MAT.glass),d=c.clone();/* both faces of it */d.geometry=G.clone();const I=d.geometry.index.array;for(let i=0;i<I.length;i+=3)[I[i],I[i+1]]=[I[i+1],I[i]];d.geometry.computeVertexNormals();both.add(c,d)}
+ block(both,MAT.dark,door.half*2+.5,1.4,door.back+door.on,(door.on-door.back)/2,0,-.7);
+ /* seen from above the way ends in rock: he is down before he gets there */block(up,MAT.dark,2.7,2.5,1.1,2.75,-.1,1.05);
+ return{both,up,hood,solid:(t,w,pad)=>Math.abs(t)<LONG+pad&&w<-1.3+pad&&w>-3.1-pad}}
