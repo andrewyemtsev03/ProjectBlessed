@@ -148,6 +148,8 @@ After number: piece 1 can be played after 1; piece 2 can be played after 2; piec
 
 ### The Sun Cat
 
+**Since 2 January 2027 (the owner, after playing it): a pack.** What lives in the country are the SUN CATS, a pride of 6 to 10 light ones, 1.9 m long, .95 m at the shoulder. They lie in the grass and on the Sunning Stone, get up all together and run at him at once; each crouches and springs (small damage, nothing marks the ground) and dies of one or two blows of the longsword. Numbers: `game/vista/js/roam-suncats.js`. The card below is the lone big cat, parked; it may return as an elite.
+
 - **Size:** 3.2 m long without the tail, 1.2 m at the shoulder. Number 18 in the order of making: its own body.
 - **Build:** A lean tawny cat, paler below, faint broken bars on the legs, heavy shoulders, a scarred nose, one torn ear. Starved a little: the hip bones show.
 - **From above:** In the grass only a line that closes again, and its shadow. In the leap a long gold shape with the shadow beside it.

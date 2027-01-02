@@ -1,4 +1,4 @@
-// THE SUN CAT AS ITS RULES WANT IT: createSuncat({assets}), the body that js/fight-great.js plugs in. 3 m from nose to rump, sculpted and painted by tools/vista/world-foes/suncat/. NOTHING OF IT IS A CLIP. Its feet stand in the world until they are lifted; the blades ride up over the leg that carries; the back bends and stretches between them, and the skin slides over all of it. Nothing here decides who is hurt.
+// THE SUN CAT AS ITS RULES WANT IT: createSuncat({assets}), the body that js/fight-great.js plugs in. 3.2 m from nose to rump, sculpted and painted by tools/vista/world-foes/suncat/. NOTHING OF IT IS A CLIP. Its feet stand in the world until they are lifted; the blades ride up over the leg that carries; the back bends and stretches between them, and the skin slides over all of it. Nothing here decides who is hurt.
 //   events: foot_down {x,z,v,run}   lies, yawns   breathes {in} (asleep, and blown after a run)   slides {x,z}
 // Joints lie flat under `root` (rest: no turn, as it stands in the plate): P where each is, Q how it is turned against its rest. Pitch is + up
 import * as THREE from 'three';import {loadFoe} from '../assets/shore/foes/body.js';import {SUNCAT} from './suncat-rules.js';
@@ -7,21 +7,21 @@ const along=(q,d,up)=>{tz.copy(d).normalize();tx.crossVectors(up,tz);if(tx.lengt
 const SP=['Hips','Loin','Mid','Chest','Neck1','Neck2','Head'],TL=['Tail1','Tail2','Tail3','Tail4','Tail5','Tail6'];
 /* h, c: how far hips and shoulders are sunk, metres   a: how the back is arched (+ up)   n: the neck, hd: the head, against the level   t: the root of the tail, tc: how it curls up towards its end   j: how far the mouth is open   e: the ears, 1 flat back   lid: the eyes, 1 shut   f: how far ahead of the shoulder the forepaws are set, k: how far under it the hind ones, out: apart */
 const P_={
- sleep:{h:.96,c:.84,a:.02,n:-.52,hd:.30,t:-.16,tc:0,j:0,e:.15,lid:1,f:.62,k:.62,out:.10,ly:1},
- looks:{h:.96,c:.79,a:.02,n:.62,hd:.05,t:-.16,tc:0,j:0,e:0,lid:0,f:.62,k:.62,out:.10,ly:1},
+ sleep:{h:1.0,c:.88,a:.02,n:-.46,hd:.27,t:-.16,tc:0,j:0,e:.15,lid:1,f:.62,k:.62,out:.10,ly:1},
+ looks:{h:1.0,c:.83,a:.02,n:.62,hd:.05,t:-.16,tc:0,j:0,e:0,lid:0,f:.62,k:.62,out:.10,ly:1},
  stand:{h:.10,c:.12,a:.02,n:.05,hd:0,t:-.55,tc:.16,j:0,e:0,lid:.1,f:0,k:0,out:0},
- stalk:{h:.24,c:.34,a:.03,n:-.05,hd:.06,t:-.42,tc:.12,j:0,e:.1,lid:.12,f:.04,k:.04,out:.03},
+ stalk:{h:.18,c:.24,a:.03,n:-.05,hd:.06,t:-.42,tc:.12,j:0,e:.1,lid:.12,f:.04,k:.04,out:.03},
  run:{h:.20,c:.24,a:0,n:.02,hd:.03,t:-.10,tc:.03,j:.35,e:.45,lid:.1,f:0,k:0,out:0},
- crouch:{h:.46,c:.60,a:.10,n:-.02,hd:.10,t:-.10,tc:.05,j:.15,e:.8,lid:.15,f:.22,k:.34,out:.07},
+ crouch:{h:.42,c:.54,a:.10,n:-.02,hd:.10,t:-.10,tc:.05,j:.15,e:.8,lid:.15,f:.22,k:.34,out:.07},
  air:{h:.10,c:.05,a:-.18,n:.06,hd:-.02,t:.05,tc:-.04,j:1.25,e:1,lid:.1,f:0,k:0,out:0,fly:1},
- slid:{h:.90,c:.84,a:.04,n:.02,hd:.12,t:-.02,tc:-.02,j:.75,e:.7,lid:.1,f:.58,k:-.05,out:.20,lean:.62,ly:.45},
+ slid:{h:.94,c:.88,a:.04,n:.02,hd:.12,t:-.02,tc:-.02,j:.75,e:.7,lid:.1,f:.58,k:-.05,out:.20,lean:.62,ly:.45},
  lifts:{h:.30,c:.06,a:.06,n:.30,hd:-.10,t:-.30,tc:.10,j:.95,e:1,lid:.1,f:.02,k:.14,out:.02},
  hiss:{h:.16,c:.34,a:.30,n:.18,hd:-.12,t:-.60,tc:.22,j:1.35,e:1.15,lid:.3,f:.20,k:.20,out:.04},
  reels:{h:.30,c:.36,a:.14,n:-.30,hd:-.25,t:-.7,tc:.1,j:.6,e:.9,lid:.6,f:.05,k:.05,out:.08},
  up:{h:.34,c:.10,a:.10,n:.35,hd:-.05,t:-.3,tc:.1,j:.1,e:.2,lid:.1,f:.10,k:.25,out:.02},
  dead:{h:1.05,c:1.02,a:.06,n:-.10,hd:-.04,t:0,tc:0,j:.45,e:.3,lid:.72,f:0,k:0,out:0}};
 /* when in a stride each foot is set down: hind left, fore left, hind right, fore right */const WALK=[0,.25,.5,.75],GALLOP=[0,.46,.10,.58];
-export async function createSuncat({assets}={}){return new Body(await loadFoe({assets,kind:'suncat',from:WHERE,feel:{porous:0,vary:.05,rough:1,cloth:0}}))}
+/* kind suncats: the light ones of the pack (suncats.js) */export async function createSuncat({assets,kind='suncat'}={}){return new Body(await loadFoe({assets,kind,from:WHERE,feel:{porous:0,vary:.05,rough:1,cloth:0,...(kind==='suncats'?{tint:[1.95,1.75,1.45]/* golden: they are to be told from brown ground at one look, ten at a time */}:{})}}))}
 class Body{
  constructor(b){this.b=b;for(const k of['root','bones','points','mesh','meshes','bend'])this[k]=b[k];this.skins={suncat:[b.mesh.material]};this.clips=['idle','walk','turn_l','turn_r','sleep','wake','climb','leap_wind','leap','leap_rest','paw_wind','paw','paw2_wind','paw2','back_wind','back','rest','reel','held','die'];this.length=3;this.height=1.5;this.radius=.6;this.fn=[];this.T=3;this.g={};this.at={};this.kick=V();this.fresh=true;this.ph=0;
   const names=Object.keys(b.bones),R=this.R=Object.fromEntries(names.map(n=>[n,b.rest[names.indexOf(n)].clone()]));this.Pn=Object.fromEntries(names.map(n=>[n,V()]));this.Qs=Object.fromEntries(names.map(n=>[n,Qn()]));this.p=new Array(7).fill(0);this.y=new Array(7).fill(0);this.ty=new Array(6).fill(0);this.tp=new Array(6).fill(0);this.o={};
@@ -76,7 +76,7 @@ class Body{
    if(hind)tilt+=(-.25*l.hang)+mix(cl((this.R.Hips.y-this.Pn.Hips.y-.15)*-1.1,-.8,.0),-1.42,cl(ly));else tilt=mix(tilt+.5*l.hang,-1.38,cl(ly));
    /* in the air, or dead: the legs go with the body */const free=Math.max(fl,fall);if(free>.001){const e=S==='strike'||S==='wake'||S==='climb'?cl(S==='strike'?out:S==='wake'?(f.st/SUNCAT.wake-.36)/.46:(f.st-.22)/.5):.5,back_=n==='back';let d;if(dead)d=hind?V(k*.02,-.86,l.k>0?.10:-.22):V(k*.02,-.90,l.k>0?.42:.12);else if(hind)d=V(k*.06,mix(-.50,-.80,e),back_?.35:mix(-1.15,.30,ss(e*1.5-.5)));else d=V(k*.07,mix(-.22,-.80,e*e),back_?.55:mix(1.02,.74,e));const J=V().copy(this.R[hind?'Thigh'+l.s:'Up'+l.s]).sub(this.R[B]).add(d).applyQuaternion(BQ).add(BP);if(dead)J.y=Math.max(J.y,.09+(k*(this.fs||1)>0?.0:.16));G.lerp(J,ss(free));body=ss(free);tilt=mix(tilt,dead?(hind?-.55:.5):hind?(back_?-.5:mix(1.05,-.6,ss(e*1.5-.5))):mix(-1.25,-.55,e*e),body*(dead?.4:1))}
    /* the lifted paw, and its blow: from one side to the other, a hand over the ground */const mine=!hind&&k===side&&o.pw>.01;if(mine){const t=paw===2?V(mix(side*.95,-side*.75,ss(out)),mix(.72,.30,Math.sin(PI*out)),l.home.z+mix(.85,.95,Math.sin(PI*out))+.25):V(side*(.50+.28*ss(u*1.4)),.95+.12*ss(u*1.4),l.home.z+.55);l.g.lerp(t,jump?1:1-Math.exp(-dt*(paw===2?70:14)));G.lerp(l.g,ss(o.pw));tilt+=-1.0*ss(o.pw)*(paw===2?1.1:.4);if(paw)l.p.copy(world(hx,hz))}else if(!hind)l.g.copy(G);
-   /* ---- the blade slides over the ribs: up when its leg carries, and turned with the leg */let sh;if(hind)sh=V().copy(BP).add(this.off(B,l.N[0],BQ));else{const sw=cl((G.z-(l.home.z+.05))/.9,-1,1),load=l.in_||lift>.01?0:1;l.air=mix(l.air,load,1-Math.exp(-dt*9));const low=cl((this.R.Chest.y-this.Pn.Chest.y-.1)*.16,0,.11);const up=(l.air-.5)*.055*(1-ly)+low,bq=Qn().copy(BQ).multiply(q1.setFromAxisAngle(X,-sw*.34)),bp=V().copy(this.R['Scap'+l.s]).sub(this.R.Chest);bp.y+=up;bp.z+=sw*.05;bp.applyQuaternion(BQ).add(BP);this.set('Scap'+l.s,bp,bq);sh=V().copy(bp).add(this.off('Scap'+l.s,'Up'+l.s,bq))}
+   /* ---- the blade slides over the ribs: up when its leg carries, and turned with the leg */let sh;if(hind)sh=V().copy(BP).add(this.off(B,l.N[0],BQ));else{const sw=cl((G.z-(l.home.z+.05))/.9,-1,1),load=l.in_||lift>.01?0:1;l.air=mix(l.air,load,1-Math.exp(-dt*9));const low=cl((this.R.Chest.y-this.Pn.Chest.y-.1)*.06,0,.04);const up=(l.air-.5)*.032*(1-ly)+low,bq=Qn().copy(BQ).multiply(q1.setFromAxisAngle(X,-sw*.34)),bp=V().copy(this.R['Scap'+l.s]).sub(this.R.Chest);bp.y+=up;bp.z+=sw*.05;bp.applyQuaternion(BQ).add(BP);this.set('Scap'+l.s,bp,bq);sh=V().copy(bp).add(this.off('Scap'+l.s,'Up'+l.s,bq))}
    /* ---- two bones to the wrist or the heel, the third on its slant down to the foot */const foot=V(G.x,G.y+l.up,G.z),fq=Qn();if(body)fq.slerp(BQ,body);if(mine)fq.premultiply(q1.setFromAxisAngle(X,-.9*ss(o.pw)));else if(l.hang&&!body)fq.setFromAxisAngle(X,(hind?.9:.8)*l.hang);
    const c3=V(0,Math.cos(tilt),Math.sin(tilt)).multiplyScalar(l.c);if(body)c3.applyQuaternion(Qn().slerp(BQ,body));const wr=V().copy(foot).add(c3),d=V().copy(wr).sub(sh),D=cl(d.length(),.16,(l.a+l.b)*.997);d.normalize();const pole=hind?V(k*mix(.16,.75,cl(ly)),.15,1):V(k*mix(.10,.35,cl(ly)),-.10,-1);if(body)pole.applyQuaternion(Qn().slerp(BQ,body));pole.addScaledVector(d,-pole.dot(d)).normalize();
    const ca=cl((l.a*l.a+D*D-l.b*l.b)/(2*l.a*D),-1,1),kn=V().copy(sh).addScaledVector(d,l.a*ca).addScaledVector(pole,l.a*Math.sqrt(1-ca*ca)),e=V().copy(sh).addScaledVector(d,D);

@@ -1,6 +1,6 @@
 // The Night Hunter (id: nighthunter) in the fight: his clips, his ferns as things a blade can cut, and what flies when it does. His rules and THE OWNER'S NUMBERS: hunter-rules.js. How they meet the fight: fight-great.js. cast, enter, Mind, Sound: as in fight-foe.js.
 // A PLACE may say where his ferns stand: place.hunterFerns=[{x,z,yaw}], at most five, the first one he sleeps in and his spot on it. Else they are laid round his spot (LAID), each only where the ground is free
-import {GreatMind,castGreat,enterGreat} from './fight-great.js';import {Hunter,LENGTH} from './hunter-rules.js';import {HunterSound} from './hunter-snd.js';import {stage} from './fight-cast.js';import {prime} from './fight-fx.js';
+import {GreatMind,castGreat,enterGreat} from './fight-great.js';import {Hunter,LENGTH} from './hunter-rules.js';import {HunterSound} from './hunter-own-snd.js';import {stage} from './fight-cast.js';import {prime} from './fight-fx.js';
 export {HunterSound as Sound};
 const R=Math.random,pn=()=>R()*2-1,hyp=Math.hypot;
 /* seen from his spot the way he looks, metres: to his left, ahead; turned (proposal) */

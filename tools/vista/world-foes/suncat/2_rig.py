@@ -22,11 +22,13 @@ if __name__=='__main__':
  one(low&(u<430),Jaw=1);one((X<285)&~low,Head=1);ear=(v<255)&(w>52)&(X<sc.hx(840));one(ear&(v<215),EarL=1);one((X<322)&(w<50),Head=1)
  legf=(Y>398)&(X>560)&(X<735);legh=(Y>402)&(X>1180);zf=Y+(X-640)*.12
  give(legf,chain(zf,['ForeL','HandL','PawL'],[592,660],[24,12]));a=AT['ShankL'][:2];b=AT['HockL'][:2];g=((X-a[0])*(b[0]-a[0])+(Y-a[1])*(b[1]-a[1]))/np.hypot(*(b-a));L=np.hypot(*(b-a));give(legh,np.where((Y>600)[:,None],chain(Y,['HockL','ToeL'],[656],[12]),chain(g,['ShankL','HockL'],[L-4],[26])))
- one((np.hypot((X-606)/42,(Y-322)/34)<1)&(w>100),UpL=1);one((np.hypot((X-586)/46,(Y-168)/50)<1)&(w>98),ScapL=.85,Chest=.15);one((np.hypot((X-604)/50,(Y-84)/26)<1)&(w>34)&(w<80),ScapL=.55,Chest=.45)
+ one((np.hypot((X-606)/42,(Y-322)/34)<1)&(w>100),UpL=1);one((np.hypot((X-586)/46,(Y-168)/50)<1)&(w>98),ScapL=.66,Chest=.34);one((np.hypot((X-604)/50,(Y-84)/26)<1)&(w>34)&(w<80),ScapL=.30,Chest=.70)
  one((np.hypot((X-1275)/48,(Y-285)/56)<1)&(w>110),ThighL=1)
  give((X<478)|((X>722)&(X<1120))|(X>1405)|((w<26)&(Y<130))|((w<34)&(Y>230)&(Y<398)&(X<1400)),trunk);print('fixed',fix.mean().round(3))
  e=np.concatenate([t[:,[0,1]],t[:,[1,2]],t[:,[2,0]]]);q=1/np.maximum(np.linalg.norm(p[e[:,0]]-p[e[:,1]],axis=1),.5);A=coo_matrix((np.r_[q,q],(np.r_[e[:,0],e[:,1]],np.r_[e[:,1],e[:,0]])),shape=(n,n)).tocsr();L=(diags(np.asarray(A.sum(1)).ravel())-A).tocsr();I=np.where(~fix)[0];R=np.where(fix)[0]
  lu=splu((L[I][:,I]+diags(np.full(len(I),1e-7))).tocsc());rhs=-(L[I][:,R]@G[R]);Q=G.copy();Q[I]=np.stack([lu.solve(rhs[:,k]) if abs(rhs[:,k]).any() else np.zeros(len(I)) for k in range(len(B))],1);Q=np.clip(Q,0,1);z=Q.sum(1);Q[z<.4]=trunk[z<.4];Q/=Q.sum(1,keepdims=True);soft=np.where((X<300)|(Y>620),.15,1.)
  D=diags(1/np.asarray(A.sum(1)).ravel())@A
  for _ in range(45):Q+=(.6*soft)[:,None]*(D@Q-Q)
+ bl=.6*np.where((X>440)&(X<800)&(Y<400),1,0)# over the shoulder the skin follows softer still
+ for _ in range(90):Q+=bl[:,None]*(D@Q-Q)
  o=np.argsort(-Q,1);np.put_along_axis(Q,o[:,4:],0,1);Q[Q<.015]=0;Q/=Q.sum(1,keepdims=True);F=np.zeros((len(M['px']),len(B)),'f4');F[use]=Q;np.save(W+'mid_w.npy',F);(F@np.random.RandomState(3).randn(len(B),8)).astype('f4').tofile(W+'mid_a.bin');print({k:int(Q[:,i].sum()) for k,i in K.items()})

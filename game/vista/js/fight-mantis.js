@@ -1,5 +1,5 @@
 // The Green Mantis (id: mantis) in the fight: what the water and the ground show of her. Her rules and THE OWNER'S NUMBERS: mantis-rules.js. Her body: mantis.js. How they meet the fight: fight-great.js. cast, enter, Mind, Sound: as in fight-foe.js.
-import {GreatMind,castGreat,enterGreat} from './fight-great.js';import {Mantis,LENGTH,FEET} from './mantis-rules.js';import {MantisSound} from './mantis-snd.js';
+import {GreatMind,castGreat,enterGreat} from './fight-great.js';import {Mantis,LENGTH,FEET} from './mantis-rules.js';import {MantisSound} from './mantis-own-snd.js';
 import {waters} from './water-warns.js';
 export {MantisSound as Sound};
 const R=Math.random,TAU=Math.PI*2,WHITE=.02;

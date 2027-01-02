@@ -38,7 +38,7 @@ export class SunCat extends Great{
  reset(){const k=this.keep_;super.reset();if(k)this.f.hp=k.hp;this.on=true;this.f.y=this.low_(this.f.x,this.f.z)+SUNCAT.bed.h}
  clear(){super.clear();this.mood='circle';this.dir=1;this.circ=0;this.breath=SUNCAT.lasts;this.tired=false;this.hits=0;this.twice_=false;this.end=null;this.heard_=false;this.v=0;this.jump=null}
  low_(x,z){return this.H.y(x,z)??this.f.y}
- zones_(){const T=SUNCAT.takes,S=this.f.state,open=S==='rest'&&this.f.move==='leap'?T.open:T.body,h=this.lies?1:1.45;return[{id:'body',ahead:-.55,side:0,r:.52,h,takes:open},{id:'chest',ahead:.45,side:0,r:.52,h,takes:open},{id:'head',ahead:1.45,side:0,r:.34,h,takes:open}]}
+ zones_(){const T=SUNCAT.takes,S=this.f.state,open=S==='rest'&&this.f.move==='leap'?T.open:T.body,h=this.lies?1:1.45;return[{id:'body',ahead:-.55,side:0,r:.52,h,takes:open},{id:'chest',ahead:.45,side:0,r:.52,h,takes:open},{id:'head',ahead:1.55,side:0,r:.42,h,takes:open}]}
  get lies(){const f=this.f;return f.state==='sleep'||f.state==='rest'&&f.move==='leap'}
  struck(){this.hits++;const S=this.f.state;if(this.hits>=SUNCAT.flees&&(S==='hunt'||S==='rest')){this.off();this.f.move='';this.begin('back')}}
  get still(){return this.f.state==='hunt'}

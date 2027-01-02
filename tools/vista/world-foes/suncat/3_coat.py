@@ -1,9 +1,10 @@
 # The Sun Cat's coat: unwraps the left half, lays the painted views on it where each looks at the skin squarely, adds eyes, lids, teeth, claws, whiskers and tufts, and the other half.   python 3_coat.py W   after 2_rig.py and thin.mjs W thin near 11500     -> what ../../shore-foes/9_pack.mjs wants (WITHOUT PIECES=1)
 import sys,os,json,numpy as np;H=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,os.path.dirname(H));import importlib.util as iu
 q=iu.spec_from_file_location('rg',H+'/2_rig.py');rg=iu.module_from_spec(q);q.loader.exec_module(rg);sc=rg.sc;from plates import *;import xatlas
+KIND=os.environ.get('KIND','suncat');LITE=KIND!='suncat'# one of the pack: no whiskers, fewer tufts, coarser teeth and eyes
 W=sys.argv[1]+'/';HK,K,hx,hy,lip=sc.HK,sc.K,sc.hx,sc.hy,lambda u:np.interp(u,[90,150,200,250,300,380,440,520],[716,722,738,756,765,752,724,690]);M=np.load(W+'mid.npz');WG=np.load(W+'mid_w.npy');I=np.fromfile(W+'near_i.bin','u4').reshape(-1,3);use,I=np.unique(I,return_inverse=True);I=I.reshape(-1,3);px,s_,nn,ao,deep,low=[M[k][use].astype(float) for k in('px','s','n','ao','deep','low')];WG=WG[use];R=np.random.RandomState(18)
 # ---- unwrapped
-P=sc.metres(px);N=un(np.stack([nn[:,2],-nn[:,1],-nn[:,0]],1));HEAD=(px[:,0]<330);at=xatlas.Atlas();part=HEAD[I].all(1);sets=[]
+P=sc.metres(px);N=un(M['mn'][use].astype(float));HEAD=(px[:,0]<330);at=xatlas.Atlas();part=HEAD[I].all(1);sets=[]
 for m,k in((~part,1.),(part,1.9)):u,j=np.unique(I[m],return_inverse=True);at.add_mesh((P[u]*k).astype('f4'),j.reshape(-1,3).astype('u4'),N[u].astype('f4'));sets.append(u)
 co=xatlas.ChartOptions();co.max_iterations=3;co.max_cost=8;co.normal_deviation_weight=1.2;po=xatlas.PackOptions();po.resolution=2048;po.padding=4;po.bilinear=True;at.generate(co,po);assert at.atlas_count==1;V,UV,T=[],[],[];o=0
 for k,u in enumerate(sets):vm,ix,uv=at[k];V.append(u[vm]);UV.append(uv);T.append(ix+o);o+=len(vm)
@@ -66,15 +67,15 @@ def Dr(d,jaw=False):# a direction, given in metres' axes
 hk=HK*K;ec=At(430,404,137);O.B.append(['LidL','root',ec.tolist()]);er=47*hk
 def cap(c,r,ax,lo,hi,bone,key,rows,cols,flip=1):# part of a ball round an axis; the tile lies on it as a disc
  ax=un(np.array(ax,float));x=un(np.cross([0,1,0],ax));y=np.cross(ax,x);a=np.linspace(lo,hi,rows)[:,None];f=np.linspace(0,2*np.pi,cols+1)[None];d=ax*np.cos(a)[...,None]+(x*np.cos(f)[...,None]+y*np.sin(f)[...,None])*np.sin(a)[...,None];q=a/np.pi*1.0;U=S.uv(key,.5+np.cos(f)*q,.5-np.sin(f)*q);j=(np.arange(rows-1)[:,None]*(cols+1)+np.arange(cols)).ravel();O.add((c+d*r).reshape(-1,3),d.reshape(-1,3),U.reshape(-1,2),np.r_[np.c_[j,j+1,j+cols+1],np.c_[j+1,j+cols+2,j+cols+1]],bone)
-gz=un(np.array([.52,.02,.85]));cap(ec,er,gz,0,1.75,'Head','eye',9,16);cap(ec,er*1.03,un(np.array([.30,1.,-.22])),0,1.32,'LidL','lid',8,16)
-for k,(a,b_,c,L,r,jw) in enumerate(((206,733,58,36,13,0),(238,742,76,20,9,0),(300,752,92,26,12,0),(345,748,100,30,14,0),(385,736,108,18,10,0),(192,750,44,40,12,1),(290,770,76,20,10,1),(330,768,84,26,12,1),(372,758,92,24,12,1))):thorn(O,S,At(a,b_,c,jw),Dr((.02,1 if jw else -1,-.10 if k not in(0,5) else .06),jw),L*hk,r*hk,'Jaw' if jw else 'Head','tooth',7,Dr((0,0,-1),jw)*L*hk*2.2)
-for j in range(3):
+gz=un(np.array([.52,.02,.85]));cap(ec,er,gz,0,1.75,'Head','eye',*((5,10) if LITE else (9,16)));cap(ec,er*1.03,un(np.array([.30,1.,-.22])),0,1.32,'LidL','lid',*((4,10) if LITE else (8,16)))
+for k,(a,b_,c,L,r,jw) in enumerate(((206,733,58,36,13,0),(238,742,76,20,9,0),(300,752,92,26,12,0),(345,748,100,30,14,0),(385,736,108,18,10,0),(192,750,44,40,12,1),(290,770,76,20,10,1),(330,768,84,26,12,1),(372,758,92,24,12,1))):thorn(O,S,At(a,b_,c,jw),Dr((.02,1 if jw else -1,-.10 if k not in(0,5) else .06),jw),L*hk,r*hk,'Jaw' if jw else 'Head','tooth',4 if LITE else 7,Dr((0,0,-1),jw)*L*hk*2.2)
+for j in range(0 if LITE else 3):
  for jw in(0,1):thorn(O,S,At(164 if not jw else 190,728 if not jw else 752,8+15*j,jw),Dr((0,1 if jw else -1,.05),jw),11*hk,6.5*hk,'Jaw' if jw else 'Head','tooth',5)
 side_n=[len(O.P)]# so far: mirrored later
-for i in range(13):a=i%4;b_=i//4;thorn(O,S,At(200+b_*34,640+a*22,118+b_*16+6*a),un(np.array([1,-.10-.13*a+.07*b_,.18-.30*b_])),R.uniform(.20,.34),.0013,'Head','hair',3,(0,-.16,-.10))
-for i in range(4):thorn(O,S,At(360+i*14,318,120+i*14),un(np.array([.45,1,.5-.1*i])),R.uniform(.10,.16),.0011,'Head','hair',3,(0,-.1,-.1))
+for i in range(0 if LITE else 13):a=i%4;b_=i//4;thorn(O,S,At(200+b_*34,640+a*22,118+b_*16+6*a),un(np.array([1,-.10-.13*a+.07*b_,.18-.30*b_])),R.uniform(.20,.34),.0013,'Head','hair',3,(0,-.16,-.10))
+for i in range(0 if LITE else 4):thorn(O,S,At(360+i*14,318,120+i*14),un(np.array([.45,1,.5-.1*i])),R.uniform(.10,.16),.0011,'Head','hair',3,(0,-.1,-.1))
 for X0,B_,w0 in((606,'PawL',82),(1386,'ToeL',84)):
- for d,q in((-33,8),(-11.5,-1),(11.5,-1),(33,8)):p=sc.metres(np.array([[X0-46+q-11,692,w0+d*1.06]]))[0];thorn(O,S,p,(d*.004,-.62,1),.020,.0070,B_,'claw',6,(0,-.35,0))
+ for d,q in((-33,8),(-11.5,-1),(11.5,-1),(33,8)):p=sc.metres(np.array([[X0-46+q-11,692,w0+d*1.06]]))[0];thorn(O,S,p,(d*.004,-.62,1),.020,.0070,B_,'claw',3 if LITE else 6,(0,-.35,0))
 # tufts: short locks that lie with the coat and stand off it only at their points. On the skin of the body, each with the weights of the corner it grows from
 E=[]
 def tuft(k,key,L,r,lay,lift,bone=None):# k: a corner of the body; lay: which way it lies
@@ -83,7 +84,7 @@ X,Y,w=px.T;u=105+(X-112)/HK;v=600+(Y-190)/HK;l=w/HK
 def grow(m,c,key,L,r,lay,lift):
  k=np.flatnonzero(m);k=R.choice(k,min(c,len(k)),replace=False)
  for i in k:tuft(i,key,R.uniform(*L),r,lay+R.normal(0,.12,3),lift)
-grow((X>1985)&(X<2092),110,'dark',(.06,.11),.010,np.array([0,-.05,-1.]),.06)
+grow((X>1985)&(X<2092),16 if LITE else 110,'dark',(.06,.11),.010,np.array([0,-.05,-1.]),.06)
 ntuft=len(O.P);tg=len(O.P);tube(O,S,[At(470,735,0,1)+[0,.004,0],At(380,742,0,1)+[0,.010,0],At(280,752,0,1)+[0,.010,0],At(215,748,0,1)+[0,.008,0],At(196,748,0,1)+[0,.005,0]],[.030,.036,.036,.030,.010],'Jaw','mouth',10,.42)
 # ---- all of it: the left half, its mirror, and what stands in the middle
 def soft(W4):o=np.argsort(-W4,1)[:,:4];w=np.take_along_axis(W4,o,1);return o+1,w/w.sum(1,keepdims=True)
@@ -103,4 +104,4 @@ c=At(716,70,345);d=np.linalg.norm((P2-c)*[1,1,.5],axis=1);k=(d<.045)&(P2[:,0]>.1
 c=np.cross(P2[I2[:,1]]-P2[I2[:,0]],P2[I2[:,2]]-P2[I2[:,0]]);bad=(c*N2[I2].sum(1)).sum(1)<0;I2[bad]=I2[bad][:,::-1]
 pt=lambda b,u,v,l,jw=False:[b,*At(u,v,l,jw).tolist()];j=lambda X,Y,w=0:sc.metres(np.array([[X,Y,w]],float))[0].tolist()
 for k,a,t in(('p',P2,'f4'),('n',N2,'f4'),('uv',U2,'f4'),('i',I2,'u4'),('j',J2,'u1'),('w',W2,'f4')):np.asarray(a).astype(t).tofile(W+'low_'+k+'.bin')
-json.dump({'bones':B,'kind':'suncat','points':{'nose':pt('Head',110,620,0),'mouth':pt('Head',170,740,0),'back':['Mid',*j(880,86)],'tailtip':['Tail6',*j(2090,148)]},'height':1.5,'length':2.9,'ball':[0,.8,-.4,3.2]},open(W+'rest.json','w'));S.save(W+'suncat');print('bones',len(B),'triangles',len(I2),'corners',len(P2))
+json.dump({'bones':B,'kind':KIND,'points':{'nose':pt('Head',110,620,0),'mouth':pt('Head',170,740,0),'back':['Mid',*j(880,86)],'tailtip':['Tail6',*j(2090,148)]},'height':1.5,'length':2.9,'ball':[0,.8,-.4,3.2]},open(W+'rest.json','w'));S.save(W+KIND);print('bones',len(B),'triangles',len(I2),'corners',len(P2))
