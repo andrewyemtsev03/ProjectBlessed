@@ -1181,6 +1181,23 @@ Clips in the media folder. A set goes into the game when its name is taken out o
 
 In the `*-takes` clips every take is equally loud; how loud it is in the town the others say. Those of the town have his boots on stone in them to measure by and are 8 dB louder than the page. Released since: `fordcrabs`, `ape-arms`, `town-lift`, `foreman-chain`, `quarryking`, `rope-drag-third`.
 
+New, held (`?unheard=1`), made only of water she has passed, at seconds nobody else uses (`tools/vista/sound/green/falls.py`):
+
+| clip | what to listen for | held as |
+|---|---|---|
+| `falls1-fern-steps-from-the-path-over-the-stones-behind-the-fall-and-on` | 66 s: the fall of 5.6 m from the path, his boots on four wet stones (20 to 26 s), behind the falling water (33 to 42 s), on. Is he INSIDE behind it, or is it only louder? | `fern-falls`, `stones-wet` |
+| `falls1-white-falls-from-the-road-to-the-edge-and-up-to-the-stones` | 66 s: from the road to the edge (43 to 52 s). Is it a GREAT fall? The passed water is small and was only made large; the real ones lie in `falls-great` | `white-falls` |
+| `falls1-the-five-loops-alone-8-s-each` | fern fall, behind it, a low ledge, the White Falls, the same near; 9 s apart. Does any of them hum? | as above |
+
+Fifth hand-over of sources, nobody has heard them: 22 folders, 104 clips: `falls-great`, `falls-behind`, 4 `mason-*`, 4 `hunter-*`, 2 `watchman-*`, 5 `wing-*`, 5 `mantis-*`; which folder is for which line: [GREEN-SOUNDS.md](GREEN-SOUNDS.md). Asked of her first:
+
+- `falls-great` 01 and 02: do they say "great" where the cut of passed water does not?
+- `wing-rattle` 01 and `wing-dart` 02 are real dragonflies. Does either buzz on a note? Then the rattle is set from single strokes of a paper fan (02).
+- `wing-breaks`: is 01 (sea shells) brittle enough, or must a little of 04 (slivers of glass) lie on top?
+- `hunter-leaf` 01: one leaf over another, or a whole bush?
+- `mason-shaft` 01: a load on wood, or a door? It is the weakest of the 22.
+- `mantis-reeds` 01: may a stroke be broken off short without sounding cut? The silence after it is the warning.
+
 Second hand-over of sources: the 19 folders `town-*`, 9 `crab-*`, 2 `shell-*`, 12 `hermit-*` have been heard (sixth round). Not heard yet: at the end of `foreman-chain-again` files 04 to 06 and at the end of `rope-hook-again` files 04 and 05. Asked of her first: is `foreman-chain-again` 04 a chain to the ear.
 
 New and uncut (third hand-over, 2 January 2027): 48 folders, 196 clips, 64 minutes: 5 `smithy-*`, 5 `crane-*`, 4 `gold-*` (East road), 9 `north-*` (North road), 9 `thief-*`, 13 `diver-*`, `hermit-drag-again`, `foreman-chain-third`, `ape-grunt`. Seconds in the notes of a LIST.md count from the start of the whole recording, not of the file (the column "of the recording" says where the file begins). Asked of her first:

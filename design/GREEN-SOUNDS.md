@@ -195,6 +195,44 @@ What nobody has found: a sledge under load on chips; a link that breaks; eight m
 
 Wired in `js/shore-place-snd.js` and in the game (the listener: KEEP, do not raise it). The place already says where its foot is (`place.heard.areas.fall`), so nothing is needed from Marlow. -34 LUFS at the foot, 12 dB less at 30 m, darker with every metre, gone at 64 m. 4 dB are taken out round 2 kHz, where the warnings lie. In the open country: `hear(V,{falls:[{position:[x,z],radius:3}]})`.
 
+## The falls of the open country: the Fern Steps and the White Falls
+
+`js/falls-snd.js`, files in `snd/place/falls/`, cut by `tools/vista/sound/green/falls.py`. Built and looked at in the page (2027-01-02), **held** under `fern-falls`, `white-falls`, `stones-wet`. Nothing has to be called: where a fall is and how high is read from what is drawn (`FALLS`, `STEPS` in `js/wild/dress/falls.js` and `fern-steps.js`), so a fall that is moved takes its sound along, and a fall more than 20 m high at the White Falls is a big one.
+
+| sound | where | how loud, LUFS |
+|---|---|---|
+| `fern_fall` | the green pool, 5.6 m. From the path through the fern, full at the shore, gone after 75 m; on the side it lies on | -39 at the shore, -42 on the path, -35 at the sheet |
+| `fern_behind` | in the hollow under its edge: dull, close, on all sides, nothing above 2 kHz. The jungle outside is let down by 15 dB and comes back as he steps out | -33 |
+| `fern_ledge` | the two ledges of a metre and a half, one at a time, within 32 m | -39 beside it |
+| `big_fall` | 42 m into the sea: a dark rush, first heard some 250 m off, darker the farther | -34 at the edge, -41 on the terrace, -44 at 150 m |
+| `big_fall_near` | the steps above it and the second arm: water on rock, within 80 m | -36 |
+| his boots | on every stone that stands in water (the four of the Fern Steps, the nine of the White Falls, the brook of the Carved Road, the Ford) and behind the sheet: `steps/wetstone`, which has passed for the shrine | as on slabs |
+
+Cut only from water the listener has passed (`glade-fall` 06, `town-thin-falls` 01, `green-stream` 01, `meadow-far` 01) and from her reserve `glade-fall` 03, at other seconds than what is in the game. The White Falls are therefore a creek slowed down by a quarter. Real great falls to choose from: `falls-great`; the sheet from behind: `falls-behind`.
+
+**Not held, a mistake put right:** wherever somebody had drawn the banks of a brook by hand, the brook was silent, for those stretches are taken out of the plan's rivers. `drawn()` in `js/wild-snd.js` gives them back: the Fern Beck, the lower beck, the last of the Honeywater and its second arm, the brook of the wet ledge, the brook under the fern. They play the stream that has passed, as loud as before. Pools and the still lanes of the Slow Water stay silent.
+
+## Under the ground: the Black Breath (wanted, for the day the hook is there)
+
+Numbers: `js/deep/numbers.js`. Where: `js/deep/swallow.js`, a stair round a drain, from .5 m down to -18.6 m, black glass and rock, wet. First rule: **what is above falls silent.** Sea, wind, birds, insects and leaves go in the picture in which he crosses the line, over some .4 s and not at once, or it sounds like a fault; of the sea only a pressure is left.
+
+| | what is wanted | when, how loud | what there is |
+|---|---|---|---|
+| 1 | **The draught, and its stopping**: the most important sound of the place. Air that comes up the pipe without a pause, broad and dull, 100 to 900 Hz, slow uneven swells, a little rougher at each bend. Moving air through stone: never a whistle, never an "oo", no two swells alike | always, -42. **It stops 6 s before the wave is where he stands**: over .5 s down to nothing. Nothing else stops it, and while it is still nothing else may begin: the drips hold their breath too | `snd/place/shore/cave_air_loop`, which plays in the sea cave, as a stand-in. To search: wind in a tunnel, a mine, a ventilation shaft without its motor |
+| 2 | the wave from afar: a pressure first, hardly a sound, below 150 Hz; it grows by weight and not by pitch | from 3.5 s before it, -46 up to -36 | the lowest of `big_fall`, or a far surf in a cave, slowed down |
+| 3 | **the Breath itself**: a wall of foul air, thick, with grit and wet in it, pushed past him. A front in .15 s, a body of 1.2 to 1.6 s, a tail that is drawn on up the stair behind him. Never a roar with a throat, never a word, never a note; no fire, no explosion | every 50 s, as it reaches him; -27, the loudest thing there. On a rib 5 dB less and duller: it goes by under him | nothing. To search: an air blast, a train that pushes air into a station before one hears the train, a bellows, a heavy tarpaulin in a storm |
+| 4 | what it does to him: his cloak torn back, once | with 3, if it strikes him | `foreman-air-and-leaves` (the cloak), `cloth_snap` |
+| 5 | what it leaves: it drains away down the stair, grit settles, thin foam goes out on the glass; then the draught begins again, slowly, over 3 s | 7 to 12 s after it | `shallows`, `lap`, dust from `foreman-foot` |
+| 6 | drips in a great pipe: single drops, seconds apart and never in step; half of them fall into standing water, half on glass. Each has a place, and a dull answer long after it from below. Never a tock that could be a note, never two of the same | 2 to 9 s apart, -44 to -38, from above and from the drain | `cave-drops` (fourteen passed), here with a longer, darker answer. To search: a drop in a cistern or a culvert |
+| 7 | the sea heard through 18 m of rock: no water any more, only weight: a slow heave every 7 to 11 s below 120 Hz, and now and then grit that answers it | always, -48; stronger toward the top of the stair | `sea_above`, cut off at 150 Hz; `cave_surf_loop` |
+| 8 | the drain in the middle: water far down that turns. Dull, without a gurgle | nearer than 14 m to its edge, -46 | `town-gutter` 02, slowed down and dark; `crane-falls` once it is heard |
+| 9 | his steps on wet carved stone: the stair's treads, then black glass in folds | `under` answers `rock` there today. Treads `wetstone`, passed. Glass: a wet sole on something perfectly smooth, no crunch, a short smack; to search | `steps/wetstone`; `glass-fast` is broken glass and wrong here |
+| 10 | the place answers: a long round pipe of glass, 1.5 to 2 s, dull, no flutter of separate knocks, no ring | on his steps, drips, blows | made in the page like the other echoes. The gorge's and the court's knock back one by one and may not be used |
+
+What the sound needs to know from the page, each picture: whether he is down and in which stretch; seconds until the wave reaches the spot where he stands (below 0: since it was there) and whether he stands on a rib; what is under his boot (`rock`, `glass`); how far the mouth is, for 1 and 7. Where the drips fall is written down by hand here.
+
+**To be settled by the Director:** the vision calls it a wave of foul AIR, the build sheet and the grey trial (`design/world/deep/BUILD.md`, `js/deep/wave.js`) draw glowing WATER that stands .9 m deep for 7 s. The list follows the vision. If it is water, 3 gets a second layer (the `hermit-wave` she picked) and 5 the wading.
+
 ## The town
 
 Wanted (list of Agent 189, 2027-01-02). Recordings lie in the media folder, `sources/<folder>`. Distances are metres out from the lift. Nothing musical. What moves and where: `gpu/town-stir.js`, `js/town-life.js`.
@@ -295,6 +333,50 @@ What is wanted stands beside each line in `js/palmthief-snd.js` and `js/shelldiv
 | Palm thieves | `thief-tapping` (the feet 01, the one knock 02), `thief-feet-in-water`, `thief-claw-shuts`, `thief-shell-rocks`, `thief-shell-hit`, `thief-shell-cracks`, `thief-claw-air`, `thief-shell-falls`, `thief-claw-creaks` |
 | Shell divers | `diver-surfaces`, `diver-bubbles` (the warning of the rise), `diver-shell-runs-out`, `diver-breath`, `diver-rim-grinds` (the warning of the push), `diver-shell-hit`, `diver-shell-breaks`, `diver-pieces-fall`, `diver-blade-air`, `diver-shell-into-man`, `diver-wades`, `diver-body-falls`, `diver-wet-feet` |
 | searched again | the Hermit's own drag `hermit-drag-again`; the Foreman's chain `foreman-chain-third`; the apes' grunt `ape-grunt` |
+
+## The Mason, the Night Hunter, the Drowned watchmen, the Glass wings, the Green Mantis
+
+Recordings laid out 2027-01-02, nothing cut, nobody has heard them; all five kinds still play only borrowed sounds. What is wanted stands beside each line of their `-snd.js` (Agent 190). Folders in *italics* were laid out earlier for somebody else and serve here as they are.
+
+| who | wanted | folders |
+|---|---|---|
+| The Mason, `js/mason-snd.js` | `mason-work` (the warning of the place), `mason-ground`, `mason-third` | `mason-maul` |
+| | `mason-breaks`, `mason-splits`, `mason-chips` | `mason-splits` |
+| | `mason-drag`, `mason-stuck`, grit of `mason-lift` | `mason-drag` |
+| | `mason-shaft` | `mason-shaft` |
+| | `mason-swing`, `mason-sweep` | *`foreman-pole-again`* |
+| | `mason-breath` (behind wood) | *`hauler-breath`* 04, 05 |
+| | `mason-step`, `mason-knees`, `mason-falls` | *`hauler-steps`*, *`hauler-fall`* |
+| | his chisel, if he ever has one | *`works-chisel`* |
+| The Night Hunter, `js/hunter-snd.js` | `hunter-leaf` (the only warning), `hunter-turn` (the warning of the throw) | `hunter-leaf` |
+| | `hunter-throw`, `hunter-thrust` | `hunter-shaft-leaves` |
+| | `hunter-sticks`, `hunter-plucks` | `hunter-sticks` |
+| | `hunter-through`, `hunter-chaff`, `hunter-fells` | `hunter-through` |
+| | `hunter-shaft` (the hand slides on the shaft) | *`hauler-cord-on-stone`*: skin on wood was not found |
+| | `hunter-breath`, `hunter-step`, `hunter-falls` | *`hauler-breath`* 07, *`green-litter-steps`*, *`hauler-fall`* 06 |
+| The Drowned watchmen, `js/watchman-snd.js` | gets up out of the water | *`diver-surfaces`* |
+| | the water runs out of his sleeves | `watchman-runs-off` |
+| | the spike over wet stone (the warning of the thrust) | `watchman-hook` |
+| | the pole swung; the butt set down | *`foreman-pole-again`*; *`foreman-knock`* 02, 05 |
+| | wading, wet bare feet, the blow, the fall | *`diver-wades`*, *`diver-wet-feet`*, *`diver-shell-into-man`*, *`diver-body-falls`* |
+| The Glass wings, `js/glasswing-snd.js` | `gw-rattle` (the warning of the dart) | `wing-rattle` |
+| | `gw-jump`, `gw-beat` | `wing-stroke` |
+| | `gw-pass` | `wing-dart` |
+| | `gw-break`, `gw-pane` | `wing-breaks` |
+| | `gw-crawl` | `wing-crawls` |
+| | `gw-falls` | *`diver-body-falls`* 04 |
+| The Green Mantis, `js/mantis-snd.js` | `mantis-rustle` (it STOPS before the cut) | `mantis-reeds` |
+| | `mantis-click` | `mantis-click` |
+| | `mantis-cut` | `hunter-shaft-leaves` 01, with a leaf of `mantis-leaves-beat` 03 |
+| | `mantis-arm`, `mantis-hit` | `mantis-arm` |
+| | `mantis-rattle` (the warning of the leaf fall) | `mantis-leaves-beat` |
+| | `mantis-step`, `mantis-land`, `mantis-stamp` | `mantis-stilts` |
+
+**The Night Hunter's silence is no recording.** Round him the insects and the leaves should fall silent before the leaf is heard. The beds of the open country can do that (they already give way behind a waterfall), but it tells the player that he is there, so it is a rule of the fight and waits for a decision. Nothing is built.
+
+**The mantis's silence** is only a warning if nothing of the rustle is left: a loop cut so that it may stop at any moment within .1 s, and the reeds of the place (`slow-reeds-wind`) must not be louder than she is at 10 m.
+
+Two warnings have to get quicker and louder but not higher: the Glass wings' rattle and the leaf fall. They will be set from single strokes, closer and closer, each at its own pitch; a recording simply played faster would climb and begin to sing.
 
 ## The Slow Water: sources to choose from (2027-01-02, nobody has heard them)
 

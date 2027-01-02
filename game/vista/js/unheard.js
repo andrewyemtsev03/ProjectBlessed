@@ -6,6 +6,9 @@ export const HELD=new Set([
  'town-work',       //   vats, pot and embers, pitch, the creel that drips, the bucket
  'town-wind',       //   cloth, ropes, the scale, chaff, nets, shutters, the door left ajar
  'town-gulls',      //   gulls below the Shore Arm, and their wings
+ 'fern-falls',      // falls-snd.js: the Fern Steps, their fall from before and from behind it, and the two ledges
+ 'white-falls',     //   the White Falls from far and near
+ 'stones-wet',      // wild-snd.js: his boots on the stones that stand in water, and behind the sheet: the wet stone of the shrine, which has passed
  'hermit',          // hermit-own-snd.js: the Hermit is his borrowed self (hermit-snd.js) until this goes
 ]);
 if(/[?&]unheard=1\b/.test(globalThis.location?.search||''))HELD.clear();

@@ -927,5 +927,22 @@
    "hermit-water-runs-off 01",
    "hermit-water-runs-off 02"
   ]
+ },
+ "falls": {
+  "bsb_0864": [
+   "green-stream 01"
+  ],
+  "fs_637979": [
+   "town-thin-falls 01"
+  ],
+  "fs_740274": [
+   "meadow-far 01"
+  ],
+  "fs_740275": [
+   "glade-fall 06"
+  ],
+  "fs_855904": [
+   "glade-fall 03"
+  ]
  }
 }

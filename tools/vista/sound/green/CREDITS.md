@@ -299,3 +299,8 @@ Cut and layered by `tools/vista/sound/green/`. All are Creative Commons Zero 1.0
 | hermit | [R23-21-Thunderous Waves.flac](https://archive.org/details/Red_Library_Water_1) | USC School of Cinematic Arts / Sunset Editorial | hermit-wave 01 |
 | hermit | [R26-21-Metal Hand Tools on Stone.flac](https://archive.org/details/Red_Library_Tools) | USC School of Cinematic Arts / Sunset Editorial | hermit-stone-hit 02 |
 | hermit | [R27-11-Water Splash Into and Out of Tub..flac](https://archive.org/details/Red_Library_Water_2) | USC School of Cinematic Arts / Sunset Editorial | hermit-stone-into-water 04, hermit-water-runs-off 01, hermit-water-runs-off 02 |
+| falls | [Brooklet](https://bigsoundbank.com/brooklet-s0864.html) | Joseph Sardin | green-stream 01 |
+| falls | [waterfall small stream nearby.flac](https://freesound.org/s/637979/) | kyles | town-thin-falls 01 |
+| falls | [Distant Waterfall](https://freesound.org/s/740274/) | Skannemusic | meadow-far 01 |
+| falls | [Small Waterfall (close)](https://freesound.org/s/740275/) | Skannemusic | glade-fall 06 |
+| falls | [Waterfall at Boise Creek CA](https://freesound.org/s/855904/) | CVLTIV8R | glade-fall 03 |
