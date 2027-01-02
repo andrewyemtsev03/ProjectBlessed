@@ -69,7 +69,7 @@ export class Under extends Level{
  walks(p){let s=this.down;if(s.closed(p.x,p.z,0))for(const o of this.here)if(o!==s&&!o.closed(p.x,p.z,0)){s=this.down=o;break}
   for(const n of s.nodes){if(!n.to||hyp(n.x-p.x,n.z-p.z)>NEXT)continue;const o=this.bring(n.to);if(o.ready&&!this.here.has(o))this.stand(o,true)}
   for(const o of [...this.here])if(o!==s&&!s.nodes.some(n=>n.to===o.id&&hyp(n.x-p.x,n.z-p.z)<NEXT+25))this.stand(o,false);
-  for(const o of this.here)o.step?.(this.dt,p);this.lend([...this.here],p)}
+  for(const o of this.here){o.step?.(this.dt,p);const n=o.disc?.news;if(n){o.disc.news=null;/* the ways found over its edge hold no longer */this.V.fight?.arena?.net?.clear?.();if(n==='goes')this.life?.wakes(o)}}this.lend([...this.here],p)}
  // once in every picture, as soon as he stands where he will be seen
  step(dt){const V=this.V,F=V.fight,p=F?.pos||V.walker.pos,q=this.was;this.at_=p;this.dt=dt;
   if(F&&this.F!==F&&V.packs){this.F=F;/* who wakes, or is set somewhere else, is in the country */outermost(F,'reset',this,(was,...a)=>{this.comes();return was(...a)});this.life=new Life(this,F,V.packs)}
