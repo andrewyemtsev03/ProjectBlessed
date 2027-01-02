@@ -1038,6 +1038,21 @@ After that:
 - (Done, fourth batch.) The Tyrant's old pain, effort, breath and death sound like compressed air and explosions beside the new throat (pain worst; the death "collapsing ground"). From the same throat recordings: short involuntary grunts, strained inhalations, failing breaths.
 - Her next three: (1) blade penetration and withdrawal, sword, dagger and Thorn-iron into flesh, hide and armour (done, fifth batch); (2) window glass, oak and straw impacts, different per weapon (done, sixth batch; the torch to be heard again); (3) the hero's roll and equipment: no recurring bright jingle, ground contact by place, heavy cloth, leather, restrained hardware (done, seventh batch).
 
+## Waiting for her ears (2027-01-02)
+
+Clips in the media folder. A set goes into the game when its name is taken out of `HELD` in `js/unheard.js`; the apes and the Quarry King need one import line each as well (at the head of their `*-own-snd.js`).
+
+| clips | part | `HELD` name |
+|---|---|---|
+| `barn1-*` 2 | (C) the Barn hogs' own feeding, grunts, pain; among the Tusk family | `barn-hogs` |
+| `meadow1-*` 4 | (C) the field outside the Shore Gate: swells, stirs, ticks, tall grass, the beds | `meadow` |
+| `apes1-*` 10 | (D) the Bough apes | `apes` |
+| `king1-*` 14 | (E) the Quarry King | `quarryking` |
+| `watch6-ropemen-*` 6 | (F) the sling's release and the iron hook, fourth time | `ropemen` |
+| `foreman1-*` 17 | (G) the Foreman | `foreman` |
+
+`watch5-ropemen-*` and older are replaced. Uncut folders under `sources/` for her: `king-block-drag-again`, `ape-hoot-again`, `ape-arm-again`, `rope-hook-again`, `foreman-pole-again`, `foreman-chain-again`.
+
 ## Waiting for the listener's choice of a source (2 January 2027, second half)
 
 Nothing of this is in the game. Folders in the media folder under `sources/`, one table each in [SOUND-SOURCES.md](SOUND-SOURCES.md): `glade-fall` (the waterfall in the fern glade); `green-air`, `green-insects`, `green-ferns`, `green-calls`, `green-stream`, `green-sea-above`, `green-sea-beach`, `green-litter-steps`, `green-mud-steps` (the open country, plan: [GREEN-SOUNDS.md](GREEN-SOUNDS.md)); `twin-pass`, `twin-start`, `twin-runout`, `twin-flesh`, `twin-fire` and the five of Ruinwheel's haul and Vesper Halo's point (the twin blades, plan: [TWINBLADE-SOUNDS.md](TWINBLADE-SOUNDS.md)). Asked for each: which file, and which seconds.
