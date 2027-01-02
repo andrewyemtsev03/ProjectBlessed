@@ -16,6 +16,8 @@ const arch=t=>{for(const [a,b] of SPANS)if(t>a&&t<b){const m=(a+b)/2,h=(b-a)/2,r
 export function edges(){return ARMS.map((a,i)=>{const c=ARMS[(i+1)%5],R=RIM,b1=c.b<a.b?c.b+360:c.b,t0=Math.sqrt(R*R-a.half**2),t1=Math.sqrt(R*R-c.half**2),L=[],put=(p,n,t,arm)=>{const q=L[L.length-1];if(q&&Math.hypot(p[0]-q.p[0],p[2]-q.p[2])<.05)return;L.push({p,n,t,arm,d:q?q.d+Math.hypot(p[0]-q.p[0],p[2]-q.p[2]):0})};
   const steps=(from,to,l)=>{const n=Math.max(1,Math.round(Math.abs(to-from)/l));return Array.from({length:n+1},(_,k)=>from+(to-from)*k/n)},da=dir(a.b),dc=dir(c.b);const way=t=>[FAR,...ROWS.flat().reverse(),t].flatMap((v,k,l)=>k?steps(l[k-1],v,1.5).slice(k>1?1:0):[]);for(const t of way(t0))put(on(a,t,a.half),[-da[1],da[0]],t,a);
   const b0=a.b+Math.asin(a.half/R)/RAD,b2=b1-Math.asin(c.half/R)/RAD;const mid=(a.b+b1)/2,w=Math.asin((HALL+.05)/R)/RAD;for(const b of [...steps(b0,mid-w,4),...steps(mid-w,mid+w,4),...steps(mid+w,b2,4)])put([...polar(R,b).slice(0,1),0,polar(R,b)[1]],dir(b),null,null);for(const t of way(t1).reverse())put(on(c,t,-c.half),[dc[1],-dc[0]],t,c);return{L,R,a,c,b0,b2}})}
+/* the halls one walks into, in their own numbers: bearing, from and to beside the middle, from and to metres out, how high the floor lies */
+export const FLOORS=[[258,-4.9,5.1,20.9,25.0,.02],[330,-4.9,4.3,20.6,26.9,.03],[114,-5.2,5.2,21.4,27.9,.07]];
 // may one stand there: m metres from every edge
 export const inside=(x,z,m=0)=>{const r=Math.hypot(x,z);if(r<RIM-m)return true;for(let i=0;i<5;i++){const a=ARMS[i],[dx,dz]=dir(a.b),t=x*dx+z*dz,s=-x*dz+z*dx;if(t>0&&Math.abs(s)<a.half-m&&t<FAR)return true;}return false};
 export function bridge({mats}){const root=new THREE.Group(),E=edges(),add=(H,m,n,o)=>{if(H.n){const q=H.mesh(m,n,o);root.add(q);return q}};
@@ -54,5 +56,5 @@ export function bridge({mats}){const root=new THREE.Group(),E=edges(),add=(H,m,n
  // where he may walk: a flat skin, one metre from every edge. It ends where the chains hang: at WALK on an arm that is not open yet, else at END, eighteen metres beyond the middle of its gate
  const W=new Heap(),M=.80;W.net(96,12,(i,j)=>{const [x,z]=polar(.01+(RIM-M-.01)*j/12,i*3.75);return[x,0,z,0,0]},{ring:true,to:()=>[0,1,0]});
  for(const a of ARMS){const to=open(a)?END:WALK,m=open(a)?98:24;W.net(4,m,(i,j)=>{const t=20.6+(to-20.6)*j/m,h=Math.min(a.half-1.35,half(a,t)-(a.id==='shore'?1:.35)),p=on(a,t,-h+2*h*i/4);return[...p,0,0]},{to:()=>[0,1,0]})}
- /* and the floor of the Rest Place, which is open to the square (gpu/town-halls.js) */{const [dx,dz]=dir(258);W.net(6,4,(i,j)=>{const s=-4.9+10*i/6,r=20.9+4.1*j/4;return[dx*r-dz*s,.02*Math.min(1,j),dz*r+dx*s,0,0]},{to:()=>[0,1,0]})}
+ /* and the floors of the halls that are open to the square (gpu/town-halls.js, gpu/town-works.js) */for(const [b,s0,s1,r0,r1,y] of FLOORS){const [dx,dz]=dir(b);W.net(6,4,(i,j)=>{const s=s0+(s1-s0)*i/6,r=j?r0+.3+(r1-r0-.3)*(j-1)/3:r0;return[dx*r-dz*s,y*Math.min(1,j),dz*r+dx*s,0,0]},{to:()=>[0,1,0]})}
  return{root,edges:E,walk:W.mesh(mats.ashlar,'walk')}}
