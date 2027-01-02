@@ -1,4 +1,4 @@
-/* What slabs.py, frieze.py and hole.py have made (shape.json, color.png, normal.png, rough.png in one folder) as a file of the game: one picture, one node for each thing in it.
+/* What slabs.py has made (shape.json, color.png, normal.png, rough.png in one folder) as a file of the game: one picture, one node for each thing in it.
    HERO_MODULES=<folder with node_modules> node pack.mjs <folder> [out.glb] [quality of the colour, 90] */
 import '../../hero/modules.mjs';import fs from 'node:fs';import path from 'node:path';import {fileURLToPath as F} from 'node:url';
 const {Document,NodeIO}=await import('@gltf-transform/core'),{EXTTextureWebP,EXTTextureAVIF,EXTMeshoptCompression,KHRMeshQuantization}=await import('@gltf-transform/extensions'),{MeshoptEncoder:E}=await import('meshoptimizer'),{quantize}=await import('@gltf-transform/functions'),{default:sharp}=await import('sharp');await E.ready;

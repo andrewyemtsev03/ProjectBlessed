@@ -1,0 +1,7 @@
+[
+ {"file": "fern_fall_loop.mp3", "group": "fern_fall", "lufs": -22.0, "loop": [0.2, 34.2]},
+ {"file": "fern_behind_loop.mp3", "group": "fern_behind", "lufs": -22.0, "loop": [0.2, 30.2]},
+ {"file": "fern_ledge_loop.mp3", "group": "fern_ledge", "lufs": -22.0, "loop": [0.2, 28.2]},
+ {"file": "big_fall_loop.mp3", "group": "big_fall", "lufs": -22.0, "loop": [0.2, 40.2]},
+ {"file": "big_fall_near_loop.mp3", "group": "big_fall_near", "lufs": -22.0, "loop": [0.2, 36.2]}
+]

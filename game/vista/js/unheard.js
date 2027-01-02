@@ -2,10 +2,21 @@
 // To let a set in: take its name out of HELD. To hear all of them in the page: &unheard=1. To throw one out for good: leave its name here, and delete its files.
 export const HELD=new Set([
  'steps-sand',      // his steps, each ground by itself: snd/steps/<ground>/ in the place of step_drift .. (sound.js: STRIDES)
- 'town-water',      // town-snd.js, the town by parts: the two gutters round the lift and the five thin falls
- 'town-work',       //   vats, pot and embers, pitch, the creel that drips, the bucket
- 'town-wind',       //   cloth, ropes, the scale, chaff, nets, shutters, the door left ajar
- 'town-gulls',      //   gulls below the Shore Arm, and their wings
+ 'fern-falls',      // falls-snd.js: the Fern Steps, their fall from before and from behind it, and the two ledges
+ 'white-falls',     //   the White Falls from far and near
+ 'stones-wet',      // wild-snd.js: his boots on the stones that stand in water, and behind the sheet: the wet stone of the shrine, which has passed
+ 'slow-reeds',      // road-snd.js: the Slow Water: reeds in a gust, stalks that touch, insects far apart
+ 'slow-water',      //   water at the edge and under the boards
+ 'slow-house',      //   the watcher's house and the blind boats: boards that give, a mask on its cord
+ 'slow-steps',      //   his boots on old planks, and through a hand or two of water
+ 'west-road',       //   the City Road: the Ark, the boats, reeds, a creek that runs over, his steps in turf and creek
+ 'south-road',      //   the Caravan Road: cloth on lines, the kiln, the dyers' drips, the pits, his steps on dry mud and clay
+ 'long-gold',       //   the Harvest Road: the mill's sails, the corn, his steps on chalk and straw
+ 'north-road',      //   the Lantern Road: firs, the wood ring, lamps, his steps on gravel, bark and logs
+ 'smithy',          // town-snd.js: the Smithy on the square: bellows, coals, beam, trough, links
+ 'crane-house',     //   the Crane House: wheel, rope, drips and the falls below its shaft, his steps on its boards
+ 'palm-thieves',    // palmthief-own-snd.js: is palmthief-snd.js until this goes
+ 'shell-divers',    // shelldiver-own-snd.js: is shelldiver-snd.js until this goes
  'hermit',          // hermit-own-snd.js: the Hermit is his borrowed self (hermit-snd.js) until this goes
 ]);
 if(/[?&]unheard=1\b/.test(globalThis.location?.search||''))HELD.clear();

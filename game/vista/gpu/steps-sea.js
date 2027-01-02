@@ -1,6 +1,6 @@
 // The sea at the Drowned Steps: one pass over the lit picture, as the Lost Shore's (gpu/shore-sea.js), with the tide and the breath of the Last Step in it (js/steps-tide.js; wgsl/steps-sea.wgsl, steps-tide.wgsl). Who wades in it stirs it as there: gpu/shore-wake.js, with the level of the tide (wgsl/steps-wake.wgsl).
 // level(x,z): how high the water stands there now, in the world: js/hero-wade.js and whoever else has to know how deep somebody stands. Without the waves, which are flat here
-// into: it is not a picture of its own but lies over another sea's, within the rim of the place: draw(.., out) says over which (js/steps-patch.js)
+// into: it is not a picture of its own but lies over another sea's, within the rim of the place: draw(.., out) says over which (gpu/steps-wild.js)
 import {Wake,FILES as WAKE} from './shore-wake.js';
 export const FILES=['steps-sea','steps-tide','steps-wake','shore-waves',...WAKE.filter(f=>f!=='shore-wake')];
 export class Sea{
