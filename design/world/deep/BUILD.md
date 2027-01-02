@@ -220,7 +220,7 @@ Metres are `[x, z]` of the world; a height is over the sea.
 - **The wave lights everything,** for the two seconds in which he can no longer use it for anything but running. That is the rule of the place, and it still holds: he sees six metres and a promise, and when he sees far, the water is there.
 
 #### 9. The Swallow
-126 m, 0.5 min; from +0.5 to -19 m; 7 m wide at least.
+127 m, 0.5 min; from +0.5 to -19 m; 7 m wide at least.
 - **The one thing:** A black spiral going down like water in a drain, and up out of it, along the inner edge, a thread of blue light comes to meet him, touches his boots and goes back down.
 - **On the screen:** a spiral: first down and to the right, then round, then up and to the left.
 - **Floor:** black glass in folds, wet; the first rib: rough pale-edged rock 1.8 m over the bed.

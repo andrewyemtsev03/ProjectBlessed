@@ -164,11 +164,11 @@ Made without any generation. W = what `shelldiver/body.mjs W` writes (the Rope m
 
 ## The Glass wings and the Green Mantis
 
-Both by hand, no generation: `plates.py` (shared: lofts, tubes, painted plates), `glasswing/make.py`, `mantis/make.py <work folder>`, then `PIECES=1 FOE_DIR=world/foes node ../shore-foes/9_pack.mjs <work folder> 3200` (mantis 7000). `PIECES=1` thins every joint's piece by itself: without it the far form, which also throws the shadow, has triangles stretched between two limbs. The plates in their `ref/` are painted. Ground of both pages: `js/place-sundial-reeds.js`.
+Both by hand, no generation: `plates.py` (shared: lofts, tubes, painted plates), `glasswing/make.py`, `mantis/make.py <work folder>`, then `PIECES=1 FOE_DIR=world/foes node ../shore-foes/9_pack.mjs <work folder> 3200` (mantis 8000). `PIECES=1` thins every joint's piece by itself: without it the far form, which also throws the shadow, has triangles stretched between two limbs. The plates in their `ref/` are painted. Ground of both pages: `js/place-sundial-reeds.js`.
 
 **Glass wings, `?enemy=glasswings`, kind `glasswing`.** `js/roam-glasswing.js` has the rules and numbers, `js/glasswing.js` the body. In a place: open water or mud 16 m across, .05 to .35 m deep, nothing solid in the lanes, reeds on one side at least; `place.perches=[[x,z,height],..]` are the reed heads they sit on, `place.depth(x,z)` the splashes.
 
-**Green Mantis, `?enemy=mantis`, lone spot `mantis`.** `js/mantis-rules.js` (numbers on top), `mantis.js`, `fight-mantis.js`, `roam-mantis.js`, `mantis-snd.js`. In a place: the edge of a reed wall 3.5 to 4 m high, rotationY out of it, level ground before it 14 m wide and 16 m deep, nothing solid within 9 m. DRY GROUND IS RIGHT FOR HER: nothing in her rules asks for water; up to .35 m of it only turns her dust into splashes. Look: `mantis/look.mjs` (hidden cut leaf kick arm die rules).
+**Green Mantis, `?enemy=mantis`, lone spot `mantis`.** `js/mantis-rules.js` (numbers on top), `mantis.js`, `fight-mantis.js`, `roam-mantis.js`, `mantis-snd.js`. In a place: the edge of a reed wall 3.5 to 4 m high, rotationY out of it, level ground before it 14 m wide and 16 m deep, nothing solid within 9 m. DRY GROUND IS RIGHT FOR HER: nothing in her rules asks for water; up to .35 m of it only turns her dust into splashes. SHE IS STRAW, NOT GREEN: body, wing cases and forearms are bundled dry reeds matched to the real `reeds_*` models, and green shows only inside her arms and under her wings when she opens them, which is half of her warning. So she needs the real reeds round her: tall ones at .25 to 1.5 m on both sides and behind, low ones before her feet, and a gap her width. Plates in use: `mantis/ref/*_dry.png` and `flash.png`; the green ones are the old look. Look: `mantis/look.mjs` (hidden cut leaf kick arm die rules).
 
 ## The River otters
 
@@ -176,4 +176,14 @@ Both by hand, no generation: `plates.py` (shared: lofts, tubes, painted plates),
 
 In a place: a pack anchor `kind:'otter'` in the middle of a pool or a stretch of river 16 m long and 5 m wide, .6 m deep or more (they swim from .5 m), that he can be let into or stand beside; its bank no higher than .5 m over the water and without a wall; dry or shallow ground beside it, 6 m across or more. `place.depth(x,z)` is a must: without it they do not know where the river is. `swim:[[x,z],..]` beside the anchor (or `place.swim`): the closed round they swim as one body, at least 18 m long, all of it deep; without it they look for one inside `radius`.
 
-Made without any generation: `otter/make.py C`, then `FOE_DIR=world/foes 9_pack.mjs C 3600` (NOT with `PIECES=1`: its back is one skin over twelve joints). Plate: `otter/ref/otter.png`, painted. Look: `otter/look.mjs peace,shoot` · `snap,tail,dead` · `mind`.
+Made without any generation: `otter/make.py C`, then `FOE_DIR=world/foes 9_pack.mjs C 3600` (NOT with `PIECES=1`: its back is one skin over twelve joints). Plate: `otter/ref/otter.png`, painted. The sheet carries six throats side by side and `otter.js wears()` moves each animal to its own; `dries:[2.5,5]` in the rules is how long ashore until the coat is dry and brown. On water their warning is the water's own (`js/water-warns.js`: froth round the spot, a hump drawing toward it), on dry ground the ground mark. `gpu/water-tint.js dye(world,{keep,murk,near,far})` gives one place its own water colour without touching the shared shader. Look: `otter/look.mjs coat` · `peace,shoot` · `snap,tail,dead` · `mind`.
+
+## The Moss Sloth
+
+`?enemy=sloth`, number 17, lone spot `sloth`. `js/sloth-rules.js` (numbers on top, ours marked "proposal"), `sloth.js` (the body, no clips), `fight-sloth.js`, `roam-sloth.js`, `sloth-snd.js` (all borrowed; what is wanted stands there), `place-sundial-ring.js` (trial ground).
+
+Its own thing: ITS MOSS IS ITS HEALTH. Fourteen cushions sit on its back; they fall where it is struck, stay on the ground, and what is left is what it has left. Asleep it is a mossed boulder among boulders, breathing; when he comes within 8 m the breath stops, and that is the first warning.
+
+In a place: level earth 16 m across, nothing solid within 6.5 m of it, grey boulders of its own size beyond that, so that it is one of them. Dry ground.
+
+Made without any generation: `sloth/make.py C`, then `FOE_DIR=world/foes 9_pack.mjs C 7000` (NOT with `PIECES=1`: one skin). Plates `sloth/ref/{sloth,moss}.png`, painted. Look: `sloth/look.mjs asleep,mow` · `pull,sit,moss` · `die` · `rules`.
