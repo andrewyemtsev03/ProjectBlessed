@@ -78,9 +78,9 @@ if what=='make':
   L=c@K;hi=nd.gaussian_filter(L,1.0)-nd.gaussian_filter(L,13);wart=ss((nd.gaussian_filter(c[...,0]-c[...,2],1.2)-.30)/.25)*ss((hi+.02)/.10);soft=k=='back'
   Hh=(hi*(9 if soft else 13)+(0 if soft else wart*4.5));Hh=nd.gaussian_filter(Hh,.9)
   # light and shade of the painting go out as far as they are its roundness
-  low=nd.gaussian_filter(L,26);c=c*np.clip((.34 if not soft else .56)/np.maximum(low,.06),.72,1.35)[...,None]**.55
+  low=nd.gaussian_filter(L,26);c=c*np.clip((.34 if not soft else .56)/np.maximum(low,.06),.72,1.35)[...,None]**.34
   lum=(c@K)[...,None];pale=ss((lum[...,0]-.42)/.2)*ss((.42-(c.max(2)-c.min(2))/(c.max(2)+1e-3))/.2)
-  if not soft:c=lum+(c-lum)*1.06;c=c*np.array([.92,.80,.80],'f4')# wine-red, not orange, in the sun of the shore
+  if not soft:c=lum+(c-lum)*1.06;c=c*np.array([.93,.85,.82],'f4')# wine-red, not orange, in the sun of the shore
   else:c=c*np.array([.90,.84,.80],'f4')
   ro=(.30 if soft else .44+.20*pale-.10*wart);ao=np.clip(1+2.0*np.minimum(hi,0),.45,1);pic=[np.clip(c,0,1),Hh[...,None],np.stack([ao,np.broadcast_to(ro,ao.shape),0*ao],-1)]
   if rot:pic=[np.rot90(q,1) for q in pic]# its front to the left
@@ -88,8 +88,8 @@ if what=='make':
   h_=pic[1][...,0]*s;dx=(np.roll(h_,-1,1)-np.roll(h_,1,1))*.5;dy=-(np.roll(h_,-1,0)-np.roll(h_,1,0))*.5;q=np.stack([-dx,-dy,np.ones_like(dx)],-1);q/=np.linalg.norm(q,axis=-1)[...,None];sl=np.s_[y:y+hh,x:x+ww];col[sl],nor[sl],orm[sl]=pic[0],q*.5+.5,pic[2]
  # small things: black of the eye, a feeler, pale horn, a stalk
  TY=AH-64;TILE={}
- for i,(k,a,b,r) in enumerate((('eye',(.012,.010,.012),(.012,.010,.012),.08),('feeler',(.40,.13,.06),(.62,.33,.20),.5),('horn',(.62,.48,.33),(.34,.17,.09),.5),('stalk',(.55,.24,.15),(.74,.62,.48),.42))):
-  v,u=np.mgrid[0:64,0:128];f=(u/127)[...,None];f=(np.sin(u*.9)*.5+.5)[...,None]*.7 if k=='feeler' else f;s=np.s_[TY:AH,i*128:i*128+128];col[s]=np.array(a)*(1-f)+np.array(b)*f;orm[s]=[1,r,0];nor[s]=[.5,.5,1];TILE[k]=(i*128,TY)
+ for i,(k,a,b,r) in enumerate((('eye',(.012,.010,.012),(.012,.010,.012),.08),('feeler',(.40,.13,.06),(.62,.33,.20),.5),('horn',(.62,.48,.33),(.34,.17,.09),.5),('stalk',(.55,.24,.15),(.74,.62,.48),.42),('skin',(.60,.40,.37),(.44,.25,.25),.36),('wart',(.42,.10,.04),(.86,.50,.22),.40),('barn',(.38,.35,.30),(.80,.77,.69),.85),('weed',(.10,.15,.04),(.27,.33,.10),.5))):
+  v,u=np.mgrid[0:64,0:128];f=(u/127)[...,None];f=(np.sin(u*.9)*.5+.5)[...,None]*.7 if k=='feeler' else (np.sin(u*.55)*.5+.5)[...,None]*(.45+.55*f) if k=='skin' else f;s=np.s_[TY:AH,i*128:i*128+128];col[s]=np.array(a)*(1-f)+np.array(b)*f;orm[s]=[1,r,0];nor[s]=[.5,.5,1];TILE[k]=(i*128,TY)
  tile=lambda k,u,v:np.stack([(TILE[k][0]+8+112*np.clip(u,0,1))/AW,(TILE[k][1]+8+48*np.clip(v,0,1))/AH],-1)
  def uvof(k,px):
   D,R,gx,gy=maps[k];at=lambda M:nd.map_coordinates(M,[px[:,1],px[:,0]],order=1,mode='nearest');d,r=at(D),at(R);t=np.clip(1-d/r,0,1);t2=t*.25+.75*np.arcsin(t)*2/np.pi;mv=(r*(1-t2)-d)*.95;qx,qy=px[:,0]+at(gx)*mv,px[:,1]+at(gy)*mv;x,y,rot,s,hh,ww=lay[k];h,w=cuts[k][1].shape
@@ -105,6 +105,44 @@ if what=='make':
  for gi,k in enumerate(NAMES):
   tr=near[G[near[:,0]]==gi];u,inv=np.unique(tr,return_inverse=True);base[k]=(P[u],N[u],uvof(k,PX[u]),inv.reshape(-1,3));print(k,len(tr),end='  ')
  print()
+ LONG={k:frame(k,cuts[k][2])[5] for k in NAMES};GAP=.066;bell=lambda u,a,b:np.exp(-((u-a)/b)**2)
+ def room(k,z):# a shell ends before its joint: what bends there is skin
+  L=LONG[k];return GAP+(z+.05*L)*((L-GAP)/(1.05*L) if 'foot' in k else (L-2*GAP)/(1.1*L))
+ def shaped(k,p):
+  p=p.copy();L=LONG[k];u=np.clip(p[:,2]/L,0,1);foot='foot' in k;s=.93-.17*bell(u,.17,.10)+.20*bell(u,.0,.07)+(0 if foot else .24*bell(u,1.,.075)-.08*bell(u,.80,.07));H=max(abs(p[:,1]).max()*.55,.05);y=p[:,1]/H
+  p[:,0]*=s*(1-.46*np.clip(y,0,1)**1.4-.14*np.clip(-y,0,1));p[:,1]*=s*(1+.10*np.clip(y,0,1));p[:,2]=room(k,p[:,2]);return p
+ def normals(p,t):
+  n=np.zeros_like(p);f=np.cross(p[t[:,1]]-p[t[:,0]],p[t[:,2]]-p[t[:,0]])
+  for i in range(3):np.add.at(n,t[:,i],f)
+  return n/(np.linalg.norm(n,axis=1)[:,None]+1e-12)
+ for k in NAMES:
+  p,nn,uv,t=base[k]
+  if k.startswith(('leg_','shear_arm','shear_wrist','claw_arm','claw_wrist')):
+   if k.startswith('leg_'):p=shaped(k,p)
+   else:p=p.copy();L=LONG[k];g=GAP*.9;p[:,2]=g+(p[:,2]+.05*L)*(L-2*g)/(1.1*L)
+   q=normals(p,t);q*=np.sign((q*nn).sum(1).mean());nn=q
+  if k=='back':# folds of skin, tighter toward its end
+   p=p.copy();z=-p[:,2];w=1+.055*np.sin(z*17)*np.clip(z*2,0,1);p[:,0]*=w;p[:,1]*=w;q=normals(p,t);q*=np.sign((q*nn).sum(1).mean());nn=q
+  base[k]=(p,nn,uv,t)
+ def ball(b,c,r,rz,key='skin',m=10,n=8):# the soft of a joint, in rings
+  a=np.linspace(0,np.pi,n+1);f=np.arange(m+1)*2*np.pi/m;v,nn,t=[],[],[]
+  for i,x in enumerate(a):
+   q=max(np.sin(x),.02)*r*(1+.05*(-1)**i);v.append(np.c_[np.cos(f)*q,np.sin(f)*q,np.full(m+1,-np.cos(x)*rz)]+c);nn.append(np.c_[np.cos(f)*np.sin(x),np.sin(f)*np.sin(x),np.full(m+1,-np.cos(x))]);t.append(tile(key,np.full(m+1,i/n),f/6.3))
+  m+=1;I=[[i*m+j,i*m+j+1,(i+1)*m+j] for i in range(n) for j in range(m-1)]+[[i*m+j+1,(i+1)*m+j+1,(i+1)*m+j] for i in range(n) for j in range(m-1)];v=np.concatenate(v);put(v,np.concatenate(nn),np.concatenate(t),np.array(I),one(b,len(v)))
+ def knob(p,d,r,h,b,key='wart',n=6,open_=False):# a wart, or a barnacle: open at its top
+  d=d/np.linalg.norm(d);a=np.cross(d,[0,0,1.] if abs(d[2])<.9 else [1.,0,0]);a/=np.linalg.norm(a);c=np.cross(d,a);f=np.arange(n)*2*np.pi/n;C=np.outer(np.cos(f),a)+np.outer(np.sin(f),c);p=p-d*h*.25;v=np.r_[p+C*r,p+C*r*(.50 if open_ else .72)+d*h,[p+d*h*(.45 if open_ else 1.3)]];nn=np.r_[C+d*.25,C*.8+d*.6,[d]];uu=np.r_[np.zeros(n)+.35,np.ones(n),[0 if open_ else 1]]
+  put(v,nn/np.linalg.norm(nn,axis=1)[:,None],tile(key,uu,np.r_[f,f,0]/6.3),np.array([[i,(i+1)%n,n+i] for i in range(n)]+[[(i+1)%n,n+(i+1)%n,n+i] for i in range(n)]+[[n+i,n+(i+1)%n,2*n] for i in range(n)]),one(b,2*n+1))
+ def spots(k,n,up=-9,z0=.1,z1=.9,apart=.1,R=np.random.RandomState(11)):# so many places on a piece, none beside another
+  p,nn,_,_=base[k];z=(p[:,2]-p[:,2].min())/np.ptp(p[:,2]);c=np.where((nn[:,1]>up)&(z>z0)&(z<z1))[0];out=[]
+  for i in R.permutation(c):
+   if all(np.linalg.norm(p[i]-p[j])>apart for j in out):out.append(i)
+   if len(out)>=n:break
+  return [(p[i],nn[i]) for i in out]
+ def weed(p,nn,b,l,w,R):# a ribbon that lies back over the shell and hangs off it
+  d=np.array([R.uniform(-.5,.5),0,-1.]);d-=nn*(d@nn);d/=np.linalg.norm(d)+1e-9;s_=np.cross(d,nn);v,uu=[],[];q=p+nn*.012
+  for i in range(6):
+   e=i/5;v+=[q-s_*w*(1-e*.85),q+s_*w*(1-e*.85)];uu+=[[e,0],[e,1]];q=q+(d+np.array([0,-.75*e*e,0])+s_*.35*np.sin(i*1.9+p[0]*9))*l/5+nn*(.02 if i<2 else 0)
+  v=np.array(v);uu=np.array(uu);I=np.array([[2*i,2*i+1,2*i+2] for i in range(5)]+[[2*i+1,2*i+3,2*i+2] for i in range(5)]);put(v,np.tile(nn,(12,1)),tile('weed',uu[:,0],uu[:,1]),I,one(b,12));put(v-nn*.002,np.tile(-nn,(12,1)),tile('weed',uu[:,0],uu[:,1]),I[:,::-1],one(b,12))
  def cone(p,d,l,r,b,tilekey='horn'):# a spine
   d=d/np.linalg.norm(d);a=np.cross(d,[0,0,1.] if abs(d[2])<.9 else [1.,0,0]);a/=np.linalg.norm(a);c=np.cross(d,a);f=np.arange(4)*2*np.pi/4;ring=p+np.outer(np.cos(f),a)*r+np.outer(np.sin(f),c)*r;v=np.r_[ring,[p+d*l]];nn=np.r_[np.outer(np.cos(f),a)+np.outer(np.sin(f),c),[d]];put(v,nn,tile(tilekey,np.r_[np.zeros(4),1],np.r_[f/6.3,.5]),np.array([[i,(i+1)%4,4] for i in range(4)]),one(b,5))
  def tube(z,r,w,key,uv=None,sides=6):
@@ -122,13 +160,39 @@ if what=='make':
    for x in np.arange(w*.16,w*(.72 if k=='leg_foot' else .86),{'leg_hip':75,'leg_thigh':88,'leg_shin':78,'leg_foot':84}[k]):
     x=int(x+rnd.uniform(-14,14));c=np.where(t[:,x])[0]
     if len(c)<8:continue
-    y=c[0]+3 if side<0 else c[-1]-3;E.append((local(k,t,np.array([float(x)]),np.array([float(y)]),np.zeros(1))[0],-side))
+    y=c[0]+3 if side<0 else c[-1]-3;E.append((shaped(k,local(k,t,np.array([float(x)]),np.array([float(y)]),np.zeros(1)))[0]*[1,.94,1],-side))
   edge[k]=E
+ warts={k:spots(k,{'leg_hip':7,'leg_thigh':15,'leg_shin':12,'leg_foot':9}[k],up=-.35,apart=.13) for k in('leg_hip','leg_thigh','leg_shin','leg_foot')}
  for s in'lr':
   for i in range(4):
    for b in('hip','thigh','shin','foot'):
     inst('leg_'+b,'%s%d%s'%(s,i,b),LS[i])
-    for e,sd in edge['leg_'+b]:cone(e*LS[i]+[rnd.uniform(-.05,.05),0,0],np.array([rnd.uniform(-.35,.35),sd*.75,.85]),LS[i]*rnd.uniform(.08,.15),.017,'%s%d%s'%(s,i,b))
+    for e,sd in edge['leg_'+b]:cone(e*LS[i]+[rnd.uniform(-.05,.05),0,0],np.array([rnd.uniform(-.35,.35),sd*.75,.85]),LS[i]*rnd.uniform(.10,.20),.030,'%s%d%s'%(s,i,b))
+    n_='%s%d%s'%(s,i,b);kk='leg_'+b;p=base[kk][0]
+    for q,d in warts[kk]:knob(q*LS[i],d,LS[i]*rnd.uniform(.022,.040),LS[i]*.030,n_,n=5)
+    if b!='foot':# the knuckle: a crown of horn round the far end
+     e=p[abs(p[:,2]-(LONG[kk]-GAP*1.7))<.05];c=e.mean(0);r=np.sqrt(((e-c)[:,:2]**2).sum(1)).mean()
+     for a in np.linspace(.25,np.pi-.25,5):d=np.array([np.cos(a),np.sin(a),0]);f=np.argmax((e-c)@d);cone((c+(e[f]-c)*.93)*LS[i],d+[0,0,.95],LS[i]*(.13+.13*np.sin(a)),.052*LS[i],n_)
+    e=p[p[:,2]<p[:,2].min()+.07];ball(n_,np.array([0,0,-.0]),LS[i]*np.sqrt((e[:,:2]**2).sum(1)).mean()*.74,LS[i]*.155)
+ # the claws: soft skin at elbow and wrist, warts, spines along the back of the hand, barnacles in clusters, weed
+ RR=np.random.RandomState(23)
+ for a,s in(('G','claw_'),('S','shear_')):
+  g=1 if a=='G' else .62
+  for b in('arm','wrist','palm'):
+   p=base[s+b][0];z0=max(p[:,2].min(),-.02);e=p[(p[:,2]>z0)&(p[:,2]<z0+.10)];ball(a+b,np.array([0,0,.0]),np.sqrt((e[:,:2]**2).sum(1)).mean()*.80,.20*g+.03)
+   for q,d in spots(s+b,{'arm':12,'wrist':6,'palm':26}[b],up=-.2,apart=.15*g,R=RR):knob(q,d,RR.uniform(.030,.052)*g,.040*g,a+b,n=5)
+   for q,d in spots(s+b,{'arm':7,'wrist':4,'palm':9}[b],up=.35,apart=.2*g,R=RR):cone(q,d+[0,0,.8],RR.uniform(.10,.19)*g,.045*g,a+b)
+  for b,n in(('palm',5 if a=='G' else 2),('arm',2)):
+   for q,d in spots(s+b,n,up=.25,z0=.12,z1=.62,apart=.34*g,R=RR):
+    P_,N_,_,_=base[s+b];near_=np.where((np.linalg.norm(P_-q,axis=1)<.17*g)&(N_[:,1]>0))[0];got=[]
+    for i in RR.permutation(near_):
+     r=RR.uniform(.035,.085)*g
+     if all(np.linalg.norm(P_[i]-o)>(r+w)*.85 for o,w in got):got.append((P_[i],r));knob(P_[i],N_[i]+.15*RR.randn(3),r,r*1.05,a+b,'barn',n=7,open_=True)
+     if len(got)>=6:break
+  for b,n in(('palm',5 if a=='G' else 2),('arm',3)):
+   for q,d in spots(s+b,n,up=.1,z0=.08,z1=.6,apart=.16,R=RR):
+    for _ in range(3):weed(q+RR.uniform(-.03,.03,3),d,a+b,RR.uniform(.30,.62)*g,.030,RR)
+ for q,d in spots('shell',7,up=.4,z0=.1,z1=.8,apart=.16,R=RR):knob(q,d,RR.uniform(.03,.06),.05,'Body','barn',n=7,open_=True)
  for i in range(4):inst('leg_foot','M%d'%i,.30 if i<2 else .22)
  for e in('EyeL','EyeR'):
   tube(np.array([0,.10,.30,.52,.64,.68]),np.array([.075,.062,.046,.050,.070,.060]),lambda v,e=e:one(e,len(v)),'stalk',sides=8)

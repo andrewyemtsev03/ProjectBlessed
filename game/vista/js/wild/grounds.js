@@ -5,5 +5,5 @@ const stack=async(url,srgb)=>{const b=await(await fetch(url)).blob(),i=await cre
 const flat=(a,n,mips=true)=>{const t=new THREE.DataTexture(a,n,n,THREE.RGBAFormat,THREE.UnsignedByteType);t.magFilter=THREE.LinearFilter;t.minFilter=mips?THREE.LinearMipmapLinearFilter:THREE.LinearFilter;t.generateMipmaps=mips;t.anisotropy=4;t.needsUpdate=true;return t};
 // numbers that no card may smooth by itself: where a slab lies (js/wild/dress/plan.js, slabs)
 const raw=R=>{const t=new THREE.DataTexture(R.D,R.w,R.h,THREE.RGBAFormat,THREE.FloatType);t.magFilter=t.minFilter=THREE.NearestFilter;t.generateMipmaps=false;t.needsUpdate=true;return t};
-export const grounds=()=>{const at=f=>new URL('../../assets/world/'+f,import.meta.url).href;return Promise.all([stack(at('grounds.avif'),true),stack(at('groundsn.avif'),false)]).then(([hue,lie])=>({hue,lie}))};
+let once;export const grounds=()=>once??=load();const load=()=>{const at=f=>new URL('../../assets/world/'+f,import.meta.url).href;return Promise.all([stack(at('grounds.avif'),true),stack(at('groundsn.avif'),false)]).then(([hue,lie])=>({hue,lie}))};
 export const painted=p=>({A:flat(p.A,p.n),B:flat(p.B,p.n),D:flat(p.D,p.m),...(p.R?{R:raw(p.R),Rat:[p.R.x0,p.R.z0,p.R.c],end:p.R.ends[0]}:{})});

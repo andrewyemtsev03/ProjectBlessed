@@ -4,8 +4,9 @@
    solid may be several: [[x, z, radius], [x, z, half x, half z] ...]
    under: he walks on it or inside it: it covers nobody (tools/vista/world/hides.mjs)
    solid: what stops him: a radius in metres, or [half x, half z]; left out: nothing
+   made: {of: what it is made of, ..} for what is built in code: gpu/wild/hewn.js paints it, its corners carry metres
    After a change of file, base or cut, and after a new model: node tools/vista/world/kit.mjs (the shorter lists of triangles for the distance, their shadows, their light copies) */
-import {SCORED} from './court.js';
+import {SCORED} from './court.js';import {FIRE,PIT} from './camp.js';
 export const KIT={
 /* the First Green's own stone, as its maker left it: no moss of ours; the yellow in it taken back a little where it lies beside the road's pale slabs */
  guardian:{file:'world/green/guardian/guardian',solid:[2.26,2.39]},
@@ -85,6 +86,21 @@ Object.assign(KIT,Object.fromEntries(['meadow_grass','meadow_grass_b','meadow_gr
 /* THE COURT AND THE CAMP (court.js, camp.js). scored: old lines a block has ploughed into the slabs, drawn into its own colour. The sledge stops him by its two beams, and by what lies on it; its ropes and the King's (tools/vista/world/court.mjs) he steps over */
 Object.assign(KIT,{court_floor:{file:'world/green/watch_floor/watch_floor',shade:false,scored:SCORED},guardian_fallen:{file:'world/green/guardian_fallen/guardian_fallen',solid:[[-4.8,0,2.6,1.8],[5.1,0,2.4,1.5],[5,-3.9,2.3]]},
  sledge:{file:'world/green/sledge/sledge',solid:[[0,-1.75,5.4,.45],[0,1.75,5.4,.45]]},sledge_ropes:{file:'world/green/sledge_ropes/sledge_ropes',shade:false},
- king_rope:{file:'world/court',node:'king_rope',tint:[.80,.76,.70]},king_rope_end:{file:'world/court',node:'king_rope_end',tint:[.80,.76,.70]},hair_fig:{file:'world/court',node:'hair_fig',shade:false},hair_bark:{file:'world/court',node:'hair_bark',shade:false}});
+ hair_fig:{file:'world/court',node:'hair_fig',shade:false},hair_bark:{file:'world/court',node:'hair_bark',shade:false}});
+/* WHAT HANDS HAVE MADE OR LEFT (tools/vista/world/works.mjs): in the Carvers' Yard, before their camp, and the Dry Stair. One thing may be several of these, set at one and the same place: a bar of wood, and the cloths, masks and rope on it */
+const works=(n,made,o)=>({file:'world/works',node:n,made,...o});
+Object.assign(KIT,{chip_heap:works('chip_heap',{of:'chips'},{solid:1.05}),chip_bank:works('chip_bank',{of:'chips'},{solid:[1.7,.5]}),chip_spill:works('chip_spill',{of:'chips'},{shade:false}),half_freed:works('half_freed',{of:'hewn',own:5,lines:0},{solid:[[0,-1.55,2.9,.35]]}),levers:works('levers',{of:'wood'}),
+ fire_wood:works('fire_wood',{of:'wood'},{solid:[1.15,.3]}),chop_block:works('chop_block',{of:'wood'},{solid:.34}),axe_iron:works('axe_iron',{of:'iron'},{shade:false}),wood_chips:works('wood_chips',{of:'wood'},{shade:false}),
+ line_wood:works('line_wood',{of:'wood'},{solid:[[-2.1,0,.12],[2.1,0,.12]]}),line_cloth:works('line_cloth',{of:'linen'},{solid:[[0,0,1.9,.10]]}),line_masks:works('line_masks',{of:'mask'},{shade:false}),line_rope:works('line_rope'),rope_coil:works('rope_coil',undefined,{tint:[.80,.76,.70],shade:false}),jars:works('jars',{of:'clay'},{solid:[[-.42,.05,.24],[.3,-.1,.26]]}),
+ camp_coals:works('camp_coals',{of:'coals',glow:[FIRE[0],FIRE[1]+.11,FIRE[2]],wide:.60}),
+ dry_stair:works('dry_stair',{of:'hewn',own:2,wet:.6,pale:1.16,steps:[PIT.run/22,PIT.y-.08],sinks:[PIT.y-.3,PIT.y-PIT.deep+.3]}),dry_door:works('dry_door',{of:'hewn',own:7,pale:.55,sinks:[PIT.y-.6,PIT.y-PIT.deep+.3]},{solid:[[0,0,.3,2.1]]}),
+ rock_door:{file:'world/green/rock_door/rock_door',solid:[[-4,0,2,3.2],[4,0,2,3.2]]},wall_walkers:{file:'world/deep/wall_walkers/wall_walkers'},wall_walkers_back:{file:'world/deep/wall_walkers_back/wall_walkers_back'},road_kerb:{file:'world/deep/road_kerb/road_kerb',solid:[1.5,.3]},road_kerb_end:{file:'world/deep/road_kerb_end/road_kerb_end',solid:[.4,.3]},windlass:{file:'world/deep/windlass/windlass',solid:1},
+ /* her neighbour by the court, so long down and so grown over that one has to look twice */guardian_green:{file:'world/green/guardian/guardian',tint:[.74,.78,.66],moss:1,grey:.5,wrap:.9,solid:[2.26,2.39]}});
+/* THE SET PIECES OF THE TWO GREAT FIGHTS (assets/world/green, its kit.json, groups 9 and 10: how each is laid). Flat ones he walks over. Not taken: its patches of chips, the track in chips and the two small heaps (this yard's floor is painted, and their loose edge shows as black holes on it). `split_block` is their wedge_row */
+const set=(n,o)=>({file:`world/green/${n}/${n}`,...o}),flat={shade:false};
+Object.assign(KIT,{...Object.fromEntries(['king_scar','king_scar_bend','king_scar_hit','king_scar_hole','king_groove','king_groove_bend','king_sunk'].map(n=>[n,set(n,flat)])),king_slab:set('king_slab'),king_heap:set('king_heap',{solid:[1.9,1.3]}),king_trunk:set('king_trunk',{solid:[3.05,.5],shade:{hair:false}}),
+ king_rope_end:set('king_rope_end',flat),king_rope_end_b:set('king_rope_end_b',flat),king_ropes:set('king_ropes',{shade:{worn:false}}),
+ chip_heap_l:set('chip_heap_l',{tint:[.86,.87,.88],solid:[2.6,1.7]}),...Object.fromEntries(['cut_bed','wedge_line','wedge_line_long','mason_marks','rock_track','rock_track_end'].map(n=>[n,set(n,flat)])),half_block:set('half_block',{solid:[[0,-.3,2.1,1.35]]}),roller_stack:set('roller_stack',{solid:[1.7,.75]}),split_block:set('wedge_row',{solid:[2.15,1.3]}),block_rollers:set('block_rollers',{solid:[1.85,1.1]}),sledge_lashing:set('sledge_lashing'),
+ /* before the Carvers' Camp (group 12) */rope_walk:set('rope_walk',{solid:[[0,0,5.3,.7],[-2.55,-1.3,1.5,.15]]}),rope_coils:set('rope_coils',{solid:[[.66,-.3,.45]]}),hook_rack:set('hook_rack',{solid:[1.45,.7]}),hide_frame:set('hide_frame',{solid:[1.25,1.1]}),fern_logs:set('fern_logs',{solid:[[0,-.15,1.75,.95],[-.4,1.35,1.35,.22]]}),tally_post:set('tally_post',{solid:.2}),sledge_runner:set('sledge_runner',{solid:[2.1,.5]}),shell_midden:set('shell_midden',{shade:{shells:false}})});
 /* from how far off each shorter list is taken, in lengths of the thing itself; beyond the last it is not drawn */
 export const FAR=[9,26,70,230];
