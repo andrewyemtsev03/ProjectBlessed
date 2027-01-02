@@ -232,7 +232,7 @@ Numbers: `js/deep/numbers.js`. Where: `js/deep/swallow.js`, a stair round a drai
 
 What the sound needs to know from the page, each picture: whether he is down and in which stretch; seconds until the wave reaches the spot where he stands (below 0: since it was there) and whether he stands on a rib; what is under his boot (`rock`, `glass`); how far the mouth is, for 1 and 7. Where the drips fall is written down by hand here.
 
-Agent 154's hook has begun (`js/wild/under-snd.js`: `VOICES`, the country falls silent by itself below). It gives where he stands, the stretches round him and the metres to the door. **Still to come from it, before 1 to 5 can be wired:** the seconds until the wave is where he stands (below 0: since it was there), on a rib or not, glass or rock under his boot. Until then nothing is cut for the wave.
+Agent 154's hook is ready (`js/wild/under-snd.js`: `VOICES`; the country falls silent by itself below). It gives all that 1 to 8 need: `at.breath.since` (-6 to 0: the stillness before the front, then the seconds after it), `.wind` (1 blows up the pipe, 0 still, less: drawn down), `.front` (metres), `.depth` (water he stands in), `at.runs` (the nearest water that runs down) and `at.door`. Not told: whether he stands on a rib, and glass: the Swallow answers `rock` everywhere, though it is black glass now. Nothing is cut and no voice is written: first the listener chooses from the eight `under-*` folders.
 
 **Settled (the Director, 2027-01-02): the wave is foul AIR,** with its six seconds of warning, and the warning is that the draught stops. The pictures of the grey trial (`js/deep/wave.js`) still draw glowing water .9 m deep for 7 s; if that stays, 3 gets a second layer (the `hermit-wave` she picked) and 5 the wading.
 
@@ -424,13 +424,22 @@ A breath that is held is only a warning if the breath before it was noticed: the
 | `suncat-claws` 4 | through turf; on stone as it climbs back | `suncat-claws` |
 | `suncat-hit` 5 | a blade in short fur over hard muscle | `suncat-hit` |
 
-**The cough has to be built.** A leopard saws out and in. No free recording of it was found. The throat would come from a wild lion's last grunts (`suncat-cough` 01), the stroke inward from a donkey's hoarse breath (02) or as a grain from a real saw (03), and the distance from one filter and one short answer of the open ground, so that nobody hears three animals. The cleanest way out is one that only the owner can allow: "Jaguar saw" on Wikimedia Commons is the real call, 1.4 s, but CC BY 4.0: the zoo's channel would have to stand in the credits.
+**The cough has to be built.** A leopard saws out and in. No free recording of it was found. The throat would come from a wild lion's last grunts (`suncat-cough` 01), the stroke inward from a donkey's hoarse breath (02) or as a grain from a real saw (03), and the distance from one filter and one short answer of the open ground, so that nobody hears three animals. "Jaguar saw" on Wikimedia Commons is the real call, 1.4 s, but CC BY 4.0. **Decided by the Director, 2027-01-02: CC0 only, no CC BY jaguar. The cough is built from the lion's grunts, once the listener has judged them; no cat sound is cut before that.**
+
+**It becomes a pack (Agent 190, `?enemy=suncats`): six to ten smaller cats that rush and die fast.** What that asks of the voices when they are cut:
+
+- One cough for the pack, not one for each: whoever sees him first coughs, perhaps one other answers from elsewhere, 1 to 2 s later and softer, and then none for 20 s. Ten coughs at once are a kennel.
+- Smaller and lighter: throats drawn up by some 10 to 20 %, never by more, or the house cat comes through. Each cat keeps one speed of its own (.92 to 1.10) for its whole life, so that one can tell them apart.
+- Limits for the whole pack, not for each cat: two breaths, three pairs of paws, one snarl, two blows, one death at a time. Who is nearest or strikes next goes first; the rest is one quiet layer of paws and grass, from the pack's middle and as wide as the pack.
+- A warning always gets through: the hiss, the leap's breath and the cough take the place of a sound that runs, and are never turned down because others sound. Two leaps at once: both are heard, .06 s apart at least, each from its own side.
+- Dying comes often and has to be short (.5 s) and low, six takes instead of one; no cry each time.
+- So more takes of the small ones are needed than the table says: `suncat-hit` 8, `suncat-dies` 6, `suncat-leap` 5, `suncat-paw` 6, `suncat-hurt` 6; `suncat-breath` (asleep) 2 are enough.
 
 **No free recording was found of:** a leopard's or jaguar's cough (see above); a big cat asleep (a house cat, slowed down); the paws of a big cat on turf (a house cat indoors, a large dog, a pillow); short dry grass parted by a body (strokes of a hand through grass); claws on stone (a cat on its post, and stone on rock); a blade or a blow in fur (a carpet, a heavy bag).
 
 ## The Watcher's House, the small sounds (2027-01-02, nobody has heard them)
 
-Asked for by Agent 189. The house has one plank creak and one tap on a cord (`slow-house`, in the game) and its water (`slow-water`, held). Three more, each seldom and never in a beat, and a second laying out for the Glass wings round it. Nothing is cut.
+Asked for by Agent 189. The house has one plank creak and one tap on a cord (`slow-house`, in the game) and its water (`slow-water`, held). Three more, each seldom and never in a beat, and a second laying out for the Glass wings round it. **Cut and wired the same day from the first choice of each folder, HELD as `house-small`** (`roads.py`: `house_*`; `road-snd.js`: small): never two within three seconds; she has not heard the folders. `wing-rattle-2` is not cut.
 
 | what | where (`js/slow-house.js`, metres from the middle of the face: right, toward the eye) | how often, LUFS | folder |
 |---|---|---|---|
@@ -443,7 +452,7 @@ Asked for by Agent 189. The house has one plank creak and one tap on a cord (`sl
 
 ## The new rows on the Slow Water: sources to choose from (2027-01-02, nobody has heard them)
 
-Asked for by Agent 189 (`js/slow-rows.js`). Nothing is cut, nothing is wired.
+Asked for by Agent 189 (`js/slow-rows.js`). **Cut and wired the same day from the first choice of each folder, HELD as `slow-rows`** (`roads.py`: `rows_*`; `road-snd.js`). Where the rows stand is read from `wild/dress/slow-water.js` (NETS, KEELS, COMING, PLANKS). In still air next to nothing of them is heard; the plank way sounds wherever he walks on `PLANKS`, and now and then the water answers under it.
 
 | what | where | folder |
 |---|---|---|

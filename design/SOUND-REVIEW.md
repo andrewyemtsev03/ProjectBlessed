@@ -639,7 +639,7 @@ Seconds are hers. In the first table from the beginning of each clip, takes coun
 - an unpowered wooden kick wheel spinning down, close by the axle, no workshop machinery
 - the whole warning of wet sand that sucks: a broad flat stone lifted slowly out of saturated fine sand under a few centimetres of water (searched a second time on 2027-01-02: nobody has recorded it; the second cut is built of wet sand, see the Ford crabs)
 - a rusted iron hook that twists a few degrees in a dry iron eye, close, the load restrained
-- a leopard's sawing cough, out and in (searched on 2027-01-02 for the Sun Cat: none is free; a jaguar's, "Jaguar saw" on Wikimedia Commons, is CC BY 4.0 and needs the owner's word and a line in the credits); claws on stone; a blade in fur
+- a leopard's sawing cough, out and in (searched on 2027-01-02 for the Sun Cat: none is free; a jaguar's, "Jaguar saw" on Wikimedia Commons, is CC BY 4.0 and stays out: the Director keeps to CC0 only, 2027-01-02); claws on stone; a blade in fur
 - the Mason's shaft: a heavy wooden haft that gives in its wet lashing under a load, without an accelerating tail (ninth round; grains of a rope stand in)
 - the watchman's hook: an iron spike drawn slowly over wet stone, without a squeal and without a ring (ninth round; short pieces of a crowbar stand in)
 - drops falling far down a shaft, not heard landing (ninth round: hers sounded like little bird calls; the Crane House has none now)
@@ -1374,7 +1374,15 @@ The fifth set, heard by nobody:
 | `wings1-takes-the-rattle`, `wings1-takes-jump-beat-pass`, `wings1-takes-breaks-pane-crawls`, `wings1-jumps-over-still-water-the-rattle-the-dart-wings-break` (darts 11, 14.5, 23.5, 30) | the rattle grows quicker without a motor and without climbing | `glass-wings` |
 | `mantis1-takes-reeds-joint-clicks`, `mantis1-takes-the-beating-leaves`, `mantis1-takes-arm-cut-stalk-hits`, `mantis1-takes-steps-landing-stamp-arm-in-water`, `mantis1-she-sways-it-stops-one-click-the-cut-the-leaf-fall` (the rustle stops at 10.5, 18.5, 35, 42) | does the silence warn? Are her feet water and not plops? | `mantis` |
 
-These five are not hooked up: one path each in files of Agent 190. `fight-mason.js`: `./mason-own-snd.js`; `fight-hunter.js`: `./hunter-own-snd.js`; `roam-watchman.js`: `./watchman-own-snd.js`; `roam-glasswing.js`: `./glasswing-own-snd.js`; `fight-mantis.js`: `./mantis-own-snd.js`, each in the place of the same name without `own-`. While held they play exactly the borrowed sounds of today.
+Cut from sources she has NOT heard yet (2 January 2027). They are the sound engineer's first choices, measured and looked at, not heard: if she picks other files or seconds from the folders, they are cut again.
+
+| clips | what to listen for | `HELD` name |
+|---|---|---|
+| `rows1-takes-linen-tick-flutter-net-floats-keel` (linen 0.30-3.05, moving cloth 4.30-7.12, net 9.07-11.56, floats 13.03-16.36, keel 17.64-21.28), `rows1-past-the-hung-nets-then-the-keels` (nets to 20, keels from 22) | linen, or a flag? Floats: wood, or a tinkle? Does a keel hold a note like a drum? | `slow-rows` |
+| `rows1-takes-steps-plank-way`, `rows1-linen-on-the-poles-then-the-plank-way-over-the-lake` (linen to 20, plank way 22-34 and 38-48) | boards over shallow water, and another floor than the Watcher's House? | `slow-rows` |
+| `house1-takes-plumb-line-mask-seat` (plumb line 0.30-3.60, masks 4.85-7.70, seat 9.05-13.54), `house1-the-watchers-house-plumb-line-masks-seat` (plumb line 9, 27, 41.5, 55.6; masks 14.5, 34, 46; seat 20.5, 52) | does the first creak of the seat (takes, 9.05) roll like a ratchet? Does a click or a mask hold a note? | `house-small` |
+
+The five of the fifth set are not hooked up: one path each in files of Agent 190. `fight-mason.js`: `./mason-own-snd.js`; `fight-hunter.js`: `./hunter-own-snd.js`; `roam-watchman.js`: `./watchman-own-snd.js`; `roam-glasswing.js`: `./glasswing-own-snd.js`; `fight-mantis.js`: `./mantis-own-snd.js`, each in the place of the same name without `own-`. While held they play exactly the borrowed sounds of today.
 
 In the `*-takes` clips every take is equally loud; how loud it is in the town the others say. Those of the town have his boots on stone in them to measure by and are 8 dB louder than the page. Released since: `slow-reeds`, `slow-house`, `smithy`, `fern-falls`, `stones-wet` (ninth round), `town-water`, `town-work`, `town-wind`, `town-gulls` (eighth round), `fordcrabs`, `ape-arms`, `town-lift`, `foreman-chain`, `quarryking`, `rope-drag-third`.
 
@@ -1392,9 +1400,9 @@ Fourth hand-over, nobody has heard them: nine folders `slow-*`, 38 clips, for th
 
 ## Waiting for the listener's choice of a source (2 January 2027, second half)
 
-The third and fourth hand-over (`smithy-*`, `crane-*`, `gold-*`, `north-*`, `thief-*`, `diver-*`, `slow-*`, `west-*`, `south-*`) have been chosen from and cut: her tables stand under "Her eighth round". The questions below about them are answered there. The fifth (`falls-*`, `mason-*`, `hunter-*`, `watchman-*`, `wing-*`, `mantis-*`) was chosen in her ninth round and is cut. Open: what she still misses, the sixth hand-over and the four folders of the rows, next.
+The third and fourth hand-over (`smithy-*`, `crane-*`, `gold-*`, `north-*`, `thief-*`, `diver-*`, `slow-*`, `west-*`, `south-*`) have been chosen from and cut: her tables stand under "Her eighth round". The questions below about them are answered there. The fifth (`falls-*`, `mason-*`, `hunter-*`, `watchman-*`, `wing-*`, `mantis-*`) was chosen in her ninth round and is cut. Open: what she still misses, the Sun Cat, the sixth hand-over and the four folders of the rows, next. Nothing of the cat or the sloth is cut before her verdict.
 
-**The rows on the Slow Water (Agent 189, 2 January 2027): 4 folders, 21 clips, nobody has heard them, nothing is cut.** What we ask of her there:
+**The rows on the Slow Water (Agent 189, 2 January 2027): 4 folders, 21 clips, nobody has heard them. A first cut out of my first choices is held (`slow-rows`, clips `rows1-*`); hers goes before it.** What we ask of her there:
 
 - `rows-linen`: nobody has recorded strips of linen on a rope; these are flags and cloths. Is there a dry small tick in any of them, without the whip of a flag?
 - `rows-nets`: a dry net that shifts, and something wooden and small for the floats. Do the beads or the blinds say "wood", or do they tinkle?
@@ -1404,13 +1412,13 @@ The third and fourth hand-over (`smithy-*`, `crane-*`, `gold-*`, `north-*`, `thi
 **The Sun Cat (2 January 2027): 11 folders `suncat-*`, 64 clips, nobody has heard them, nothing is cut.** What we ask of her there:
 
 - `suncat-cough` FIRST: do two grunts of the lion in 01 (4.12 and 4.74 s), brought closer together, say "a cat coughs over there", or "a lion ends its roar"? Is the donkey in 02 a donkey, or only a rough throat? May the saw of 03, far slowed down, lie under it as the rasp?
-- `suncat-cough` 05 and 06: does one of these strokes from afar do by itself?
+- `suncat-cough` 05 and 06: does one of these strokes from afar do by itself? (The real jaguar under CC BY stays out: CC0 only. So the cough is built from 01 if she says yes.)
 - `suncat-breath`: 01 is a house cat. Slowed down by a third, a large animal asleep, or a man?
 - `suncat-leap` 01, a lynx, and `suncat-hiss` 01, a tiger, are real wild cats. Is there any roar in the tiger?
 - `suncat-foot`: paws or pillow? How little of it is enough?
 - `suncat-claws`: for the climb on the stone, is 04 (stone on rock) a claw, or a tool?
 
-**The sixth hand-over (2 January 2027): 22 folders, 106 clips, nobody has heard them, nothing is cut.** `sloth-*` (ten: the Moss Sloth), `watcher-*` (three: the Watcher's House), `wing-rattle-2`, `under-*` (eight: the Black Breath under the ground). What each is for: [GREEN-SOUNDS.md](GREEN-SOUNDS.md). What we ask of her there:
+**The sixth hand-over (2 January 2027): 22 folders, 106 clips, nobody has heard them, nothing is cut but a held first choice out of the three `watcher-*` (`house-small`, clips `house1-*`).** `sloth-*` (ten: the Moss Sloth), `watcher-*` (three: the Watcher's House), `wing-rattle-2`, `under-*` (eight: the Black Breath under the ground). What each is for: [GREEN-SOUNDS.md](GREEN-SOUNDS.md). What we ask of her there:
 
 - `sloth-breath`: 01, 03 are dogs and 05 is a man. Slowed down by a third, is it an animal of tons, or still a dog, a man? Is 04, a dying cow, the better one although insects are in it?
 - `sloth-groan`: an old slow thing that is made to get up. Is 01 (a bison) that, or is it a roar?

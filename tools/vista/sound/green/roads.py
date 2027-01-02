@@ -70,6 +70,20 @@ S_ = {
  'slow_planks': lambda: feet('slow-planks', ((1, .40, 6.10), (1, 8.20, 13.40), (1, 14.64, 18.76), (1, 21.30, 26.80), (4, 16, 18.10), (4, 18.55, 19.29)), 60, 9000, .42, .34, 10, -2, out=((4, 17.52),)),
  # the lanes of sand under a hand or two of water (ninth round: a round pop where the weight should be). Now the boot on earth lands, and 8 dB under it the water moves round it
  'slow_wade': lambda: below(earth(), bits('slow-mud-wade', ((1, 25.03, 25.43), (1, 26.35, 26.79), (1, 27, 27.5), (1, 27.55, 28.05), (1, 28, 28.5), (2, .10, .68), (2, .68, 1.20), (2, 1.20, 1.80), (2, 1.80, 2.40), (2, 5.10, 5.60), (2, 5.58, 6.20), (2, 11.86, 12.40)), 180, 7000, 6, 0, -4, .03, 7), (-8, -9, -7.5, -10), .035),
+ # ---- its new rows and the house's small things (2027-01-02). THE SOUND ENGINEER'S FIRST CHOICES, measured and not heard: the listener has not been through these folders yet. What she says of rows-* and watcher-* goes before this
+ 'rows_tick': lambda: cut_('rows-linen', ((1, .67, .86, .003, .10), (3, 2.17, 2.30, .003, .07), (3, 3.03, 3.13, .003, .05), (3, 3.21, 3.33, .003, .06), (3, 3.33, 3.44, .003, .06), (2, 1.11, 1.28, .003, .09)), 230, 7000, 6, 6, -3),
+ 'rows_flutter': lambda: cut_('rows-linen', ((3, 2.38, 3.62, .15, .45), (2, .40, 1.28, .08, .25), (3, 1.20, 2.05, .10, .30, .94)), 180, 6000, 6, 0, -5),
+ 'rows_net': lambda: cut_('rows-nets', ((1, .70, 1.14, .04, .20), (1, 4.02, 4.45, .04, .20), (1, 15.38, 15.95, .05, .28), (1, 16.36, 16.78, .04, .20)), 200, 6000, 8, 0, -8),
+ # the blind's flat wood, and the two darkest of the chain's: its bright ones would tinkle
+ 'rows_floats': lambda: cut_('rows-nets', ((4, 2.09, 2.28, .002, .09), (4, 3.56, 3.74, .002, .09), (4, 4.88, 5.05, .002, .08), (4, 5.32, 5.55, .002, .12), (4, 8.765, 8.96, .002, .10), (3, 6.62, 6.79, .002, .08), (3, 6.97, 7.20, .002, .11)), 240, 4200, 8, 4, -6),
+ # boards over shallow water: the walker of 01, and under each landing the hollow of 04, another one each time
+ 'rows_board': lambda: below(feet('rows-boards', ((1, 0, 30),), 120, 6500, .40, .36, 8, -3), [x for x, _ in cut_('rows-boards', [(4, t-.01, t+.24, .004, .14) for t in (2.12, 3.12, 4.00, 4.93, 5.72, 6.50)], 110, 1400, 8, 5)], (-7, -9, -6, -8), .008),
+ # only the hull: what the blade and the knuckles do in front of it is taken off, and it does not ring
+ 'rows_hull': lambda: [(fade(shape(x, [(0, 0), (.10, 0), (.32, -14)]), .009, .12), g) for x, g in cut_('rows-keels', ((1, .15, .52, .004, .1), (1, 2.50, 2.88, .004, .1), (1, 5.17, 5.52, .004, .1, 1, -2), (2, 2.69, 3.10, .004, .1), (2, 9.17, 9.55, .004, .1), (2, 12.07, 12.48, .004, .1)), 62, 850, 8, 5)],
+ # the plumb line: dry clicks of a small block, each by itself; the place at 2.6 kHz that all of them have let down
+ 'house_plumb': lambda: [(fade(speed(dip(x, 2590, .11, -15), r), .001, .04), 0) for a, b, r in ((1.58, 1.68, .84), (8.14, 8.27, .9), (9.52, 9.65, .8), (10.99, 11.12, .88), (13.23, 13.35, .82), (20.51, 20.63, .92), (24.15, 24.28, .86)) for x, _ in cut_('watcher-plumb', ((1, a, b, .002, .06),), 260, 4600, 8, 4, -6)],
+ 'house_mask': lambda: cut_('watcher-masks', ((1, 1.89, 2.10, .003, .11), (1, 4.92, 5.13, .003, .11), (1, 11.52, 11.66, .003, .07), (1, 13.77, 14.05, .003, .14), (1, 17.93, 18.13, .003, .10), (1, 22.69, 22.99, .003, .14)), 130, 5000, 8, 5, -3),
+ 'house_seat': lambda: [(dip(x, 100, .18, -6), g) for x, g in cut_('watcher-seat', ((2, .20, 1.76, .03, .10), (1, 4.60, 5.80, .10, .30), (1, 12.42, 13.10, .05, .22), (1, 21.20, 21.96, .05, .25)), 75, 3600, 8, 5)],
  # ==== WEST, THE CITY ROAD ====
  # ninth round: the long strains rolled like a motor that starts. Single checks of the wood, a third of a second each; the silence between them is the page's
  'west_rib': lambda: cut_('west-ark-timbers', ((3, 34.34, 34.70, .01, .16), (3, 34.74, 34.92, .006, .09), (3, 35.08, 35.50, .01, .2), (3, 38.20, 38.42, .006, .1), (3, 38.60, 38.84, .006, .1), (3, 38.95, 39.44, .01, .2)), 50, 5000, 10, 5),
