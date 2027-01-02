@@ -23,15 +23,14 @@ export default{id:'long-gold',way:'east',long:190,
   /* what waits beside it */...[[208,10.1,20,0],[211.5,10.3,-30,0],[215,10.2,70,0],[210,10.2,10,.33],[213.4,10.3,55,.33],[211.6,10.2,35,.62]].map(([b,r,t,y])=>F('sheaf_lying',b,r,t,{level:undefined,y})),...[[176,10.0],[180,10.3],[184,9.9],[230,10.2],[234,10.5],[238,10.1],[252,10.4],[256,10.0]].map(([b,r],i)=>F('sheaf',b,r,i*50,{level:undefined,s:1+.08*(i%3)})),F('straw_c',292,10.6,40,{level:undefined}),F('straw_a',113,10.4,0,{level:undefined}),
   /* chaff and straw run out round the heaps: none of them ends in a line */...[[331,7.9,0],[338,5.6,40],[345,6.6,110],[326,6.4,75]].map(([b,r,t],i)=>F(i%2?'straw_a':'straw_c',b,r,t,{s:.8})),...[[341,10.7,20],[350,10.9,95],[346,8.3,50],[354,8.9,150],[1,10.1,10],[358,11.8,70],[352,11.9,30]].map(([b,r,t],i)=>F(i%2?'straw_a':'straw_c',b,r,t,{level:undefined,s:.95})),
   /* ---- before it, beside the road ---- */
-  ...verge(36,-4.1,'k.y..kk.y'),
+  ...verge(36,-4.1,'k....k...'),
   ['rock',41.6,-4.9,{s:.34,turn:20}],['rock',42.5,-5.5,{s:.22,turn:150}],['old_slab_c',48.4,-5.2,{turn:40}],
   /* ---- 84 on: the row of poplars, and behind it the stubble ---- */
-  ...[[87,6.2,1],[96.4,6.4,1.08],[105.6,6.1,.94],[114.8,6.3,1.04]].map(([m,o,s],i)=>['poplar',m,o,{s,turn:i*77}]),
   ...[[91.6,8.6],[100.8,8.9],[110.2,8.5],[118.8,8.8],[89,13.6],[98.2,13.9],[107.4,13.5],[116.6,13.8],[94,18.8],[103.4,19],[112.6,18.6]].flatMap(([m,o],i)=>stook(m,o,.3*Math.sin(i*2))),['sheaf_lying',104.8,9.6,{turn:50}],['sheaf_lying',105.6,10.3,{turn:110}],['straw_a',101.5,6.9,{turn:20}],['straw_c',108.8,11.1,{turn:5}],['straw_a',95.2,11.3,{turn:160}],['cart',119.6,11.9,{turn:14}],['sheaf',117.1,11.6,{turn:0}],['sheaf',116.9,12.3,{turn:90}],
-  ...verge(88,4.1,'..k.y....kk....y..k...y.k....ky'),...verge(124,4.2,'.k..y...kk..y....k.y...k'),
+  ...verge(88,4.1,'..k.......k.......k.....k......'),...verge(124,4.2,'.k......k........k.....k'),
   /* ---- on the left the same field: stubble, and what is turned already ---- */
   ['plough',118.6,-7.3,{turn:184}],['wattle',83.6,-6.2,{turn:84}],['wattle',83.2,-9.5,{turn:96}],['wattle_fallen',84.4,-12.7,{turn:70}],['stakes_a',84.0,-4.4,{turn:10}],
-  ...verge(90,-4.0,'.y..k....y.k...k..y....k'),...[[96,-14],[106,-13.6],[116,-14.2],[126,-13.8],[136,-14]].flatMap(([m,o])=>stook(m,o)),
+  ...verge(90,-4.0,'....k......k...k.......k'),...[[96,-14],[106,-13.6],[116,-14.2],[126,-13.8],[136,-14]].flatMap(([m,o])=>stook(m,o)),
   ['rock',88.3,-4.3,{s:.3,turn:80}],['rock',101.2,-4.2,{s:.24,turn:10}],['rock',101.9,-4.6,{s:.17,turn:110}],['rock',131.5,-4.3,{s:.33,turn:200}],
-  /* ---- two oaks of the home fields, the last ones ---- */['oak',78.6,20.5,{s:.95}],F('oak',232,15.5,0,{s:.82,level:undefined})],
+  /* the poplars and the two last oaks of the home fields: js/town-beyond.js, for the country's own are green */],
 };

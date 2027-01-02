@@ -1,3 +1,6 @@
 /* WHERE THINGS STAND BEYOND THE TOWN'S GATES that both the dressing of a stretch (js/wild/dress/) and the town's own builder (js/town-beyond.js) have to know. No three in here: the workers read it. Metres of the plan, whose nought is the middle of the lift; heights over the sea */
 /* THE SUN FLOOR of the Harvest Road, over which the road itself runs: its middle, how far to its kerb, how high he walks on it. mill: the middle of its tower. Half past nine in the morning the shade of its sails goes over the middle of the floor */
 export const FLOOR={at:[156.6,-24.4],r:8.5,y:52.19,mill:[162.7,-14.9]};
+/* THE WOOD RING of the Lantern Road: the middle of the stack, where its lamp stands, how far to its outermost logs, how high he walks in its lane. m, off: the same spot along that road. lane(a): how far from the middle the lane runs after a radians from its mouth, clockwise as one looks down; mouth: where it opens on the road, degrees from north over east; turns: how often it goes round before it comes to the lamp */
+export const RING={at:[7.97,-180.42],m:80,off:-12.7,r:7.6,y:52.44,mouth:132,/* so that its end lies on the eye's side of the lamp */turns:1.62,court:1.95,half:.80};
+RING.lane=a=>{const f=a/(RING.turns*Math.PI*2);if(f<0||f>1)return null;const q=Math.max(0,1-a/.75);/* straight in from the road, then round */return 5.95-4.35*f+2.9*q*q};
