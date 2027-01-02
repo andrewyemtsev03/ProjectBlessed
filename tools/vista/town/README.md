@@ -120,3 +120,7 @@ A gate lets him out only when its id is in JOINED of gpu/wild/town.js. What move
 - North: lantern-road.js and js/town-beyond-north.js. The Wood Ring is laid log by log from RING (js/town-beyond-lay.js); RING.lane says how the lane runs, and what stops him follows from it.
 - js/town-beyond-grow.js: trees and firs leaf by leaf, tufts of which no two neighbours are alike, spilled grain and straw. They stand for the country's own while its kit has only green ones.
 - `thaw` in gpu/town-lands.js: in world.html no snow lies outside the North Gate; the town's own page still has its thin old snow there.
+- West: city-road.js and js/town-beyond-west.js. The Ark is drawn from ARK (js/town-beyond-lay.js); its stage and ramp are ARK.floors. `sweep` there draws any timber along points.
+- South: caravan-road.js and js/town-beyond-south.js. The Dyers' Eye is drawn from DYE (js/town-beyond-lay.js): rings, basins, stairs, DYE.floors. Its colours are `dyes(h)` in gpu/town-beyond-paint.js, h 0 to 4 round the wheel. The ground is sunk by `level` in the stretch.
+- One shape many times out there is one draw: `many` in js/town-beyond-grow.js; `tufts` collects its rows and draws them at `.done()`.
+- All four gates are in JOINED now, so no street has chains any more (js/place-town.js makes none then).
