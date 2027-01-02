@@ -49,3 +49,16 @@ All `image_to_model` (7: `multiview_to_model` from three views), family hd, `v3.
 | 41 | hay heap | hay-heap.webp | 01a2d343-3a43-78fa-a695-41eca7cf24b0 | 01a2d346-89dd-7a09-92ac-a0c3e494f872 | green-hay-heap-v1 |
 | 42 | hollow stump | old-stump.webp | 01a2d343-41b7-7be8-9938-c0ec19aec476 | 01a2d345-c0f9-7b23-8ccd-1030db7bddb3 | green-old-stump-v1 |
 | 43 | hog wallow | hog-wallow.webp | 01a2d343-4871-71b6-bf7c-78e2a8389f6e | 01a2d345-11e3-7da6-b5f6-20e97ed32bca | green-hog-wallow-v1 |
+
+The Quarry King's court (44 to 54 are the dungeons' kit, listed in `tools/vista/deep/`). Each submitted once, all came out.
+
+| Nr | what | picture | task | model | key |
+|---|---|---|---|---|---|
+| 55 | ploughed slabs | king-groove.webp | 01a2d388-9255-73b8-8740-25d0428958ea | 01a2d38b-38e5-7e39-8833-df9d197d4d32 | green-king-groove-v1 |
+| 56 | shattered blocks | king-heap.webp | 01a2d388-985c-7058-a7aa-e9c55934e3a2 | 01a2d38a-de90-7e78-89d3-0e1b8a51268c | green-king-heap-v1 |
+| 57 | torn-out place | king-hole.webp | 01a2d388-9f63-7da4-bb73-8b0116de17a5 | 01a2d38b-2f3c-765b-bdd5-ac60f0a59d43 | green-king-hole-v1 |
+| 58 | torn slab | king-slab.webp | 01a2d388-a6df-7216-89aa-cbec1bab6a98 | 01a2d38a-a6f6-7326-8961-3fc7171adbdc | green-king-slab-v1 |
+| 59 | sunk slabs | king-sunk.webp | 01a2d388-ae30-7274-b049-c3968d590967 | 01a2d38b-4d94-7b2c-a781-8ec2ed3dd3a5 | green-king-sunk-v1 |
+| 60 | stripped trunk | king-trunk.webp | 01a2d388-b5a8-7b15-8dc7-a75ad3e49e78 | 01a2d38a-0865-7e61-a521-0ab3a6f980eb | green-king-trunk-v1 |
+
+Sixty in all. The carvers' yard was to be 61 to 65 (`green-yard-chips-v1`, `-rollers`, `-spoil`, `-timber`, `-wedges`): refused for want of credits, no task was made. Those pieces are built by hand in `works.py` after the same pictures.
