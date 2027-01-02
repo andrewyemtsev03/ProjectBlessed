@@ -778,17 +778,23 @@
   "fs_435841": [
    "crab-shell-on-pebbles 01"
   ],
+  "fs_455062": [
+   "crab-sand-again 01"
+  ],
   "fs_504626": [
    "crab-falls-on-its-back 01"
   ],
-  "fs_567727": [
-   "shell-froth 01"
+  "fs_539175": [
+   "crab-sand-again 02"
   ],
   "fs_614367": [
    "crab-shell-breaks 03"
   ],
   "fs_637974": [
    "crab-bursts-up 02"
+  ],
+  "fs_651294": [
+   "crab-sand-sucks 03"
   ],
   "fs_662864": [
    "crab-sand-sucks 04"
@@ -826,9 +832,6 @@
   ],
   "jv_tubsplash": [
    "crab-bursts-up 01"
-  ],
-  "jv_woodfoley": [
-   "crab-claws-meet 02"
   ]
  },
  "hermit": {

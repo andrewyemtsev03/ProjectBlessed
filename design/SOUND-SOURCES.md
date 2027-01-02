@@ -2553,6 +2553,22 @@ Failed already, not here again: fs_349458 and fs_244247 (handling and wind), fs_
 | `03-digging-wet-sand.wav` | a hand in coarse wet sand, ten digs: grains, no water | all of it, 12 s | [Digging in wet course sand (raw file)](https://freesound.org/s/651294/), f3bbbo | `fs_651294` |
 | `04-digging-sand-hands.wav` | hands dig in sand without a pause, darker; the rumble has to come off | 0 to 40 s, 40 s | [digging sand with hands.WAV](https://freesound.org/s/662864/), schneidi67 | `fs_662864` |
 
+## crab-sand-again
+
+The Ford crabs: THE WARNING a second time: .9 s of wet sand that gives way under something broad, and the last instant of suction
+
+Heard as: crab-sand-sucks 01, cut: a gurgle inside a cavity, a rounded woop; the bubble gives away the bucket  
+Wanted: a broad flat stone lifted slowly out of saturated fine sand under a few centimetres of water; or broad, ever coarser wet sand that shifts under pressure, without any bubble  
+Failed already, not here again: crab-sand-sucks 01 and 02 but for their last tenth of a second; fs_349456, fs_349458 (a tone near 1.1 kHz, a rumble), fs_244247 (handling), fs_661221 (a hum); nobody has recorded the stone: searched again 2027-01-02
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-steps-wet-sand.wav` | FIRST CHOICE, already cut from, held: short presses into wet sand, a third of a second each, broad from 100 Hz to 10 kHz, no line stands out. Longer ones near 3.2, 7.7 and 10.9 s | all of it, 48 s | [footsteps-wet-sand.wav](https://freesound.org/s/455062/), audioninja001 | `fs_455062` |
+| `02-steps-wet-coarse-sand.wav` | already cut from, held: coarser and darker, grains one by one, steps run into one another | all of it, 53 s | [footsteps in wet coarse sand.wav](https://freesound.org/s/539175/), bruno.auzet | `fs_539175` |
+| `03-dig-wet-sand.wav` | one and a half seconds of coarse grains without a pause, but a broad place near 700 Hz stands out: a box? | all of it, 2 s | [Dig wet sand-05.wav](https://freesound.org/s/349460/), RUncELL | `fs_349460` |
+| `04-pulled-out-of-mud.wav` | its name is the right thing: something pulled out of mud, 1.7 s; quiet sticky strands and one thump | all of it, 2 s | [Pulling Something Out of the Mud - Foley.wav](https://freesound.org/s/596545/), tothrec2 | `fs_596545` |
+| `05-sandbag-dragged.wav` | a sandbag dragged, smooth, broad, over a rumble that would be cut | all of it, 10 s | [sandbag drag.wav](https://freesound.org/s/623692/), launchsite | `fs_623692` |
+
 ## crab-bursts-up
 
 The Ford crabs (a shell as broad as a door, two thick claws; no voice): it bursts up out of the sand and a hand of water, and the water closes after it
