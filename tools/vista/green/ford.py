@@ -100,19 +100,58 @@ def driftwood(R,a,b,r,br=2,node='wood'):# barked by the river, grey, its roots o
     a,b=V(*a),V(*b);l=np.linalg.norm(b-a);C=even(np.array([a,(a+b)/2+V(R.normal()*.05*l,R.random()*.05*l,R.normal()*.06*l),b]),.16);C=smooth(C,3);t=np.linspace(0,1,len(C));L=log(node,C,r*(1.15-.55*t)*(1+.05*np.sin(t*19)),R,K=10)
     for i in range(br):q=R.uniform(.25,.85);p=C[int(q*(len(C)-1))];d=unit(unit(b-a)*.6+V(R.normal()*.6,R.uniform(.2,.8),R.normal()*.6));m=l*R.uniform(.10,.24);s=even(np.array([p,p+d*m*.5,p+d*m+V(0,.05,0)]),.10);L.append(tube(node,'timber',s,np.linspace(r*.55,r*.16,len(s)),K=7,turn=1.));
     return L
-def ford_wrack():
+STRAW=[V(1.25,1.06,.66),V(1.15,.92,.56),V(.92,.76,.54),V(.80,.74,.64)]
+def strip(node,C,w,col,R,skin='timber'):# a flat blade along C, its point at the end, seen from both sides
+    C=np.asarray(C,float);n=len(C);T=np.gradient(C,axis=0);S=np.cross(T,V(0,1,0));S/=np.linalg.norm(S,axis=1,keepdims=True)+1e-6;t=np.linspace(0,1,n);W=(w*(1-t**2.2*.94))[:,None];P=np.stack([C-S*W,C+S*W],1).reshape(-1,3);o=R.random(2);U=np.stack([np.tile([o[0],o[0]+.08],n),np.repeat(o[1]+t*1.2,2)],-1);I=[(i*2+x,i*2+y,i*2+z) for i in range(n-1) for x,y,z in((0,1,2),(1,3,2))]
+    P_=P[I];f=np.cross(P_[:,1]-P_[:,0],P_[:,2]-P_[:,0])[:,1]<0;I=np.array(I);I[f]=I[f][:,[0,2,1]];return both(part(node,skin,P,np.broadcast_to(V(0,1,0),P.shape)+S.repeat(2,0)*.01,U,I,col),(.5,.5,.5))
+def lying(R,x,z,a,l,Yat,lift=.02,head=.35):# a reed torn out and laid down by the water: bent where it broke, its leaves and sometimes its head still on it
+    c=STRAW[int(R.choice(4,p=(.34,.30,.22,.14)))]*R.uniform(.82,1.);d=V(math.cos(a),0,math.sin(a));e=V(-d[2],0,d[0]);k=R.normal()*.16;q=R.uniform(.35,.7);bow=R.normal()*.09;C=[]
+    for t in np.linspace(0,1,7):r=V(x,0,z)+d*l*(t-.5)+e*l*(bow*4*t*(1-t)+k*max(0,t-q));r[1]=Yat(r[0],r[2])+lift+.012*math.sin(t*5+x*9);C.append(r)
+    C=np.array(C);C[:,1]=smooth(C,1)[:,1];L=[tube('reeds','timber',C,np.linspace(.0125,.006,7)*R.uniform(.85,1.2),K=4,turn=1.,col=c)]
+    for _ in range(R.integers(1,4)):
+        i=R.integers(1,6);b=a+R.choice([-1,1])*R.uniform(.2,.75);m=R.uniform(.28,.6);g=V(math.cos(b),0,math.sin(b));h=V(-g[2],0,g[0])*R.normal()*.14;B=[]
+        for t in np.linspace(0,1,5):r=C[i]+g*m*t+h*m*t*t;r[1]=max(Yat(r[0],r[2])+.012,C[i][1]-.03*t);B.append(r)
+        L+=strip('reeds',B,R.uniform(.011,.019),c*R.uniform(.85,1.05),R)
+    if R.random()<head:
+        g=unit(C[-1]-C[-2]);o=V(-g[2],0,g[0])
+        for v in(-.17,0,.16):r=[C[-1]+(g+o*v*t)*.30*t+V(0,.012,0) for t in np.linspace(0,1,4)];L+=strip('reeds',r,.022,V(.92,.74,.50)*R.uniform(.8,1.1),R)
+    return L
+def trail(R,p,n,l,sway,top=WL):# weed hanging on and streaming off with the water: the strands share one slow wave, no two of a length, and lie ON the water
+    L=[];ph=R.uniform(0,6);p=V(*p)
+    for i in range(n):
+        m=l*R.uniform(.35,1.15);q=p+V(R.normal()*.16,0,R.normal()*.10);dx=R.normal()*.20+sway;C=[]
+        for t in np.linspace(0,1,8):C.append(V(q[0]+dx*m*t+.13*l*math.sin(ph+t*4.6*m/l+i*.05)*t,q[1]+(min(q[1],top+.014)-q[1])*min(1,t*3)+.004*math.sin(t*9+i),q[2]+m*t))
+        L+=strip('weed',C,R.uniform(.014,.030),V(.62,.80,.42)*R.uniform(.65,1.15),R,'weed')
+    return L
+def ford_wrack():# the water runs toward +z and has bent the heap round the posts like a bow: thick in the middle, two tails that trail away
     R=rnd(431);L=[]
     for x,l in((-1.15,(-.05,.16)),(1.0,(.04,.22))):q,b=post(R,x,.55,1.15,.085,l);L+=q;L.append(lash(b-V(l[0],1,l[1])*.24,(l[0],1,l[1]),.098,R,4,.024))
     a=V(-1.19,.92,.70);L.append(tube('ropes','rope',spline([a,a+V(-.15,-.3,.25),V(-1.5,.33,1.3),V(-1.2,.31,1.9),V(-1.45,.30,2.4)],.1),.026,K=6,turn=.115))
-    X,Y,Z,Q,f,rim=moundgrid(2.05,.92,.50,R,72,15,.06,.9);Z=Z-.25+.10*X*X*.35;L.append(sandbed('',X,Y,Z,(.9+.18*f)[...,None]*np.ones(3),'wrack','wrack',1.05))
-    L+=driftwood(R,(-2.3,.30,-.20),(1.9,.55,.10),.115,4);L+=driftwood(R,(-.5,.42,-.95),(2.3,.34,.28),.085,3);L+=driftwood(R,(-1.9,.22,-.85),(.2,.62,.12),.06,3);L+=driftwood(R,(.1,.5,-.5),(.55,.58,1.0),.05,2);L+=driftwood(R,(-2.0,.30,.55),(-.7,.5,-.3),.045,2)
-    for i in range(70):# reeds the flood tore out, all lying one way across
-        x=R.uniform(-1.9,1.9);z=-.25+.035*x*x+R.normal()*.32;a=R.normal()*.45+(0 if R.random()<.75 else 1.5);l=R.uniform(.5,1.5);y=.30+.30*math.exp(-(z+.2)**2*3)*(1-abs(x)/2.6)+R.random()*.06;d=V(math.cos(a),R.normal()*.06,math.sin(a))*l*.5;p=V(x,y,z);L.append(tube('reeds','timber',even(np.array([p-d,p+V(0,.02,0),p+d]),.3),.010*R.uniform(.7,1.3),K=4,turn=1.,col=V(1.25,1.10,.72)*R.uniform(.75,1.1)))
+    bow=lambda x:-.30+.125*x*x+.05*np.sin(x*2.7);X,Y,Z,Q,f,rim=moundgrid(2.45,.74,.50,R,84,15,.09,.9);Y=Y*(1-.45*(np.abs(X)/2.45)**1.6)-.02;Z=Z*(1-.45*(np.abs(X)/2.45)**2)+bow(X);L.append(sandbed('',X,Y,Z,(.9+.18*f)[...,None]*np.ones(3),'wrack','wrack',1.05))
+    def y(x,z):q=cl(1-((z-bow(x))/.80)**2)*cl(1-(abs(x)/2.5)**2.4);return max(WL*.98,.10+.44*q**.6)
+    def drift(a,b,r,n):
+        a,b=V(*a),V(*b);a[2]+=bow(a[0]);b[2]+=bow(b[0]);return driftwood(R,a,b,r,n)
+    L+=drift((-2.3,.34,.05),(1.2,.55,-.02),.115,4);L+=drift((.1,.56,-.34),(2.45,.33,.10),.085,3);L+=drift((-1.7,.30,-.42),(-.3,.55,.28),.055,3);L+=drift((.5,.46,.35),(1.9,.34,-.25),.05,2);L+=drift((-2.1,.33,.3),(-.9,.45,-.05),.04,2)
+    for i in range(96):
+        x=R.uniform(-2.35,2.35);z=bow(x)+R.normal()*.34*(1-abs(x)/4);a=math.atan(.25*x)+R.normal()*(.20 if i%6 else .8)+(math.pi if R.random()<.5 else 0);L+=lying(R,x,z,a,R.uniform(.6,1.7)*(1-abs(x)/6),y,.02+.05*R.random())
     for p in L:
         if p['node'] in('wood','posts'):p['C']*=.92
     wet([p for p in L if p['node'] in('wood','posts','ropes')])
-    for x in np.linspace(-1.7,1.7,9):L+=ribbon(R,(x,.34,.45+.03*x*x+R.normal()*.08),9,.6)
+    for x,n,l,q in((-1.75,15,1.5,.55),(.35,8,.7,-.35),(1.55,12,1.05,-.6)):L+=trail(R,(x,.33,bow(x)+.30),n,l,q)# three, none like the next, drawn sideways: a row of even ones looks like ribs
     write_model('ford_wrack',L)
+def wrack_line(name,seed,l,bend,wide):# what a flood leaves where it stood last: a low winding line of reeds, twigs, weed and shells along a bank, nowhere straight and twice nearly broken off. +z: the water's side
+    R=rnd(seed);L=[];n=int(l/.09);u=np.linspace(-1,1,n);v=np.linspace(-1,1,11);A,B=np.meshgrid(u,v,indexing='ij');ph=R.uniform(0,6);mid=lambda x:bend*(x/l*2)**2-bend*.4+.10*np.sin(x*2.1+ph)+.05*np.sin(x*4.7+ph*2);br=lambda x:wide*(.34+.66*(.5+.5*np.sin(x*2.9+ph*3))**.8*(.75+.25*np.sin(x*7.3+ph)))*cl((1-np.abs(x/l*2))*5)**.6
+    X=A*l/2;w=br(X);h=.06+.20*w/wide;Yf=lambda x,z:(.06+.20*br(x)/wide)*cl(1-((z-mid(x))/(br(x)+.02))**2)**.75*cl((1-abs(x/l*2))*6)
+    Z=mid(X)+B*w*1.06+.05*rough2(X,B*w*3,rnd(seed+1),[(.15,.4)]);Y=h*(1-np.abs(B)**2.4)*cl((1-np.abs(A))*6)+.022*rough2(X,Z,rnd(seed+2),[(.10,.3),(.05,.12)])*(1-np.abs(B)**4)-.03*np.abs(B)**6-.03*(np.abs(A)>.995);L.append(sandbed('',X,Y,Z,(.80+.34*(1-np.abs(B)))[...,None]*np.ones(3),'wrack','wrack',.9))
+    y=lambda x,z:max(.0,float(Yf(x,z)))
+    for i in range(int(l*15)):
+        x=R.uniform(-l/2,l/2)*.97;z=mid(x)+R.normal()*.42*br(x)+(.08 if i%5==0 else 0);e=.05;a=math.atan((mid(x+e)-mid(x-e))/2/e)+R.normal()*(.22 if i%5 else .9)+(math.pi if R.random()<.5 else 0);L+=lying(R,x,z,a,R.uniform(.45,1.35),y,.012+.03*R.random(),.3)
+    for i in range(int(l*.9)):
+        x=R.uniform(-l/2,l/2)*.8;m=R.uniform(.5,1.15);a=R.normal()*.35;z=mid(x);d=V(math.cos(a),0,math.sin(a))*m/2;f=lambda q:V(q[0],y(q[0],q[2])+.035,q[2]);L+=driftwood(R,f(V(x,0,z)-d),f(V(x,0,z)+d),R.uniform(.018,.045),2)
+    for i in range(int(l*2.5)):x=R.uniform(-l/2,l/2)*.95;z=mid(x)+br(x)*R.uniform(-.2,1.25);L.append(clam(R,rot('z',R.normal()*.2)@rot('x',R.normal()*.2)@rot('y',R.uniform(0,6.28)),(x,y(x,z)+.02,z),int(R.integers(0,8)),R.uniform(.07,.13)))
+    write_model(name,L)
+def clam(R,M,at,q,s):# one of the twelve shells and bones of the picture `shells`
+    m=4;g=np.linspace(-.5,.5,m+1);A,B_=np.meshgrid(g,g);d=(.10,.26,.34,.24,.42,.5,.10,.16,.22,.12,.2,.08)[q];P=np.stack([A*s,(1-(A*A+B_*B_)*3.2)*s*d*.5,B_*s],-1);nn=np.stack([A*3.2*d,np.ones_like(A),B_*3.2*d],-1);U=np.stack([(q%4+.5+A*.98)/4,(q//4+.5+B_*.98)/3],-1);o=(np.arange(m)[:,None]*(m+1)+np.arange(m)).ravel();I=np.concatenate([np.stack([o,o+1,o+m+2],1),np.stack([o,o+m+2,o+m+1],1)]);return move(part('shells','shells',P,unit(nn),U,I,R.uniform(.95,1.25)),M,at)
 # ---- WHAT THE CRABS DID
 def chipwood(R,n,at,lo=.05,hi=.16):
     L=[]
@@ -189,11 +228,41 @@ def crab_cast():# what a Ford crab grows out of: bleached, empty, the lid sprung
     for p in L:p['P'][:,1]=np.maximum(p['P'][:,1],-.05)
     R=rnd(461);L+=cobbles(R,9,lambda i:(1.95+R.normal()*.25,1.35+R.normal()*.2),.04,.10)
     write_model('crab_cast',L)
-def basket(R,at,M,r=.34,h=.62,bite=True):# a hauler's carrying basket, one side torn out
-    nt,nh=26,9;t=np.arange(nt+1)/nt*2*np.pi;v=np.arange(nh+1)/nh;T,H_=np.meshgrid(t,v,indexing='ij');rr=r*(.78+.26*H_**.7)*(1+.03*np.sin(3*T));X=np.cos(T)*rr;Z=np.sin(T)*rr;Y=H_*h;P=np.stack([X,Y,Z],-1);N=np.stack([np.cos(T),-.2+0*T,np.sin(T)],-1);U=np.stack([T/6.283*4,H_*h/.5],-1);o=(np.arange(nt)[:,None]*(nh+1)+np.arange(nh)).ravel();g=np.stack([o//(nh+1),o%(nh+1)],1);edge=lambda i,j:(((i+.5)/nt*6.283-1.3)/.95)**2+((j+.5)/nh-1.0)**2/.55;keep=np.array([edge(i,j)+R.normal()*.10>1. for i,j in g]) if bite else np.ones(len(g),bool);o=o[keep];n=nh+1;I=np.concatenate([np.stack([o,o+1,o+n],1),np.stack([o+1,o+n+1,o+n],1)]);a=part('basket','basket',P,N,U,I);L=[a];b=dict(a);b['P']=(a['P']-a['N']*.018).astype('f4');b['N']=-a['N'];b['I']=a['I'][:,::-1].copy();b['C']=a['C']*.6;L.append(b)
-    k=np.arange(25)/24*6.283;L.append(part('basket','basket',np.vstack([np.stack([np.cos(k)*r*.78,k*0+.01,np.sin(k)*r*.78],1),[[0,.01,0]]]),np.broadcast_to([0,1,0],(26,3)),np.vstack([np.stack([np.cos(k),np.sin(k)],1)*.5,[[0,0]]]),[(i,(i+1),25) for i in range(24)],.5));q=[a_ for a_ in np.linspace(2.35,2.35+4.1,30)];L.append(tube('basket','timber',np.array([(math.cos(a_)*r*1.04,h,math.sin(a_)*r*1.04) for a_ in q]),.022,K=6,turn=.6,col=.8))
-    for i in range(16):a_=1.3+R.uniform(-.95,.95);p=V(math.cos(a_)*r*1.0,h*R.uniform(.3,.95),math.sin(a_)*r*1.0);d=V(math.cos(a_),R.normal()*.5,math.sin(a_))*R.uniform(.08,.2);L.append(tube('basket','timber',np.array([p,p+d]),np.array([.010,.003]),4,1.,.9))
+WILLOW=V(1.22,.90,.50)
+def basket(R,at,M,r=.34,h=.62,bite=True,fill=None,handles=True,tone=1.):# WOVEN: stakes, a weft that goes before one and behind the next, a rim of two strands, two grips. bite: one side torn out, its stakes pushed outward
+    ns=20;nr=max(7,int(h/.055));nt=ns*4;K=2;t=np.arange(nt+1)/nt*2*np.pi;v=np.arange(nr*K+1)/(nr*K);T,H_=np.meshgrid(t,v,indexing='ij');form=lambda a,q:r*(.74+.33*np.sin(np.minimum(q,1)**.8*2.05)**1.0+.03*np.sin(2*a+1.)*q);row=np.minimum((H_*nr).astype(int),nr-1);fr=H_*nr-row;prof=np.sin(np.pi*np.clip(fr,0,1));over=np.sin(ns/2*T+np.pi*(row%2));rr=form(T,H_)+prof*(.007+.011*over);tilt=1+.03*np.cos(T-.7)*H_
+    X=np.cos(T)*rr;Z=np.sin(T)*rr;Y=H_*h*tilt;P=np.stack([X,Y,Z],-1);N=np.cross(np.gradient(P,axis=1),np.gradient(P,axis=0));N=unit(N*np.sign((N*np.stack([np.cos(T),0*T,np.sin(T)],-1)).sum(-1,keepdims=True)+1e-9));one=rnd(7).uniform(.78,1.14,nr)[row];C=(one*(.34+.66*prof)*(.82+.18*over)*tone)[...,None]*WILLOW;U=np.stack([H_*h*6,T*r/.5],-1);n=nr*K+1;o=(np.arange(nt)[:,None]*n+np.arange(nr*K)).ravel();g=np.stack([o//n,o%n],1);B0=1.3
+    hole=lambda a,q:((a-B0)/.98)**2+(q-1.0)**2/.50;cell=rnd(int(r*1000)).normal(size=(ns*2,nr))*.13;keep=np.array([hole((i+.5)/nt*6.283,(int(j/K)+.5)/nr)+cell[i//2,min(j//K,nr-1)]>1. for i,j in g]) if bite else np.ones(len(g),bool);o=o[keep];I=np.concatenate([np.stack([o,o+1,o+n],1),np.stack([o+1,o+n+1,o+n],1)]);a=part('basket','timber',P,N,U,I,C.reshape(-1,3));L=[a]
+    b=dict(a);b['P']=(a['P']-a['N']*.014).astype('f4');b['N']=-a['N'];b['I']=a['I'][:,::-1].copy();b['C']=(a['C']*(.50+.28*H_.reshape(-1,1))).astype('f4');i_=b['I'];b['I']=i_[(i_%n).max(1)>nr*K*.66] if fill else i_;L.append(b)# of a full one only what shows over its load
+    for i in range(ns):
+        w=(i+.5)/ns*6.283-np.pi/ns;e=1.03;out=0.
+        if bite and hole(w%6.283,.95)<1:e=R.uniform(.45,.95);out=R.uniform(.03,.10)
+        q=np.linspace(0,1,7)*e;F=form(w,q)+out*(q/e)**3;L.append(tube('basket','timber',np.stack([np.cos(w)*F,q*h*(1+.03*np.cos(w-.7)*q),np.sin(w)*F],-1),.0105,K=5,turn=.8,col=WILLOW*.86*tone))
+    k=np.arange(25)/24*6.283;L.append(part('basket','timber',np.vstack([np.stack([np.cos(k)*r*.78,k*0+.03,np.sin(k)*r*.78],1),[[0,.03,0]]]),np.broadcast_to([0,1,0],(26,3)),np.vstack([np.stack([np.cos(k),np.sin(k)],1)*.5,[[0,0]]]),[(i+1,i,25) for i in range(24)],WILLOW*.45))
+    c0,c1=(B0+.95,B0+5.33) if bite else (0,6.283);q=np.linspace(c0,c1,58);F=form(q,1.)
+    for s_ in(0,np.pi):w=q*11+s_;L.append(tube('basket','timber',np.stack([np.cos(q)*(F+.016*np.cos(w)),h*(1+.03*np.cos(q-.7))+.012+.016*np.sin(w),np.sin(q)*(F+.016*np.cos(w))],-1),.0175,K=5,turn=.5,col=WILLOW*1.02*tone))
+    if handles:
+        for c in((B0+1.75,B0+4.5) if bite else (.5,.5+np.pi)):
+            g=np.linspace(-1,1,17);w=c+g*.30;F=form(w,1.)+.035*(1-g*g)
+            for s_ in(0,np.pi):z=g*13+s_;L.append(tube('basket','timber',np.stack([np.cos(w)*F+np.cos(w)*.011*np.cos(z),h-.02+.17*(1-g**4)+.011*np.sin(z),np.sin(w)*F],-1),.0125,K=5,turn=.5,col=WILLOW*.95*tone))
+    if bite:
+        for i in range(22):j=R.integers(2,nr);sg=R.choice([-1,1]);w=B0+sg*.98*math.sqrt(max(.02,1-((j+.5)/nr-1)**2/.5));F=form(w,j/nr);d=V(-sg*-math.sin(w),0,-sg*math.cos(w));m=R.uniform(.05,.17);p=V(math.cos(w)*F,(j+.5)/nr*h,math.sin(w)*F);L.append(tube('basket','timber',np.array([p,p+d*m*.6,p+d*m+V(math.cos(w),R.normal()*.6,math.sin(w))*m*.45]),np.array([.011,.009,.004]),4,1.,WILLOW*R.uniform(.75,1.05)))
+    if fill:
+        q=np.linspace(0,1,7);w=np.arange(21)/20*6.283;W,Q=np.meshgrid(w,q,indexing='ij');y0=h*(.80 if fill=='shells' else .74);top=lambda x:y0+.11*(1-x**2);L.append(part('shells','timber',np.stack([np.cos(W)*Q*form(W,.8)*.97,top(Q),np.sin(W)*Q*form(W,.8)*.97],-1),np.broadcast_to([0,1,0],W.shape+(3,)),np.stack([W,Q],-1),[(i*7+x,i*7+y_,i*7+z) for i in range(20) for j in range(6) for x,y_,z in((j,j+7,j+1),(j+7,j+8,j+1))],V(.30,.27,.22)))
+        for i in range(46):
+            x=math.sqrt((i+.5)/46);w=i*2.4+R.normal()*.2;p=(math.cos(w)*x*r*.90,float(top(x))+.03+.02*R.random(),math.sin(w)*x*r*.90);T_=rot('z',R.normal()*.35)@rot('x',R.normal()*.35)@rot('y',R.uniform(0,6.28))
+            if fill=='shells':L.append(clam(R,T_,p,int(R.choice([0,1,1,2,2,3,4,5,6,7])),R.uniform(.11,.17)))
+            else:z=shard(R,R.uniform(.07,.14),.5,R.uniform(.8,1.1));z['node']='shells';L.append(move(z,T_,p))
     return[move(p,M,at) for p in L]
+def spill(R,c,d,n,l,w,small=.10,big=.17):# shells that ran out of a basket's mouth: thick at the mouth, single far out
+    L=[];d=unit(V(d[0],0,d[1]));e=V(-d[2],0,d[0])
+    for i in range(n):t=R.random()**1.5;p=V(c[0],0,c[1])+d*l*t+e*R.normal()*w*(.35+.65*t);L.append(clam(R,rot('z',R.normal()*.18)@rot('x',R.normal()*.18)@rot('y',R.uniform(0,6.28)),(p[0],.02+.10*(1-t)**2*R.random(),p[2]),int(R.choice([0,1,1,2,2,3,4,5,6,7])),R.uniform(small,big)))
+    return L
+def hoard_baskets():# three together: one full, one half his height with cut chips, one on its side and run out
+    R=rnd(501);L=basket(R,(-.62,0,-.18),rot('y',.4),.36,.58,False,'shells');L+=basket(R,(.22,0,-.52),rot('y',2.)@rot('z',.03),.30,.72,False,'chips',tone=.84);L+=basket(R,(.62,.30,.25),rot('y',-.55)@rot('x',1.47)@rot('y',.9),.32,.56,False,None,tone=.94);d=rot('y',-.55)@V(0,0,1);L+=spill(R,(.62+d[0]*.45,.25+d[2]*.45),(d[0],d[2]),44,.95,.22);L.append(tube('ropes','rope',spline([V(-.25,.03,.45),V(-.5,.03,.62),V(-.9,.03,.50),V(-.8,.03,.34),V(-.48,.05,.42),V(-.5,.03,.72),V(-.95,.03,.80)],.06),.024,K=6,turn=.115));write_model('hoard_baskets',L)
+def hoard_basket_torn():# one that the crabs have had: a side out of it, on its side, shells run out, the carrying band bitten through
+    R=rnd(503);L=basket(R,(0,.335,-.1),rot('y',-.3)@rot('x',1.36)@rot('y',.5),.37,.66);d=rot('y',-.3)@V(0,0,1);L+=spill(R,(d[0]*.42,-.1+d[2]*.42),(d[0],d[2]),34,.95,.26)
+    C=spline([V(-.42,.05,-.35),V(-.72,.03,-.05),V(-.60,.03,.35),V(-.82,.03,.62)],.06);L.append(tube('ropes','rope',C,.026,K=6,turn=.115));L+=fray('ropes',C[-1],C[-1]-C[-2],R,.022,6,.09,0,.01);write_model('hoard_basket_torn',L)
 def mask(R,at,M,w=.40,h=.56):# of the Watch: a plain white face, two slits, one crack; y is out of the face, +z its chin
     nu,nv=41,57;u=np.linspace(-1,1,nu);v=np.linspace(-1,1,nv);A,B=np.meshgrid(u,v,indexing='ij')
     half=np.sqrt(np.maximum(0,1-np.abs(B)**2.4))*(1-.22*sm(0,1,B))# broad brow, narrow chin
@@ -219,6 +288,6 @@ def crab_hoard():
         q=int(R.choice(12,p=pr/pr.sum()));k=R.random()**.6;t=R.uniform(.05,3.09);x=math.cos(t)*1.65*k+R.normal()*.08;z=-.1+math.sin(t)*1.45*k+R.normal()*.08;s=size[q]*R.uniform(.9,1.4);m=4;g=np.linspace(-.5,.5,m+1);A,B_=np.meshgrid(g,g);d=dome[q];P=np.stack([A*s,(1-(A*A+B_*B_)*3.2)*s*d*.5,B_*s],-1);nn=np.stack([A*3.2*d,np.ones_like(A),B_*3.2*d],-1);cx,cy=q%4,q//4;U=np.stack([(cx+.5+A*.98)/4,(cy+.5+B_*.98)/3],-1);o=(np.arange(m)[:,None]*(m+1)+np.arange(m)).ravel();I=np.concatenate([np.stack([o,o+1,o+m+2],1),np.stack([o,o+m+2,o+m+1],1)])
         L.append(move(part('shells','shells',P,unit(nn),U,I,R.uniform(.95,1.25)),rot('z',R.normal()*.14)@rot('x',R.normal()*.14)@rot('y',R.uniform(0,6.28)),(x,y(x,z)+.022+s*.06,z))) if math.hypot(x-.02,(z-.98))>.36 else None
     ring=lambda a,q:(math.cos(a)*1.9*q,.25+math.sin(a)*1.5*q);L.append(pelletballs(R,300,lambda i:(R.normal()*.8,.1+abs(R.normal())*.7) if i<110 else ring(R.uniform(-.4,3.5),1+R.normal()*.07),y));write_model('crab_hoard',L)
-FORD=dict(pictures=pictures,ford_slabs=ford_slabs,ford_slabs_broken=ford_slabs_broken,ford_rail=ford_rail,ford_wrack=ford_wrack,ford_bitten=ford_bitten,crab_holes=crab_holes,crab_hoard=crab_hoard,crab_cast=crab_cast)
+FORD=dict(pictures=pictures,ford_slabs=ford_slabs,ford_slabs_broken=ford_slabs_broken,ford_rail=ford_rail,ford_wrack=ford_wrack,ford_bitten=ford_bitten,crab_holes=crab_holes,crab_hoard=crab_hoard,crab_cast=crab_cast,hoard_baskets=hoard_baskets,hoard_basket_torn=hoard_basket_torn,wrack_line=lambda:wrack_line('wrack_line',511,6.0,.35,.42),wrack_line_b=lambda:wrack_line('wrack_line_b',517,3.6,-.45,.34))
 for n_,f_ in FORD.items():
     if not want or n_ in want:f_()
