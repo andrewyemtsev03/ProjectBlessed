@@ -1069,6 +1069,14 @@ Held and not in this round: `ape-arms` (the apes' arms, cut from the seconds she
 
 New and uncut (second hand-over): 19 folders `town-*`, 9 `crab-*`, 2 `shell-*`, 12 `hermit-*`; at the end of `foreman-chain-again` files 04 to 06 and at the end of `rope-hook-again` files 04 and 05. Asked of her first: does any squeak in `town-iron-squeak` stand on a note; is `foreman-chain-again` 04 a chain to the ear; may the Hermit have `hermit-drag` 02, now that the Quarry King's block is cut from another recording of the same kind (`king-block-drag-again` 01 is `hermit-drag` 01!): which of the two belongs to whom.
 
+New and uncut (third hand-over, 2 January 2027): 48 folders, 196 clips, 64 minutes: 5 `smithy-*`, 5 `crane-*`, 4 `gold-*` (East road), 9 `north-*` (North road), 9 `thief-*`, 13 `diver-*`, `hermit-drag-again`, `foreman-chain-third`, `ape-grunt`. Seconds in the notes of a LIST.md count from the start of the whole recording, not of the file (the column "of the recording" says where the file begins). Asked of her first:
+
+- `ape-grunt`: no free recording of a grown primate was found, for the third time. 01 and 02 are a cow and a porcupine, 03 to 06 are men. Is any of them good enough, or do the apes stay at two hoots?
+- `foreman-chain-third`: no free recording of a chain under load was found in the fourth search. 01 is the nearest. `foreman-chain-again` 04 to 06 still wait for her too. If none will do: may 03 (a weight over gritty concrete) lie under the links she chose in `foreman-chain-again` 02?
+- `hermit-drag-again`: is 01 clearly another thing than the Quarry King's slab (`king-block-drag-again` 01)?
+- `diver-bubbles` 01: does any burst sing? `smithy-bellows` 01: is there a note in the strokes (a faint line near 775 Hz)?
+- `gold-chalk-steps`: no recording names chalk. Does 01 (hard dry earth) pass for it?
+
 ## Waiting for the listener's choice of a source (2 January 2027, second half)
 
 Nothing of this is in the game. Folders in the media folder under `sources/`, one table each in [SOUND-SOURCES.md](SOUND-SOURCES.md): `glade-fall` (the waterfall in the fern glade); `green-air`, `green-insects`, `green-ferns`, `green-calls`, `green-stream`, `green-sea-above`, `green-sea-beach`, `green-litter-steps`, `green-mud-steps` (the open country, plan: [GREEN-SOUNDS.md](GREEN-SOUNDS.md)); `twin-pass`, `twin-start`, `twin-runout`, `twin-flesh`, `twin-fire` and the five of Ruinwheel's haul and Vesper Halo's point (the twin blades, plan: [TWINBLADE-SOUNDS.md](TWINBLADE-SOUNDS.md)). Asked for each: which file, and which seconds.

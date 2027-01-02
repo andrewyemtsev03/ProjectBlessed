@@ -221,20 +221,51 @@ Wanted (list of Agent 189, 2027-01-02). Recordings are laid out for the listener
 | | a creel dripping, and rope | 61.4 m | `town-creel-drip` (rope: `town-rope-creak`) |
 | all arms | a small iron squeak of lanterns and signs | in gusts | `town-iron-squeak` |
 
-**Two workplaces on the square** (added 2027-01-02, after the recordings above were laid out: nothing has been searched for these). What moves: `gpu/town-works.js`; both halls have a `step(t)` that says when. The third column names a folder of the table above that may already hold something.
+**Two workplaces on the square** (recordings laid out 2027-01-02, third hand-over: folders `smithy-*` and `crane-*`). What moves: `gpu/town-works.js`; both halls have a `step(t)` that says when. The last column is the folder in the media folder under `sources\`; `design/SOUND-SOURCES.md` has every recording. Nothing is cut.
 
-| where | sound | when, and where to begin looking |
-|---|---|---|
-| the Smithy | bellows: a great leather bag that fills and empties, air and a soft creak, no wheeze on a note | every 5.6 s, on the breath of the bag (`breath(t)`, `gpu/town-stir.js`) |
-| | the coals roar up with each breath and sink back | the same beat, a little behind it |
-| | the hammer beam creaks: big dry timber on iron | as the beam tips, twice in a breath; `town-scale-creak`, `town-door-creak` |
-| | quench hiss: iron goes into the trough; here the water only simmers on, nobody is at work | rare, quiet |
-| | great links that hang over the trough knock together: heavy, dull, never a bell | in gusts; `town-lift-chain` |
-| the Crane House | the tread wheel and its axle groan under the load: wood, low, slow | as the wheel turns back, some 14 s apart and never even; `town-scale-creak` |
-| | the rope strains | between the groans; `town-rope-creak`, `works-rope` |
-| | drips off the green wheel of the river | now and then, down the shaft, not heard landing; `town-creel-drip` |
-| | the falls far below, up through the shaft | always, only over the gaps; `town-thin-falls`, `meadow-far` |
-| | his steps: hollow, on planks with a drop under them | a GROUND of its own, `planks over a drop` (the floor: `gpu/town-bridge.js`, FLOORS) |
-| the gutters | quiet running water in a stone channel | two rings, 11.0 and 19.2 m from the middle of the lift; `town-gutter` |
+| where | sound | when | folder |
+|---|---|---|---|
+| the Smithy | bellows: a great leather bag that fills and empties, air and a soft creak, no wheeze on a note | every 5.6 s, on the breath of the bag (`breath(t)`, `gpu/town-stir.js`) | `smithy-bellows` |
+| | the coals roar up with each breath and sink back | the same beat, a little behind it | `smithy-coals` |
+| | the hammer beam creaks: big dry timber on iron | as the beam tips, twice in a breath | `smithy-beam` |
+| | quench hiss: iron goes into the trough; here the water only simmers on, nobody is at work | rare, quiet | `smithy-quench` |
+| | great links that hang over the trough knock together: heavy, dull, never a bell | in gusts | `smithy-links` |
+| the Crane House | the tread wheel and its axle groan under the load: wood, low, slow | as the wheel turns back, some 14 s apart and never even | `crane-wheel` |
+| | the rope strains | between the groans | `crane-rope` |
+| | drips off the green wheel of the river | now and then, down the shaft, not heard landing | `crane-drips` |
+| | the falls far below, up through the shaft | always, only over the gaps | `crane-falls` |
+| | his steps: hollow, on planks with a drop under them | a GROUND of its own, `planks over a drop` (the floor: `gpu/town-bridge.js`, FLOORS) | `crane-planks` |
+| the gutters | quiet running water in a stone channel | two rings, 11.0 and 19.2 m from the middle of the lift | `town-gutter` |
 
 The Ford crabs are `crab-*` and the Hermit `hermit-*`; `shell-joints` and `shell-froth` serve both, and so do `crab-shell-hit`, `crab-claws-air` and `crab-feet-in-water`.
+
+## The gate roads
+
+Recordings laid out 2027-01-02 (third hand-over), nothing cut. Places and times come from Agent 189's files when the sounds are made.
+
+| road | sound | folder |
+|---|---|---|
+| East, the Long Gold | the mill: cloth of the four sails, old wood behind it | `gold-mill-sails` (the wood 01, the cloth 02) |
+| | wind in the dry corn, in waves | `gold-corn-wind` |
+| | his steps on the chalk road | `gold-chalk-steps` (no recording names chalk: hard dry earth with grit) |
+| | his steps on straw and stubble | `gold-straw-steps` |
+| North | his steps on bark and splinters | `north-bark-steps` |
+| | his steps on cold gravel | `north-gravel-steps` |
+| | his steps on logs laid across the road, one hollow knock each | `north-log-steps` |
+| | the wind drops behind the wall of stacked wood | `north-stack-wind` |
+| | the wood ticks in the sun; a log slides now and then | `north-wood-ticks`, `north-log-slides` |
+| | ropes creak on their pegs | `north-rope-pegs` |
+| | the small steady flame of a lamp | `north-lamp-flame` |
+| | wind in the firs | `north-fir-wind` |
+
+Chalk, straw, bark, cold gravel, logs and planks over a drop are six GROUNDS that the game does not have yet.
+
+## The Palm thieves and the Shell divers
+
+What is wanted stands beside each line in `js/palmthief-snd.js` and `js/shelldiver-snd.js` (Agent 190). Recordings laid out 2027-01-02, nothing cut.
+
+| who | folders |
+|---|---|
+| Palm thieves | `thief-tapping` (the feet 01, the one knock 02), `thief-feet-in-water`, `thief-claw-shuts`, `thief-shell-rocks`, `thief-shell-hit`, `thief-shell-cracks`, `thief-claw-air`, `thief-shell-falls`, `thief-claw-creaks` |
+| Shell divers | `diver-surfaces`, `diver-bubbles` (the warning of the rise), `diver-shell-runs-out`, `diver-breath`, `diver-rim-grinds` (the warning of the push), `diver-shell-hit`, `diver-shell-breaks`, `diver-pieces-fall`, `diver-blade-air`, `diver-shell-into-man`, `diver-wades`, `diver-body-falls`, `diver-wet-feet` |
+| searched again | the Hermit's own drag `hermit-drag-again`; the Foreman's chain `foreman-chain-third`; the apes' grunt `ape-grunt` |
