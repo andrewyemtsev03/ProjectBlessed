@@ -74,7 +74,7 @@ Open grass, kept land going wild. Cut from her picks by `tools/vista/sound/green
 | the falls behind him | `meadow-far` 01-04 | a dark breath from where they are, without a single drop; louder the nearer he is to the gate. Close by, the falls have sounds of their own |
 | the town behind him | `meadow-far` 05-07 | under the falls, hardly there, gone after some 60 m: that there are people, no word |
 
-**As it is built.** The field is the plan's `farm` land, from 108 m off the town's middle on; `hear(V,{meadow:[{ring:[..]}]})` says it otherwise. Beds, LUFS in the page: grass -49 (to -45 in a gust), air -48, which fades in between 90 and 300 m from the gorge, the falls -38 at the gorge, about -44 at the gate, gone at 520 m; they come from where the gorge opens (`GROUNDS.gorge`) and go round him as he turns. Single: a swell every 15 to 50 s, a stir every 5 to 20 s, one tick every 10 to 40 s. In tall grass (the clumps set by hand, `tallIn`) about every other step takes some stalks with it, never two within .9 s. No flies, no town, no bed of insects: her verdict.
+**As it is built.** The field is the plan's `farm` land from 108 m off the town's middle on, and of that for now only the home fields on the Shore Gate's side, to the Nine Arches (`GROUNDS.meadow` in `js/wild-snd.js`; `null` there gives the fields all round the town); `hear(V,{meadow:[{ring:[..]}]})` says it otherwise. Beds, LUFS in the page: grass -49 (to -45 in a gust), air -48, which fades in between 90 and 300 m from the gorge, the falls -38 at the gorge, about -44 at the gate, gone at 520 m; they come from where the gorge opens (`GROUNDS.gorge`) and go round him as he turns. Single: a swell every 15 to 50 s, a stir every 5 to 20 s, one tick every 10 to 40 s. In tall grass (the clumps set by hand, `tallIn`) about every other step takes some stalks with it, never two within .9 s. No flies, no town, no bed of insects: her verdict.
 
 ## The Haulers
 
@@ -197,26 +197,28 @@ Wired in `js/shore-place-snd.js` and in the game (the listener: KEEP, do not rai
 
 ## The town
 
-Wanted, nothing searched for or cut yet (list of Agent 189, 2027-01-02). Distances are metres out from the lift. Nothing musical. What moves and where: `gpu/town-stir.js`, `js/town-life.js`.
+Wanted (list of Agent 189, 2027-01-02). Recordings are laid out for the listener in the media folder, `sources/<folder>`; nothing is cut and nothing is wired. Distances are metres out from the lift. Nothing musical. What moves and where: `gpu/town-stir.js`, `js/town-life.js`.
 
-| where | sound | at |
-|---|---|---|
-| the lift | its chains: a deep iron jerk, then a rattle that dies in 3 to 4 s | first at 15.6 s on the page clock (`uTime`), then every 41 s |
-| square | a trickle in the gutters | 11 and 19 m |
-| | thin falls | bearings 34, 50, 96.8, 168.9, 312.6 |
-| south | wheel rumble | 38 m |
-| | vats simmering | 49 and 75 m |
-| | heavy wet cloth flapping | 55-64 m |
-| | rope creak | 60.6 m |
-| east | scale creak | 60.7 m |
-| | dry chaff | 62 m |
-| north | door creak | 38 m |
-| | shutters knocking | 38-73 m |
-| | embers, and a bubbling pot | 61 m |
-| shore | gull calls from below | 50-70 m |
-| | wings | when a gull flies up |
-| | ropes and nets | 55-64 m |
-| | well bucket | 60 m |
-| west | pitch bubbling | 51.8 m |
-| | a creel dripping, and rope | 61.4 m |
-| all arms | a small iron squeak of lanterns and signs | in gusts |
+| where | sound | at | folder |
+|---|---|---|---|
+| the lift | its chains: a deep iron jerk, then a rattle that dies in 3 to 4 s | first at 15.6 s on the page clock (`uTime`), then every 41 s | `town-lift-chain` |
+| square | a trickle in the gutters | 11 and 19 m | `town-gutter` |
+| | thin falls | bearings 34, 50, 96.8, 168.9, 312.6 | `town-thin-falls` |
+| south | a potter's wheel running out (nobody at it) | 38 m | `town-potter-wheel` |
+| | vats simmering | 49 and 75 m | `town-vats` |
+| | heavy wet cloth flapping | 55-64 m | `town-wet-cloth` |
+| | rope creak | 60.6 m | `town-rope-creak` |
+| east | scale creak | 60.7 m | `town-scale-creak` |
+| | dry chaff | 62 m | `town-chaff` |
+| north | door creak | 38 m | `town-door-creak` |
+| | shutters knocking | 38-73 m | `town-shutters` |
+| | embers, and a bubbling pot | 61 m | `town-embers` (pot: `town-vats`) |
+| shore | gull calls from below | 50-70 m | `town-gulls` |
+| | wings | when a gull flies up | `town-wings` |
+| | ropes and nets | 55-64 m | `town-nets` (rope: `town-rope-creak`) |
+| | well bucket | 60 m | `town-well-bucket` |
+| west | pitch bubbling | 51.8 m | `town-pitch` |
+| | a creel dripping, and rope | 61.4 m | `town-creel-drip` (rope: `town-rope-creak`) |
+| all arms | a small iron squeak of lanterns and signs | in gusts | `town-iron-squeak` |
+
+The Ford crabs are `crab-*` and the Hermit `hermit-*`; `shell-joints` and `shell-froth` serve both, and so do `crab-shell-hit`, `crab-claws-air` and `crab-feet-in-water`.

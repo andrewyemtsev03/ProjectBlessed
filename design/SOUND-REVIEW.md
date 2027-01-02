@@ -1053,6 +1053,8 @@ Clips in the media folder. A set goes into the game when its name is taken out o
 
 `watch5-ropemen-*` and older are replaced. Uncut folders under `sources/` for her: `king-block-drag-again`, `ape-hoot-again`, `ape-arm-again`, `rope-hook-again`, `foreman-pole-again`, `foreman-chain-again`.
 
+New and uncut (second hand-over): 19 folders `town-*`, 9 `crab-*`, 2 `shell-*`, 12 `hermit-*`; at the end of `foreman-chain-again` files 04 to 06 and at the end of `rope-hook-again` files 04 and 05. Asked of her first: does any squeak in `town-iron-squeak` stand on a note; is `foreman-chain-again` 04 a chain to the ear; may the Hermit have `hermit-drag` 02, or is it the Quarry King's block.
+
 ## Waiting for the listener's choice of a source (2 January 2027, second half)
 
 Nothing of this is in the game. Folders in the media folder under `sources/`, one table each in [SOUND-SOURCES.md](SOUND-SOURCES.md): `glade-fall` (the waterfall in the fern glade); `green-air`, `green-insects`, `green-ferns`, `green-calls`, `green-stream`, `green-sea-above`, `green-sea-beach`, `green-litter-steps`, `green-mud-steps` (the open country, plan: [GREEN-SOUNDS.md](GREEN-SOUNDS.md)); `twin-pass`, `twin-start`, `twin-runout`, `twin-flesh`, `twin-fire` and the five of Ruinwheel's haul and Vesper Halo's point (the twin blades, plan: [TWINBLADE-SOUNDS.md](TWINBLADE-SOUNDS.md)). Asked for each: which file, and which seconds.
