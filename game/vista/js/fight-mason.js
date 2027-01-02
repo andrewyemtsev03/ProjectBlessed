@@ -4,6 +4,8 @@ import * as THREE from 'three';import {GreatMind,castGreat,enterGreat} from './f
 export {MasonSound as Sound};
 const R=Math.random,pn=()=>R()*2-1,TAU=Math.PI*2,hyp=Math.hypot;
 /* seen from him at his work, metres: to his left, behind him; turned so much more; how far it has come (proposal: four, and one is begun) */
+/* the halves of a broken one, as they lie: metres from its middle to either side, and how thick (measured on the body) */
+const LIES=[1.15,1.80],HALF=.46;
 const LAID=[[-5.2,4.6,.20,1],[6.4,3.6,-.25,0],[-7.0,11.2,.30,0],[4.2,11.4,-.15,0]];
 export const cast=async o=>{const L=await castGreat(o,'mason','createMason');for(const b of stage.enemy.bodies)b.root.traverse(m=>{if(m.isMesh){m.userData.dynamic=true;m.frustumCulled=false}});return L};
 let floor=null;
@@ -16,12 +18,15 @@ export class Mind extends GreatMind{
  constructor(F){super(F,K);this.body.m=this.m;const A=this.arena,P=A.w.place;
   this.m.H.blocks=home=>{const L=[],[x,z,a]=home,s=Math.sin(a),c=Math.cos(a);if(P.masonBlocks)return P.masonBlocks.slice(0,this.body.blocks.length);for(const [u,w,y,st] of LAID){const X=x+c*u-s*w,Z=z-s*u-c*w;if(A.on(X,Z,1.15))L.push({x:X,z:Z,yaw:a+Math.PI+y,stage:st})}return L};this.rocks=[]}
  // nobody walks through a block: each is one more round thing of the place
- clears(){const A=this.arena;for(const [i,v] of this.cells||[])A.g[i]=v;this.cells=[];for(const s of this.rocks||[]){const i=A.sol.indexOf(s);if(i>=0)A.sol.splice(i,1)}this.rocks=[]}
+ clears(){const A=this.arena;for(const [i,v] of this.cells||[])A.g[i]=v;this.cells=[];for(const s of this.rocks||[]){const i=A.sol.indexOf(s);if(i>=0)A.sol.splice(i,1)}this.rocks=[];this.sinking=null}
  lays(){const A=this.arena;if(this.m.blocks.some((q,i)=>!A.on(q.x,q.z,-.1)))return;for(const q of this.m.blocks){const s=[q.x,q.z,MASON.blocks.r-.06];A.sol.push(s);this.rocks.push(s);if(!A.g)continue;const n=Math.ceil(1.35/A.C);for(let j=-n;j<=n;j++)for(let i=-n;i<=n;i++){const X=q.x+i*A.C,Z=q.z+j*A.C;if(hyp(X-q.x,Z-q.z)<1.3){const e=A.id(X,Z);this.cells.push([e,A.g[e]]);A.g[e]=0}}}this.cells.reverse()}
+ // the two halves come down beside what they stood on, and are stone from then on: each two round things in a row, which grow as it falls, so that who stands there is pushed aside and not caught
+ down(o){const A=this.arena,s=Math.cos(o.a),c=-Math.sin(o.a);this.sinking=[];for(const k of[1,-1])for(const d of LIES){const q=[o.x+s*k*d,o.z+c*k*d,.02];A.sol.push(q);this.rocks.push(q);this.sinking.push(q);if(!A.g)continue;const n=Math.ceil(.9/A.C);for(let j=-n;j<=n;j++)for(let i=-n;i<=n;i++){const X=q[0]+i*A.C,Z=q[1]+j*A.C;if(hyp(X-q[0],Z-q[1])>.85)continue;const e=A.id(X,Z);this.cells.unshift([e,A.g[e]]);A.g[e]=0}}}
+ sinks(dt){const L=this.sinking;if(!L)return;const f=this.f;for(const q of L)q[2]=Math.min(HALF,q[2]+dt*1.7);/* himself too, on his knees */for(const q of L){const x=f.x-q[0],z=f.z-q[1],d=hyp(x,z)||.01,o=q[2]+.5-d;if(o>0){f.x+=x/d*o;f.z+=z/d*o}}if(L[0][2]>=HALF)this.sinking=null}
  // he never heals: who goes home keeps his wounds, and his blocks stay as they are. Only a new fight finds him whole and them rough
  settle(at,back){if(back&&!this.f.dead)this.keep=true;super.settle(at,back)}
  reset(){const m=this.m,k=this.keep;this.keep=false;if(k)m.keep_={hp:m.f.hp};else{this.clears();m.whole();floor?.clear()}this.body.m=m;super.reset();m.keep_=null;if(!k)this.lays()}
- step(dt){const m=this.m,f=this.f;if(f.state!=='rest')m.bowed=null;super.step(dt);if(this.iced){floor?.lifts();floor?.step(dt);return}this.grit(dt);/* the two halves reach the floor */const o=this.halves;if(o&&(o.t-=dt)<0){this.halves=null;for(const s of[1,-1])this.burst(o.x+Math.cos(o.a)*s*1.2,f.y,o.z-Math.sin(o.a)*s*1.2,.8,.5);this.fx.cam.shake=Math.max(this.fx.cam.shake,.6*this.near(26))}}
+ step(dt){const m=this.m,f=this.f;if(f.state!=='rest')m.bowed=null;super.step(dt);if(this.iced){floor?.lifts();floor?.step(dt);return}this.grit(dt);/* the two halves reach the floor */this.sinks(dt);const o=this.halves;if(o&&!o.down&&o.t-dt<.27){o.down=true;this.down(o)}if(o&&(o.t-=dt)<0){this.halves=null;for(const s of[1,-1])this.burst(o.x+Math.cos(o.a)*s*1.2,f.y,o.z-Math.sin(o.a)*s*1.2,.8,.5);this.fx.cam.shake=Math.max(this.fx.cam.shake,.6*this.near(26))}}
  /* ---- stone: the dust is the place's own where it has one (gpu/sundial.js: lit, and it covers), else the fight's ---- */
  puff(x,y,z,vx,vy,vz,size,life,a=.95){const A=this.fx.world?.weather;if(A?.puff)A.puff(x,y,z,vx,vy,vz,size,life,a,-1);else this.fx.g.puff(x,y,z,vx,vy,vz,life,size*.5,a*.4,.3)}
  chip(x,y,z,vx,vy,vz,size=.02){const A=this.fx.world?.weather;if(A?.grain)A.grain(x,y,z,vx,vy,vz,size*.8+(R()<.55?4:6));else this.fx.g.bit(x,y,z,vx,vy,vz,.5,size*.6,2,1)}
