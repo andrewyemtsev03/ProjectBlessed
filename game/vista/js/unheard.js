@@ -5,6 +5,8 @@ export const HELD=new Set([
  'white-falls',     // falls-snd.js: the White Falls from far, at their lip and near
  'slow-water',      // road-snd.js: the Slow Water: water at the edge and under the boards
  'slow-steps',      //   his boots on old planks, and through a hand or two of water
+ 'slow-rows',       //   its rows: linen on the poles, nets and floats, keels, his boots on the plank way. Cut from sources she has not heard yet
+ 'house-small',     //   the Watcher's House: plumb line, masks on their pegs, the trunks of the seat. Likewise
  'west-road',       //   the City Road: the Ark, the boats, reeds, a creek that runs over, his steps in turf and creek
  'south-road',      //   the Caravan Road: cloth on lines, the kiln, the dyers' drips, the pits, his steps on dry mud and clay
  'long-gold',       //   the Harvest Road: the mill's sails, the corn, his steps on chalk and straw

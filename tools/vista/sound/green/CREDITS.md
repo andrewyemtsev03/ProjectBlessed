@@ -327,38 +327,49 @@ Cut and layered by `tools/vista/sound/green/`. All are Creative Commons Zero 1.0
 | falls | [Waterfall, distance, thunderous bass](https://freesound.org/s/828404/) | Sandy-Ogilvie | falls-great 01 |
 | falls | [Waterfall at Boise Creek CA](https://freesound.org/s/855904/) | CVLTIV8R | glade-fall 03 |
 | roads | [Flag in the wind  #1](https://bigsoundbank.com/flag-in-the-wind-1-s1632.html) | Joseph Sardin | west-ark-cloth 04 |
+| roads | [Flag  #1](https://bigsoundbank.com/flag-1-s1787.html) | Joseph Sardin | rows-linen 01 |
+| roads | [Flag  #3](https://bigsoundbank.com/flag-3-s1789.html) | Joseph Sardin | rows-linen 03 |
+| roads | [Flag  #5](https://bigsoundbank.com/flag-5-s1791.html) | Joseph Sardin | rows-linen 02 |
 | roads | [Cicadas](https://bigsoundbank.com/cicadas-s3002.html) | Joseph Sardin | green-insects 03 |
 | roads | [Creaking rope  #3](https://bigsoundbank.com/rope-3-s3422.html) | Joseph Sardin | north-rope-pegs 01 |
 | roads | [Creaking rope  #6](https://bigsoundbank.com/rope-6-s3425.html) | Joseph Sardin | north-rope-pegs 02 |
+| roads | [A tree is creaking in the patagonian forest of Argentina in a deep creaky sound. (Argentina, Tierra del Fuego).](https://freesound.org/s/140047/) | felix.blume | watcher-seat 01 |
 | roads | [LargeWoodenShip.mp3](https://freesound.org/s/195193/) | PimFeijen | west-ark-timbers 03 |
 | roads | [Grasshoppers](https://freesound.org/s/198277/) | miklovan | slow-insects 04 |
 | roads | [MudSquelch.wav](https://freesound.org/s/207142/) | ahill86 | south-clay-steps 03 |
 | roads | [Bois-empile.wav](https://freesound.org/s/316728/) | rombart | north-log-steps 02 |
+| roads | [boardwalk.wav](https://freesound.org/s/328436/) | deleted_user_958643 | rows-boards 04 |
 | roads | [Inside a traditional Dutch windmill, 2](https://freesound.org/s/345846/) | pcwvdmark | gold-mill-sails 01 |
 | roads | [Hiking on Soft Ground 1 - Through Mud Then Slipping](https://freesound.org/s/349082/) | Yoyodaman234 | south-clay-steps 01 |
 | roads | [steps_dry_grass.wav](https://freesound.org/s/377323/) | Mystikuum | gold-straw-steps 02 |
 | roads | [SFX_Steps_ChipWood_Walk.wav](https://freesound.org/s/401347/) | GiocoSound | north-bark-steps 02 |
 | roads | [SFX_Steps_ChipWood_Run.wav](https://freesound.org/s/401348/) | GiocoSound | north-bark-steps 03 |
 | roads | [G27-11-Ship Creaks.wav](https://freesound.org/s/438357/) | craigsmith | west-ark-timbers 01 |
+| roads | [axe chop into old upside down wood rowboat hollow nice blade pull out detail.wav](https://freesound.org/s/452553/) | kyles | rows-keels 01 |
 | roads | [finger tap table counter wood various.wav](https://freesound.org/s/452621/) | kyles | slow-cord-knock 02 |
 | roads | [wind medium brisk breeze through stiff dry corn stalks or grass gusty rustling.flac](https://freesound.org/s/454363/) | kyles | slow-reeds-wind 04 |
 | roads | [wind medium brisk breeze through stiff dry corn stalks or grass sharp whistle.flac](https://freesound.org/s/454364/) | kyles | gold-corn-wind 01 |
 | roads | [footsteps-wood-bridge-02-walking.wav](https://freesound.org/s/455066/) | audioninja001 | slow-planks 01 |
 | roads | [wind, small yurt flaps, occasional wood thump, winter.wav](https://freesound.org/s/460506/) | be_a_hero_not_a_patriot | gold-mill-sails 05, north-stack-wind 03 |
 | roads | [Tiny waves lapping #2.m4a](https://freesound.org/s/464799/) | guyburns | slow-lapping 04 |
+| roads | [R28-55-Thumps on Large Hollow Wooden Surface.wav](https://freesound.org/s/481106/) | craigsmith | rows-keels 02 |
 | roads | [Leave reed rustle](https://freesound.org/s/483123/) | JonCon_Library | slow-reeds-touch 01 |
+| roads | [Wooden chain on wooden floor.wav](https://freesound.org/s/493248/) | Hashdemboii | rows-nets 03 |
 | roads | [Dying Fire](https://freesound.org/s/508845/) | AugustSandberg | north-wood-ticks 02 |
 | roads | [tuuli kaisla.wav](https://freesound.org/s/513736/) | JanneLaine | slow-reeds-wind 02 |
 | roads | [The sound of waves and footsteps on dry reeds](https://freesound.org/s/521418/) | tripjazz | slow-reeds-touch 02 |
 | roads | [Dry Grass Rustle.wav](https://freesound.org/s/525268/) | TheSupremeMuffinPooter | slow-reeds-touch 04 |
 | roads | [Footsteps_Boots_Gritty_Ground_Pebbles_Barks_Mono.wav](https://freesound.org/s/530385/) | Nox_Sound | gold-chalk-steps 04 |
+| roads | [Small wood Block.wav](https://freesound.org/s/530437/) | Noted451 | watcher-plumb 01 |
 | roads | [Foley_Wood_Log_Small_Fall_CloseGround_Stereo_DR05.wav](https://freesound.org/s/554128/) | Nox_Sound | north-log-slides 01 |
 | roads | [Roseaux.wav](https://freesound.org/s/559483/) | nicotep | west-reeds-wind 02 |
 | roads | [Footsteps_Gravel+Dirt_1](https://freesound.org/s/571955/) | Joao_Janz | south-dry-mud-steps 02 |
 | roads | [Water lapping gurgling under dock 05.mp3](https://freesound.org/s/574869/) | TRP | slow-under-floor 01 |
 | roads | [Knocking wood.wav](https://freesound.org/s/578136/) | ATG65 | north-log-steps 03 |
+| roads | [FX SaSc Wood Window Door Rattle Small Impact Hit Wind Close 01.wav](https://freesound.org/s/583057/) | Profispiesser | watcher-masks 01 |
 | roads | [Walking in shallow water to shore.m4a](https://freesound.org/s/612964/) | sandralaughs | west-creek-wade 04 |
 | roads | [VEGEMisc_Walking Through Corn Field_FC_KOKORIN_8040.ORTF.wav](https://freesound.org/s/613567/) | zazz.sound.design | slow-reeds-touch 05 |
+| roads | [rope thick handling rough hairy fishing nets.flac](https://freesound.org/s/637809/) | kyles | rows-nets 01 |
 | roads | [Footsteps under the rain with rubber boots, stepping on mud, puddle, splash and water in the forest](https://freesound.org/s/638843/) | felix.blume | slow-mud-wade 01, slow-mud-wade 02 |
 | roads | [Wood - stairs - creak - squeak - plank - bend.wav](https://freesound.org/s/649076/) | ValentinPetiteau | slow-plank-creak 02 |
 | roads | [steps on wet field.wav](https://freesound.org/s/670305/) | bruno.auzet | west-turf-steps 03 |
@@ -371,10 +382,13 @@ Cut and layered by `tools/vista/sound/green/`. All are Creative Commons Zero 1.0
 | roads | [Plants or Straw hay - dried cereals](https://freesound.org/s/734643/) | Vrymaa | slow-reeds-touch 03 |
 | roads | [Squeaking Floor Planks Leaning](https://freesound.org/s/740802/) | qubodup | slow-plank-creak 04 |
 | roads | [Anagama Kiln Pottery Fire](https://freesound.org/s/761354/) | nicotep | south-kiln-fire 01 |
+| roads | [Wooden Blinds Opening and Closing Multiple Times](https://freesound.org/s/772129/) | waterdemonDT | rows-nets 04 |
 | roads | [Footsteps and actions on cut and dry wheat field](https://freesound.org/s/779752/) | YannSauvin | gold-straw-steps 01 |
 | roads | [WATER_Drips-On-Carpet-Bathmat_Bathroom_Clean_Stereo_01](https://freesound.org/s/783810/) | roisin.gleeson | south-dye-drips 01 |
+| roads | [tree_creak_5](https://freesound.org/s/797995/) | Comradar | watcher-seat 02 |
 | roads | [Warlking on dry bark crunch (woody gravel) XY](https://freesound.org/s/801791/) | Sadiquecat | north-bark-steps 01 |
 | roads | [Throwing a log on a pile of logs](https://freesound.org/s/801818/) | Sadiquecat | north-log-slides 02 |
+| roads | [FEETHmn-Exterior_worn sneakers on old, rickety, wooden boardwalk over marshland, walking pace_QCF_Gulf Shores Alabama_Zoom F3 with Rode NTG2](https://freesound.org/s/815316/) | treytatum3 | rows-boards 01 |
 | roads | [AAD WATER DRIPPING INTO WATER](https://freesound.org/s/815419/) | AwenAudio | south-pit-drip 03 |
 | roads | [Foley_Creak_Wood_Floor_Sequence_Stereo](https://freesound.org/s/822745/) | Nox_Sound | slow-plank-creak 03 |
 | roads | [Wood_Log_Scrape_Roll_Concrete_02](https://freesound.org/s/828614/) | LamaMakesMusic | north-log-slides 04 |
