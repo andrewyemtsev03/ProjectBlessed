@@ -1,6 +1,7 @@
 /* FALLING WATER IN THE OPEN COUNTRY: the White Falls with their upper step, and the small brooks that go over a ledge beside the way. What falls where stands in the list of its stretch (js/wild/dress/falls.js: FALLS, STEPS, WHITE, STEAM, MIST, BOW), in metres of the plan. The sheets, the torn water and the spray are those of the gorge under the town (gpu/town-water.js), asked for and not changed; the lower sheets, what the water does in the sea where it strikes, mist, steam and the rainbow are wgsl/wild-falls.wgsl. How the river itself runs, foams and calms is the water's own matter (wgsl/wild-sea.wgsl, js/wild/stream.js).
    Each of them is drawn only as long as it is near enough to be seen */
-import {Water,ROWS} from '../town-water.js';import {FALLS,STEPS,WHITE,STEAM,MIST,BOW} from '../../js/wild/dress/falls.js';
+import {Water,ROWS} from '../town-water.js';import * as W from '../../js/wild/dress/falls.js';import * as F from '../../js/wild/dress/fern-steps.js';
+/* the White Falls', and after them the Fern Steps' */const {STEAM,BOW}=W,[FALLS,STEPS,WHITE,MIST]=['FALLS','STEPS','WHITE','MIST'].map(k=>[...W[k],...F[k]]);
 export const FILES=['wild-falls'];
 /* how far water has gone down after t seconds: torn to drops it gets no faster than V */const V=17,G=9.8,drop=t=>V*V/G*Math.log(Math.cosh(G*t/V)),lasts=L=>{let t=0;while(drop(t)<L)t+=.01;return t};
 /* one fall as town-water.js wants it */const way=(f,O)=>{const T=lasts(f.lip[1]-f.down),l=Math.hypot(...f.out),o=f.out.map(v=>v/l);return{rows:Array.from({length:ROWS},(_,j)=>{const t=T*j/(ROWS-1);return[f.lip[0]-O[0]+o[0]*f.fast*t,f.lip[1]+.06-drop(t),f.lip[2]-O[1]+o[1]*f.fast*t]}),seconds:T,half:f.half,grow:f.grow,side:[o[1],-o[0]],out:o,size:f.spray}};
