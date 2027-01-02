@@ -13,9 +13,9 @@
 4. **Real pieces:** `js/deep/pieces.js`:
    `const K=pieces({land,assets,dress,sheet});root.add(K.root);await K.put('windlass',-620,1600,-20,{turn:30});` and `closed:(x,z,pad)=>edge(x,z,pad)||K.stops(x,z,pad)`. Names: the kit below, everything of the open country's list (`js/wild/dress/kit.js`), or any file under `assets/` (`'shore/stair'`). Places are metres of the plan, `turn` 0 looks at the eye. What stops him and the light copy come along.
 5. **Light:** `light(p)` says day, darkness, film and the lamp at his belt; `lamps` is a list as long as you like: the nearest 27 burn, they throw no shadow. Everything else is black, so a landmark wants its own lamp.
-6. **Water:** `waters` are level rounds that floor and walls cut, `water(x,z)` what he wades in. Water that runs down a slope, and the Breath's wave, are not made: see below.
+6. **Water:** `waters` are level rounds that floor and walls cut, `water(x,z)` what he wades in. `runs` is water that runs down a slope, a stair or a wall (head of `Runs` in `gpu/wild/under-breath.js`): `runs:[{points:[[x,z],..],half:.6,speed:1.6}]` from its head to its foot, it lies on your `ground`; on a wall `{at:(v,w)=>[x,y,z],long,wide}`, as in the Still Water.
 7. **Creatures and chests** come from the sheet by themselves. `packs` and `chests` of the module take their place. Rules and bodies are those of the open country.
-8. **Sound:** `VOICES` in `js/wild/under-snd.js`.
+8. **Sound:** `VOICES` in `js/wild/under-snd.js`. `at.breath` says where the wave is and how the wind blows, `at.runs` the nearest running water.
 9. **Nothing over his head** between him and the eye: no ceiling, no near wall higher than a kerb. The eye stands toward +z of a piece with `turn` 0 and looks down at 50 degrees.
 10. **Changed the sheet?** `node design/world/deep/check.mjs --write`, then `node design/world/check.mjs` (writes the copy in `design/world/index.html`), then `node tools/vista/deep/net.mjs`. Points of the ways stand in `world.json` and `world-changes.json` too; the checks name what does not fit.
 
@@ -29,9 +29,23 @@
 
 - **The stair behind the wave** is grey: metres 9 to 25 of `way` in `swallow.js`, down to the last hewn step.
 - **The rock under the wave's foot**, `foot` in `js/deep/mouth.js`: a grey block, 15 m high, seen only from below. The real one has to begin under the wave's own foot (1.5 m under the floor) and must not reach over the way.
-- **The beach seen from below** ends 17 m from the door in a straight cut (`BEACH` in `mouth.js`): real slabs and sand, but behind them is black. Real rock has to stand at that edge, or the edge be broken.
-- **The sea's foam and water** are not there from below: on that beach the sand lies dry for as long as he is under.
-- **The Breath itself:** the wave every 50 s with its wind and its foam is only in the grey trial (`js/deep/wave.js`, `deep-grey.html`), not in world.html. In the Swallow it is spent, a hand deep, and hurts nobody; from the Glass Throat on it is the dungeon's danger.
+- **Solved, so leave them alone:** the beach from below is broken off along a torn line instead of a cut, its hole and its sea are there, the Breath's wave runs (next part).
+
+### The Black Breath: its wave is there, and what it means for whoever dresses it
+
+Rules `js/deep/breath.js`, picture `gpu/wild/under-breath.js`, numbers the owner's (`js/deep/numbers.js`, sheet `breath`). It comes by itself in all five stretches (`WAVE` in `net.js`): out of the foot of the Gills every 50 s, up to the Last Step at 6 m/s. 6 s before, the wind that blows out of the pipe stops, the dust hangs and is then drawn down, and the lamps lean after it and sink by a third.
+
+- **It goes by the sheet, not by your mesh:** the line, widths and ribs of `stretches.json` and the height of `way()`. A bed of real glass has to lie within about ten centimetres of that, or the water (.9 m, in the Swallow a hand deep) floats or drowns in it.
+- **Ribs have to stand where the sheet has them** (`NET[id].ribs`, in metres of the plan), 1.8 m high, level on top for .9 m to each side: there he is safe. So are the rims of the Blisters, the hump in the great blister (`HUMP`) and the island of the Calf's Window.
+- **The shining foam in the ribs and the pale veins** are laid on your `ground` by themselves, wherever it is at least a metre high at a rib. Made your own? `foam:false`, `veins:false`.
+- **Lamps** of yours lean and sink with it. One that must not: `leans:false` (daylight above power 100 never does).
+- **What runs back down** the bed is made for you; `runs:[]` turns it off, or give your own.
+- **Not in the Swallow module:** three ribs of the sheet, [-1643,1332], [-1655,1343], [-1652,1357].
+- Creatures on the bed lose half their health and are thrown. That they run to the ribs when the wind stops, or that thieves are deaf for 4 s, is not made; `VISTA.under.sea_.B` (`since(s)`, `wind(s)`, `near(x,z)`) says all it would take.
+
+### The ground of the country round a door
+
+`js/deep/opening.js` breaks it off along a torn line, in its own triangles and paint. At the Last Step that is beach, slabs, the hole and the sea with its foam (the place's own pass: `gpu/wild/under-shore.js`); at the Dry Stair earth, loose stones and ferns (`gpu/wild/under-leaves.js`). Where the line may run is worked out by `node tools/vista/deep/over.mjs`: **move the first 40 m of the Swallow's way and you have to run it again** and lay `EDGE` in `mouth.js` anew. `before(door,land,sets)` still gives the beach; whoever writes the real rock hands on its `userData.runs`, `sea`, `rays` and `leaves` as `mouth()` does.
 
 ## Next steps
 
