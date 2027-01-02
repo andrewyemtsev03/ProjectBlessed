@@ -664,7 +664,7 @@ Seconds are hers. In the first table from the beginning of each clip, takes coun
 | `town-creel-drip` | 01 FIRST 3.40-7.60; 02 1.40-2.84 | 04 3.01-3.88 | |
 | `town-iron-squeak` | fragments only: 03 9.53-9.79, 04 0.56-0.78 | | very quiet and rare; if they still say "squeaking swing", leave them out |
 
-**The Ford crabs** (next to be cut)
+**The Ford crabs** (cut by `tools/vista/sound/green/crabs.py`, played by `js/fordcrab-own-snd.js`, held: `fordcrabs`)
 
 | folder | USE | RESERVE | her words |
 |---|---|---|---|
@@ -680,7 +680,7 @@ Seconds are hers. In the first table from the beginning of each clip, takes coun
 | `shell-joints` | 02 FIRST: warning 2.94-3.44, 4.85-5.35, 7.67-8.17, 10.39-10.89, 12.82-13.32; the Hermit pulls 15.22-16.99. 03 for the Hermit 1.45-4.45, 9.15-10.27 | 04 21.30-21.78 | |
 | `shell-froth` | | 01 14.53-17.53, very quietly on a Ford crab | nothing for the Hermit: see "Still missing" |
 
-**The Hermit** (after the crabs)
+**The Hermit** (next to be cut. Free for the blades on his shell: `crab-shell-hit` 01 11.43, 55.52, 56.75 and 02 9.79. The melon at 19.64 has gone into the crab's breaking shell)
 
 | folder | USE | RESERVE | her words |
 |---|---|---|---|
@@ -1143,8 +1143,12 @@ Clips in the media folder. A set goes into the game when its name is taken out o
 | `town1-cloth-ropes-scale-chaff-nets-takes` (cloth 0.30, 2.50, 4.70, the strong gust 7.70; rope 10.10, 12.20, 14.30; scale 17.20, 18.30; chaff 20.20, 23.60, 27.00; nets 31.20, 32.90, 34.60); `town1-door-and-shutters-takes` (door 0.30, 2.10, 3.90; shutter 6.50, 7.80, the strong gust 9.90, the sparing one 12.40); `town1-caravan-arm-vats-cloth-in-a-gust-rope`, `town1-harvest-arm-scale-and-chaff`, `town1-lantern-arm-door-shutters-pot-over-embers` | what the wind moves | `town-wind` |
 | `town1-gulls-and-wings-takes` (calls 0.30, 5.70, 7.90; wings 10.30, 13.70, 17.10, 20.50); `town1-shore-arm-gulls-wings-nets-bucket` | gulls | `town-gulls` |
 | `town1-iron-squeak-takes` (0.30, 1.30), `town1-iron-squeak-twice-as-loud-as-it-would-be` | a squeaking swing, or not? | `town-squeak` |
+| `crabs1-warning-out-of-the-sand-takes` (0.30, 2.20, 4.10, 6.00), `crabs1-out-of-the-sand-twice-as-in-the-game` (1.00 and 5.00; out at 1.90 and 5.90) | FIRST: does the warning sound like a broad flat thing the wet sand does not let go, or like a bucket? It rises some 12 dB in .9 s | `fordcrabs` |
+| `crabs1-joints-claws-in-air-claws-meet-takes` (joints 0.30 to 5.50, air 7.50 to 9.10, claws 10.60 to 14.10), `crabs1-both-claws-three-times-as-in-the-game` | joints, claws | `fordcrabs` |
+| `crabs1-burst-dig-closes-takes` (burst 0.30, 2.60, 4.90, 7.20; digs 10.20, 12.20, 14.20; closes 16.90, 18.50, 20.10), `crabs1-feet-in-water-then-shell-on-pebbles-takes` (14 from 0.30, .8 s apart; several feet 12.20, 13.40, 14.60; pebbles 16.50 to 21.30), `crabs1-shell-hit-breaks-falls-takes` (hit 0.30 to 4.30; breaks 5.80, 7.30, 8.80; falls 11.00, 12.40, 13.80), `crabs1-froth-takes` (in the game hardly there) | the rest, each alone | `fordcrabs` |
+| `crabs1-a-fight-in-the-ford-then-on-pebbles` | all together; from 21.6 on dry pebbles | `fordcrabs` |
 
-In the `*-takes` clips every take is equally loud; how loud it is in the town the others say. They have his boots on stone in them to measure by and are 8 dB louder than the page. Released since: `foreman-chain`, `quarryking`, `rope-drag-third`.
+In the `*-takes` clips every take is equally loud; how loud it is in the town the others say. Those of the town have his boots on stone in them to measure by and are 8 dB louder than the page. Released since: `foreman-chain`, `quarryking`, `rope-drag-third`.
 
 Second hand-over of sources: the 19 folders `town-*`, 9 `crab-*`, 2 `shell-*`, 12 `hermit-*` have been heard (sixth round). Not heard yet: at the end of `foreman-chain-again` files 04 to 06 and at the end of `rope-hook-again` files 04 and 05. Asked of her first: is `foreman-chain-again` 04 a chain to the ear.
 

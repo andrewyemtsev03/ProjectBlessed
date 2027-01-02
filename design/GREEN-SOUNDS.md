@@ -244,6 +244,8 @@ Wanted (list of Agent 189, 2027-01-02). Recordings lie in the media folder, `sou
 | | his steps: hollow, on planks with a drop under them | a GROUND of its own, `planks over a drop` (the floor: `gpu/town-bridge.js`, FLOORS) | `crane-planks` |
 | the gutters | quiet running water in a stone channel | two rings, 11.0 and 19.2 m from the middle of the lift | `town-gutter` |
 
+**The Ford crabs: cut and HELD (2027-01-02)** (`fordcrabs`): `snd/fight/shore/fc-*`, by `tools/vista/sound/green/crabs.py`; `js/fordcrab-own-snd.js` hears the same words as `fordcrab-snd.js`. One line in `roam-fordcrab.js` switches it on: `import {Sound,hears} from './fordcrab-own-snd.js'`. The warning out of the sand is .9 s long, as `NUMBERS.sand.warns`; whoever changes that number has to have it cut anew. The Palm thieves and the Shell divers keep voices of their own.
+
 The Ford crabs are `crab-*` and the Hermit `hermit-*`; `shell-joints` and `shell-froth` serve both, and so do `crab-shell-hit`, `crab-claws-air` and `crab-feet-in-water`.
 
 ## The gate roads
