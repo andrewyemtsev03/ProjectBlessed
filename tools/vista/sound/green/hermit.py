@@ -20,10 +20,16 @@ def rock(a, b, L):
     n = int(L*SR); x = part_(DA, 6, a, min(2.60 if a < 3 else 5.30, a+L*.9), 190, 9000, .9); x = shelf(x, 1400, 7); y = flat(part_(DA, 5, b, min(14.34, b+L*.9), 330, 9000, .9), 5, 300); fit = lambda q: np.pad(q, (0, max(0, n-len(q))))[:n]
     return add((coarse(even(fit(x), .12, .5), .5, .5), 0, 0), (coarse(even(fit(y), .12, .5), .4, .4), 0, 0))
 def drag(): return [fade(add((rock(a, c, .95), 0, 0), (weight(b, .95), 0, -8)), .22, .22) for a, c, b in ((.50, 12.52, 5.20), (.95, 13.42, 6.10), (1.35, 12.95, 5.60), (1.70, 13.20, 6.45), (4.26, 12.70, 5.35), (.70, 13.45, 6.30))]
-def wet():       # on sand that is wet: the low resistance, the grit under a cloth, and broad water that is pushed aside. Not one bubble
+# Third time (her verdict, eighth round: the glug is gone, but the broad rush of pushed water is wind on a microphone). No water that runs on any more and no even low rush: single low grains of the same rock that the slab has, and under them, quieter, single presses of wet sand at half their speed
+PRESS = (5.05, 7.75, 9.55, 13.1, 16.7, 20.3, 23.9, 27.4, 34.6, 38.2, 41.8, 45.4)
+def scrape(k, L=.95):
+    y = np.zeros(int(L*SR))
+    for q in range(4):
+        a = PRESS[(k*3+q) % 12]; x = part_(SG, 1, a, a+.34, 150, 3200, .62, 8, 6, -5); x = fade(x, .14, .22)[:int(.55*SR)]; s = int((q*.2-.06)*SR) if q else 0; n = min(len(x), len(y)-s); y[s:s+n] += x[:n]*lin(-abs(q-1.5))
+    return y
+def wet():
     o = []
-    for (a, c, b), (i, t, r) in zip(((.55, 12.60, 5.25), (1.30, 13.30, 6.20), (4.26, 12.90, 5.70), (1.65, 13.45, 6.38)), ((2, .78, .62), (1, .60, .55), (2, .95, .60), (1, 3.18, .55))):
-        w = calm(even(part_(SA_, i, t, t+.95*r, 260, 6500, r, 0, 0, -3), .07, .9))[:int(.95*SR)]; w = np.pad(w, (0, int(.95*SR)-len(w))); g = band(rock(a, c, .95), 190, 1700); o.append(fade(add((g, 0, -4), (weight(b, .95, .85), 0, -3), (w, 0, -1)), .22, .22))
+    for k, (a, c) in enumerate(((.55, 12.60), (1.30, 13.30), (4.26, 12.90), (1.65, 13.45))): g = coarse(shelf(band(rock(a, c, .95), 115, 1500), 800, -5), .7, .7); o.append(fade(add((g, 0, 0), (scrape(k), 0, -6)), .22, .22))
     return o
 def first():     # it comes loose: 03 as it was recorded, its first movement
     return [fade(shape(add((part_(DR, 3, a, b, 40, 3600, r), 0, -4), (rock(c, d, (b-a)/r-.05), .03, 0)), [(0, -4), (.12, 0), (.9, -1), (1.7, -5)]), .02, .4) for a, b, c, d, r in ((.42, 1.76, .50, 12.52, .85), (.66, 2.20, .70, 12.52, .92))]
@@ -56,9 +62,12 @@ def split(): return [fade(tail(add((cut(SP, 3, .08, .17, .5, 45, 11000, .84, rel
 STONE = (.243, 1.629, 2.971, 4.217, 5.420, 10.151, 11.228, 12.022, 12.867, 15.994)
 def tap(t, L=.18, r=.92, hi=5200): return fade(flat(cut(FO, 1, t-.03, t+.03, L, 60, hi, r, rel=14, o=L*.7), 6, 300), .0008, L*.7)
 def step(): return [tap(t, .2 if k % 3 else .16, (.92, .86, .96)[k % 3]) for k, t in enumerate(STONE)]
-def wade():      # what bubbled is out (five of eight were a hollow glug); the three she kept, and three more like the broad one of them
-    W = ((5, FE, 5, 4.96, 5.24, .9, 0), (6, FE, 5, 5.72, 6.20, .9, 0), (7, FE, 5, 5.50, 5.84, .86, 0), (8, FE, 5, 1.34, 1.66, .92, 3), (9, FE, 5, .44, .74, .9, 3), (10, FE, 5, 3.62, 3.98, .94, 3)); o = []
-    for k, s, i, a, b, r, c in W: x = part_(s, i, a, b, 230, 8000, r, 8, 0, -4); x = calm(x, c) if c else x; o.append(add((tap(STONE[(k*3+1) % 10], .14, .8, 620), 0, -7), (fade(x, .015, (b-a)*.55), .012, 0)))
+# Third time: two of the three she had kept chirped, and the three broad ones were bursts of static. Of the old ones only the first is left. The others are real steps on a floor with a film of water (west-creek-wade 03: nobody else has it): the hard foot arrives, and the water only after it
+FILM = (.455, 1.03, 1.745, 2.465, 3.99, 4.655, 5.345, 6.045, 6.755, 7.475)
+def wade():
+    o = [add((tap(STONE[9], .14, .8, 620), 0, -7), (fade(part_(FE, 5, 4.96, 5.24, 230, 8000, .9, 8, 0, -4), .015, .28*.55), .012, 0))]
+    for k, q in enumerate((0, 2, 3, 4, 5, 6, 7, 9)):
+        r = (.74, .80, .70, .77)[k % 4]; x = now('west-creek-wade', 3, FILM[q], .30, 190, 5200, r, .2); x = calm(shelf(x, 2200, -6), 4, 300); x = shape(x, [(0, -3), (.02, 0), (.10, -7), (.30, -22)]); o.append(add((tap(STONE[(k*3+1) % 10], .13, .84, 1500), 0, 0), (x, .010, -3)))
     return o
 # ---- a blade on him: on the stone, which is hollow and dead; on shell; in the back, which is soft
 def stone():
@@ -76,7 +85,7 @@ def fall(): return [add((flat(cut(SD, 1, 4.47, 4.72, .8, 40, 4600, .8, rel=14, o
 # ---- water: off a claw that comes up (.9 s), and out of the hollow head (2.3 s)
 def lifts():     # the two she kept; and between them fine threads that fall each by itself, nothing poured
     keep = [fade(tail(part_(WR, i, a, b, 200, 9000, r, 6, 0, -4), (.35, -2), ((b-a)/r, -16)), .03, .6) for i, a, b, r in ((2, .30, 1.55, .95), (4, 2.66, 3.85, .88))]
-    fine = lambda P, r: [fade(tail(calm(add(*((coarse(part_(WR, i, a, a+1.3, lo, 11000, r, 6), .5, .5), t, g) for i, a, lo, t, g in P)), 4), (.3, -2), (1.3, -17)), .04, .6)[:int(1.4*SR)]][0]
+    fine = lambda P, r: [fade(tail(calm(add(*((coarse(part_(WR, i, a, a+1.3, lo, 11000, r, 6), .5, .5), t, g) for i, a, lo, t, g in P)), 4), (.3, -2), (1.3, -17)), .11, .6)[:int(1.4*SR)]][0]
     return [keep[0], fine(((2, 2.70, 650, 0, 0), (1, 3.90, 900, .07, -4)), 1), fine(((2, 4.20, 600, 0, 0), (1, 4.60, 900, .11, -3)), .92), keep[1]]
 def pours(): return [fade(tail(part_(WR, i, a, b, lo, 7500, r, m, 0, -5), (.5, 0), (1.4, -5), ((b-a)/r, -15)), .05, .9) for i, a, b, lo, r, m in ((2, .27, 2.85, 90, .9, 3), (4, 7.68, 9.9, 200, .84, 4), (6, .52, 3.3, 230, .86, 3))]
 # ---- the wave: 1.5 s in which the sea is drawn up, low, and then it breaks, comes, and runs out. He throws it in .8 s
@@ -84,11 +93,11 @@ def draws(): return [fade(shape(even(part_(WV, 1, a, a+1.55, 50, 2400, .86), .25
 def wave(): return [fade(shape(add((part_(WV, 3, a, a+3.1, 45, 9000, r), 0, 0), (fade(tail(part_(SW, 2, .02, 1.5, 120, 9000, .8), (.4, -3), (1.6, -18)), .02, .8), 0, -6)), [(0, -5), (.12, 0), (.8, 0), (1.4, -7), (2.3, -17), (3.3, -30)])[:int(3.1*SR)], .03, 1) for a, r in ((.42, .95), (2.1, .88))]
 def came(): return [fade(shape(band(seg(TI, i, a, b), 90, 6000), P), .9, 1.6) for i, a, b, P in ((1, .25, 7.9, [(0, -6), (2.4, 0), (4.5, -3), (7.6, -12)]), (5, 17.0, 23.6, [(0, -4), (2.2, 0), (4.5, -4), (6.6, -12)]))]
 def goes(): return [fade(shape(band(seg(TI, i, a, b), 120, 5000), P), .9, 1.8) for i, a, b, P in ((4, 10.2, 14.0, [(0, -5), (1.2, 0), (3.8, -8)]), (5, 22.6, 26.0, [(0, -4), (1.2, 0), (3.4, -9)]))]
+LESS = {('lifts', 1): -4, ('lifts', 2): -4}      # dB, by her word
 LIST = {'drag': (drag, -18), 'wet': (wet, -20), 'first': (first, -16), 'rests': (rests, -22), 'grate': (grate, -18), 'sets': (sets, -12), 'slam': (slam, -7.5), 'half': (half, -8.5), 'splash': (splash, -15), 'slab': (slab, -9), 'sand': (sand, -11), 'touch': (touch, -17), 'pull': (pull, -18), 'joint': (joint, -19), 'air': (air, -17), 'meet': (meet, -14), 'split': (split, -6), 'step': (step, -20), 'wade': (wade, -21), 'stone': (stone, -14), 'horn': (horn, -13.5), 'back': (back, -14), 'legs': (legs, -14), 'fall': (fall, -11), 'lifts': (lifts, -19), 'pours': (pours, -18), 'draws': (draws, -15), 'wave': (wave, -10), 'came': (came, -24), 'goes': (goes, -26)}
 if __name__ == '__main__':
     ask = sys.argv[2:]; USED.clear()
     for n, (f, loud) in LIST.items():
         if ask and n not in ask: continue
-        for p in glob.glob(f'{SND}/fight/shore/hm-{n}[0-9]*.wav'): os.remove(p)
-        L = f(); T = [wav(x, f'fight/shore/hm-{n}{i}', loud) for i, x in enumerate(L)]; print(f' \'hm-{n}\':{len(L)},   {min(T):.2f}-{max(T):.2f} s')
+        L = f(); T = [wav(x, f'fight/shore/hm-{n}{i}', loud+LESS.get((n, i), 0)) for i, x in enumerate(L)]; print(f' \'hm-{n}\':{len(L)},   {min(T):.2f}-{max(T):.2f} s', '' if len(glob.glob(f'{SND}/fight/shore/hm-{n}[0-9]*.wav')) == len(L) else 'FILES LEFT OVER')
     if not ask: used('hermit')
