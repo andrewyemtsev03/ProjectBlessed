@@ -19,9 +19,9 @@ export const LEG=P.LEGS.map(L=>{const [dx,dz]=(l=>L.to.map(v=>v/l))(len(...L.to)
 export const SIZE={knot:[6.2,5.73],wave:[7.2,3.84],broken:[5.5,6.13],walkers:[6.0,5.43],piece:[3.9,2.89]};
 const shapes=JSON.parse(fs.readFileSync(new URL('./props/slab-edges.json',import.meta.url)));
 /* every slab: what, where, and the line round its top, in the place's metres. Those that broke have more than one piece */
-export const slabs=()=>P.SLABS.split('\n').flatMap(l=>l.split('|')).map(s=>s.trim()).filter(s=>s&&s[0]!=='#').map((s,i)=>{const [kind,x,z,turn,y,k='1']=s.split(/\s+/),a=+turn*Math.PI/180,c=Math.cos(a),n=Math.sin(a);if(!shapes[kind])throw Error('no such slab: '+s);return{id:'slab_'+String(i+1).padStart(2,'0'),kind,x:+x,z:+z,turn:+turn,y:+y,k:+k,rings:shapes[kind].map(R=>R.map(([u,v])=>[+x+(u*c+v*n)*k,+z+(-u*n+v*c)*k]))}});
+export const slabs=()=>P.SLABS.split('\n').flatMap(l=>l.split('|')).map(s=>s.trim()).filter(s=>s&&s[0]!=='#').map((s,i)=>{const [kind,x,z,turn,y,k='1',lies]=s.split(/\s+/),up=lies?lies.split(',').map(Number):null,a=+turn*Math.PI/180,c=Math.cos(a),n=Math.sin(a);if(!shapes[kind])throw Error('no such slab: '+s);return{id:'slab_'+String(i+1).padStart(2,'0'),kind,x:+x,z:+z,turn:+turn,y:+y,k:+k,up,/* how high its top lies there */top:(a,b)=>+y+(up?up[0]*(a-x)+up[1]*(b-z):0),rings:shapes[kind].map(R=>R.map(([u,v])=>[+x+(u*c+v*n)*k,+z+(-u*n+v*c)*k]))}});
 const S=slabs().map(s=>{const A=s.rings.flat();return{...s,box:[Math.min(...A.map(p=>p[0])),Math.min(...A.map(p=>p[1])),Math.max(...A.map(p=>p[0])),Math.max(...A.map(p=>p[1]))]}});
-export const slabAt=(x,z)=>{for(const s of S)if(x>s.box[0]-.3&&z>s.box[1]-.3&&x<s.box[2]+.3&&z<s.box[3]+.3)for(const R of s.rings){const q=ring(R,x,z);if(q.d<=0)return{s,d:q.d}}return null};
+/* where one lies on another it is the upper one */export const slabAt=(x,z)=>{let on=null;for(const s of S)if(x>s.box[0]-.3&&z>s.box[1]-.3&&x<s.box[2]+.3&&z<s.box[3]+.3)for(const R of s.rings){const q=ring(R,x,z);if(q.d<=0&&!(on&&on.s.top(x,z)>=s.top(x,z)))on={s,d:q.d}}return on};
 /* metres to the edge of the nearest slab, minus on it; 1.28 from there on */export const slabFar=(x,z)=>{let d=1.28;for(const s of S)if(x>s.box[0]-d&&z>s.box[1]-d&&x<s.box[2]+d&&z<s.box[3]+d)for(const R of s.rings)d=Math.min(d,ring(R,x,z).d);return d};
 const along=(L,x,z)=>{let best=9,at=null;for(const l of L)for(let i=1;i<l.length;i++){const a=l[i-1],b=l[i],ex=b[0]-a[0],ez=b[1]-a[1],t=cl(((x-a[0])*ex+(z-a[1])*ez)/(ex*ex+ez*ez)),r=mix(a[2],b[2],t),d=len(x-a[0]-ex*t,z-a[1]-ez*t)/r;if(d<best){best=d;at=mix(a[3],b[3],t)}}return[best,at]};
 /* the ring of the Last Step in its own measure: 1 at the crest of its hole, 1 at the foot of its rim */
@@ -43,8 +43,8 @@ export function at(x,z){const rough=(noise(x*.31,z*.31)-.5)*.5+(noise(x*.83+7,z*
  // what stays wet
  const [l,bed]=along(P.LANE,x,z);if(l<1.5&&inn<1)V=mix(V,Math.min(V,bed+(noise(x*.9,z*.9)-.5)*.05),ss(1.34,.50,l));
  // and sand that has run up over an edge
- const k=slabAt(x,z);for(const [dx,dz,r,h] of P.DRIFTS){const d=len(x-dx,z-dz)/r*(1+(noise(x*1.3+dx,z*1.3)-.5)*.5);if(d<1){const top=k?k.s.y:sand(x);V=Math.max(V,mix(V,sand(x)+.02+h*(k?1:.9)+(k?0:0),(1-d*d)**1.5))}}
- /* from the edge of the floor on the wood begins; by the sea the sand goes on */const J=Math.max(wood,ss(.15,1.7,inn)*ss(.45,1.1,V+rough*.4));let H=V,K=0;if(k&&k.s.y>V){H=k.s.y;K=1}if(tread!==null&&tread>H-.5){H=tread;K=2}
+ const k=slabAt(x,z);for(const [dx,dz,r,h] of P.DRIFTS){const d=len(x-dx,z-dz)/r*(1+(noise(x*1.3+dx,z*1.3)-.5)*.5);if(d<1){const top=k?k.s.top(x,z):sand(x);V=Math.max(V,mix(V,sand(x)+.02+h*(k?1:.9)+(k?0:0),(1-d*d)**1.5))}}
+ /* from the edge of the floor on the wood begins; by the sea the sand goes on */const J=Math.max(wood,ss(.15,1.7,inn)*ss(.45,1.1,V+rough*.4));let H=V,K=0;if(k&&k.s.top(x,z)>V){H=k.s.top(x,z);K=1}if(tread!==null&&tread>H-.5){H=tread;K=2}
  /* down the hole. Up to a hand's breadth from its crest the sand lies over the foot of the glass, and dips under it there: so the edge one sees is the one they make with each other */
  const q=lastAt(x,z);if(q.hole<2.5&&inn<1){V=mix(q.lip+.035-.05*ss(1.2,1.7,q.hole)-.28*ss(1.12,1.00,q.hole),V,ss(1.45,2.5,q.hole));V=mix(-4.6,V,ss(.96,1.05,q.hole))}
  return{V,H:Math.max(H,q.rim<1?-9:V),J,K,N,inn,hole:q}}
