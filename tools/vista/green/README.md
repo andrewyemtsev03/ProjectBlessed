@@ -54,3 +54,10 @@ They are a plain swap of `game/vista/assets/steps/frieze.glb` (nodes `haul`, `do
 
 `reeds.py <folder>` (numpy only) then `reeds.mjs <folder>`: ten clumps and their `_far`. Every stem, leaf and head is geometry; a whole reed is one connected piece, so the world's list maker (`tools/vista/world/kit.mjs`) leaves out whole reeds with the distance. The material says MASK, the game's word for leaves (both sides, light through them, `sway`), but its picture has no hole in it.
 `game/vista/assets/world/green/reeds.js` is how they are placed: `bed(box,ask,{on:{level}})` and `bank(line,ask,{on:{level}})`, where `ask(x,z)` gives the height wanted there.
+
+## HANDOVER, 2 Jan 2027: hoard baskets and drift, half done
+
+- Done, files in the kit, in no place yet, NOT seen in the game: `hoard_baskets`, `hoard_basket_torn`, `wrack_line`, `wrack_line_b` (`ford.py`).
+- Compared and left as they are: `fern_logs`, `half_block`.
+- HALF DONE: `ford.py` builds a NEW `ford_wrack` (a bow of drift, lying reeds, three swaying trails of weed) and a NEW `crab_hoard` (woven baskets), but their .glb here are still the OLD ones on purpose: both stand in the world, and `assets/world/kit.bin` must be written again in the same change or the Ford stops with "kit.bin is not of today".
+- Next step: `python ford.py <works> <plain> ford_wrack` and the same for `crab_hoard`, then `node works.mjs <works> <raw> ford_wrack crab_hoard`, `node kit.mjs`, and at once `node tools/vista/world/kit.mjs`; look at the last form of `ford_wrack` (its weed must not read as ribs from above) and look once at the Ford.
