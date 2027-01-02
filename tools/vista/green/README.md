@@ -29,6 +29,28 @@ The yard's worked floor: `rock.py <works> <plain> [pictures|names]`, then `works
 
 The White Falls (`falls_*`, `bank_*`, `warm_*`): `falls.py <works> <plain> [pictures|names]`, then `works.mjs`; 0 is the water. `falls_lip` writes `falls_lip_water.json` here as well (where it pours, where pools stand), which `kit.mjs` copies into `kit.json`. Its material is drawn from both sides, for its beds fold over their own corners.
 
+The Raftmakers' Cove (`cove_catch` `log_way` `raft_slip` `great_raft` `lashing_yard` `gourd_store` `sunk_raft` `raft_undone` `sea_chart`) and the banks for the near side of a river (`bank_*_near`, the same bank in a mirror): `cove.py <works> <plain> [pictures|names]`, then `works.mjs`. The game's eye stands at plan (+x, -z), so at the cove it looks from the land out to sea: what is to be read on a moored raft looks to -z.
+
 The Ford (`ford_*`, `crab_*`): `ford.py <works> <plain> [pictures|names]`, then `works.mjs`; 0 is the sand under the water, which runs toward +z. `crab_cast` is cut out of the crab's own model, so build it again if that changes. A sheet whose inside is seen needs `both()`: the game does not draw backs, Blender does.
 
 The camp's approach: `campside.py <works> <plain> [pictures|names]` (RAW: the folder with `fern-trunk/stem_c.png`), then `works.mjs`. Whatever lies flat against a frame leans far back: the sun there stands up the picture, and a steep frame that looks to the camera is in its own shade. `write_model` in `works.py` splits parts of under ninety triangles finer, for the world's `kit.mjs`.
+
+## The Drowned Steps: the Last Step and the two carved walls
+
+`steps.py` (with `steps_mouth.py`) carves them as numbers, `steps.mjs` packs them: `python steps.py <out> picture haul down laststep`, then `HERO_MODULES=<..> node steps.mjs <out>`. `picture` needs `split_c.png` and `split_n.png` of `works.py` (`WORKS=<folder>`).
+They are a plain swap of `game/vista/assets/steps/frieze.glb` (nodes `haul`, `down`) and `laststep.glb`: same names, axes, places and footprint. `tools/vista/steps/props/frieze.py` no longer makes them; running it and `thin.mjs` again would put the old ones back.
+- A wall is one grid of distances, 1.25 cm fine. People, waves, ferns and strands run into the stone, 35 cm deep from the field to the front.
+- The sand lies .84 m up `down` and .62 m up `haul` (over their foot), just at high water. All that tells the story stands above it. Weed and barnacles go 34 cm over the sand, as far as the wave out of the Last Step throws them; then salt, then clean stone. If the sand is moved, change `sand` in `wall()`.
+- Ferns are closed leaves. Thin ones, far apart, looked like ribs and spines from above.
+- The Last Step keeps its crest of 6.6 x 4.2 m. New: on its dry side the glass stands up in claws, to 1.19 m over the foot (.46 before). Everything black lies within 1.17 of the crest, because `gpu/steps-paint.js` paints sand from there on.
+- After any change: `node tools/vista/gpu/bake.mjs steps`.
+
+## The rafts that were never finished, and the far raft
+
+`rafts.py <works> <plain> raft_decking|raft_bed|great_raft_far` on top of `cove.py`. The two go through `works.mjs`; the far one through `far.mjs <works> great_raft_far 12000`, which writes every part's own colour into its corners and makes it one piece with one small picture. `raft_decking` and `raft_bed` stand at size 1 where the stand-in `raft` stood at .72 and .68.
+`great_raft_far` is a file of its own with the corners of `great_raft`. Whoever draws it changes one for the other by distance (35 m and more).
+
+## The reeds of the Slow Water
+
+`reeds.py <folder>` (numpy only) then `reeds.mjs <folder>`: ten clumps and their `_far`. Every stem, leaf and head is geometry; a whole reed is one connected piece, so the world's list maker (`tools/vista/world/kit.mjs`) leaves out whole reeds with the distance. The material says MASK, the game's word for leaves (both sides, light through them, `sway`), but its picture has no hole in it.
+`game/vista/assets/world/green/reeds.js` is how they are placed: `bed(box,ask,{on:{level}})` and `bank(line,ask,{on:{level}})`, where `ask(x,z)` gives the height wanted there.

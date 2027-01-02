@@ -622,6 +622,96 @@ Seconds are hers, from the beginning of each clip; takes are counted from 0, **a
 | his staff | the wooden pole (peaks 0.381, 1.497, 2.580) stays; the second trio (4.137, 5.198, 6.414) is out. `foreman-pole-again` 01 USE (0.469-0.665, 1.253-1.430, 3.422-3.615, 6.599-6.760, 7.336-7.463), 02 in reserve (2.020-2.180, 8.220-8.390), 03 rejected | the three in the game are three of these five; the other two are free |
 | **Quarry King** | REDO two things, then the whole set may go. `king-roar`: only 0.311-0.780 of `roar-alone` is the great animal (peak 0.588), out over 0.720-0.780; what answers at 0.800-1.460 makes a chuckle of it. The silence before it stays. The borrowed `club-scrape` under his block pulses softly and always the same (fight 2.349-6.716, from 10.762): instead `king-block-drag-again` 01, 4.220-5.280, 8.100-8.900, 11.320-12.390, 16.220-17.140, 22.170-23.040, each movement another, their uneven rhythm kept; not the knock at 15.967, the stop at 23.132, the birds. Out: `king-grind1` (an animal growls), `king-effort2` (a rattling croak), `king-pant0` (clipped like a valve) | done, all still held (`quarryking`). The roar is .48 s now. `king-drag` 5: whole pulls, one after the other with uneven pauses, and still the moment the block stands |
 
+### The listener's sixth round (2027-01-02)
+
+Seconds are hers. In the first table from the beginning of each clip, takes counted from 0 **as they were numbered when she heard them** (what was taken out has closed up since). In the others from the beginning of each numbered source file. USE: cut from it. RESERVE: under something else, or now and then. What is not named is rejected.
+
+| set | verdict | done |
+|---|---|---|
+| **Foreman's chain** | RELEASE without `fm-chain2` (`foreman2-chain-drags-loose-ends-takes` 2.946-3.448, a gulp after the catch) and `fm-loose0` (8.888-9.209, like a splash). The checks at 0.476, 2.180, 3.860 and the break at 6.635 work | in the game: 5 moving links (the last two single ones), 2 loose ends |
+| **Quarry King** | RELEASE, all five pulls, the short roar | in the game |
+| **Rope men**, third crowbar drag | RELEASE | in the game, three drags |
+| **apes' arms** | HOLD for one fight clip: how they stand against the hoots and the blows of the fists | `apes2-a-fight-with-their-arms-hoots-and-fists`; still held (`ape-arms`) |
+
+**Still missing** (no recording she has heard will do):
+
+- froth that goes on: the close, irregular fizz of a crustacean at the waterline, or fine air through a saturated sponge just under the surface
+- an unpowered wooden kick wheel spinning down, close by the axle, no workshop machinery
+- the whole warning of wet sand that sucks: a broad flat stone lifted slowly out of saturated fine sand under a few centimetres of water (searched a second time on 2027-01-02: nobody has recorded it; the second cut is built of wet sand, see the Ford crabs)
+- a rusted iron hook that twists a few degrees in a dry iron eye, close, the load restrained
+
+**The town** (cut by `tools/vista/sound/green/town.py`, played by `js/town-snd.js`, held by parts: "Waiting for her ears")
+
+| folder | USE | RESERVE | her words |
+|---|---|---|---|
+| `town-lift-chain` | 02 7.28-7.77 (deep arrest), 10.35-12.97 (links settle, not the voice at the start); 04 1.72-4.98 (links run and check), 4.15-5.76 (last latch) | 07 0.13-0.87 | the jerk of 02, the three seconds of 04 that die away, then silence |
+| `town-gutter` | 01 25.00-36.00 inner ring; 02 4.50-9.60 outer ring, quieter | 03 19.52-22.52 | |
+| `town-thin-falls` | 01 28.00-37.00; 03 0.20-2.95 | 02 3.00-6.00 | the five begin independently; their hiss below the gutters |
+| `town-potter-wheel` | | 04 1.23-2.43, the last turn only | no whole runout: left out of the game |
+| `town-vats` | 01 27.00-31.80 the South vats; 05 15.00-20.73 the North pot, under the embers | 03 10.10-11.81; 04 10.35-11.91 | |
+| `town-wet-cloth` | 01 18.36-19.34; 02 17.46-18.19; 04 0.76-2.45 | 03 0.16-1.18, a stronger gust | |
+| `town-rope-creak` | 01 9.42-10.22, 11.22-12.87 | 04 12.36-12.98 | |
+| `town-scale-creak` | 01 15.70-16.22, 0.82-1.22 (not the long nasal groans) | 02 0.10-0.75, better for the Smithy's hammer beam | |
+| `town-chaff` | 02 FIRST 9.90-11.83; 01 11.10-11.83 | 03 11.26-14.26 | |
+| `town-door-creak` | 01 7.65-8.40, 13.65-14.01 | 04 4.90-6.20 | stop before the strike |
+| `town-shutters` | 03 FIRST 45.62-46.45; 02 1.13-2.40, now and then a strong gust | 01 11.67-12.10; 05 0.65-1.15, sparingly | |
+| `town-embers` | 01 59.79-59.99; 02 0.70-1.05; 03 8.59-8.96 | 04 3.72-6.72, quiet | |
+| `town-gulls` | 01 FIRST 5.00-9.00; 05 6.57-7.24, far below the parapet | 03 5.99-6.98, never regularly | |
+| `town-wings` | 01 0-1.30; 03 0.30-1.45, 3.00-5.85 | 02 17.12-20.12 | |
+| `town-nets` | 02 FIRST 3.92-4.88; 03 26.85-27.89 | 01 41.30-42.47 | restrained: a long run of it is typing |
+| `town-well-bucket` | 02 13.64-15.25 | 01 1.94-2.51 (not the whistle elsewhere); 04 2.02-2.42 | |
+| `town-pitch` | 03 0.54-1.51, 9.00-10.75, 17.10-19.00 | | small low eruptions, no loud glugs |
+| `town-creel-drip` | 01 FIRST 3.40-7.60; 02 1.40-2.84 | 04 3.01-3.88 | |
+| `town-iron-squeak` | fragments only: 03 9.53-9.79, 04 0.56-0.78 | | very quiet and rare; if they still say "squeaking swing", leave them out |
+
+**The Ford crabs** (cut by `tools/vista/sound/green/crabs.py`, played by `js/fordcrab-own-snd.js`, held: `fordcrabs`)
+
+| folder | USE | RESERVE | her words |
+|---|---|---|---|
+| `crab-sand-sucks` | 01 21.88-22.64, also 16.84-18.29 | 02 3.93-4.73; 04 21.59-22.74 (not the snap at 21.840) | the warning: .9 s that rise out of low moving sand and the pull under water, the strongest suction right before it comes out. If that is a bucket: see "Still missing" |
+| `crab-bursts-up` | 03 FIRST 4.94-6.47; 01 1.12-2.53 (without the knock before it) | 02 0.40-1.20; 04 6.14-6.79 | |
+| `crab-shell-on-pebbles` | 01 38.50-39.21; 02 25.23-26.14; 04 2.35-2.80 | 03 15.78-16.36 | |
+| `crab-claws-meet` | 01 0.67-1.10, 3.21-4.46, 8.96-9.23 (each contact by itself) | 02 0.69-0.87; 04 7.12-7.23 | a low knock under the shell |
+| `crab-shell-hit` | 01 6.84-7.30, 7.58-7.72, 11.40-11.58, 54.74-57.19; 02 4.00-6.80, 9.75-9.92 (no breath, no handling); 04 19.64-19.97 | 03 7.60-8.46 | the heavier ones and the shortest cracks are the Hermit's; never the same combination for both |
+| `crab-shell-breaks` | 01 8.39-8.86; 02 19.64-19.97 (here or among the hits, not both); 03 10.90-11.71 | 04 0.65-1.70 | |
+| `crab-claws-air` | 01 FIRST 1.93-2.20, 8.15-8.45, 10.43-10.71 (not the buffet at 6.023); 02 for the Hermit 0.21-0.455, 4.08-4.36 | | |
+| `crab-feet-in-water` | 01 FIRST 5.38-5.60, 5.89-6.26, 6.70-7.10, 8.00-9.35, 9.60-10.27, 11.41-11.74, 12.02-12.40, 14.10-14.41; 02 0.47-2.57, 2.86-3.35, 5.30-8.23; 05 for the Hermit 4.94-6.47 (another cut than the crab's coming out) | 03 3.21-4.46; 04 for the Hermit 3.77-4.92 | eight feet are not eight equal clicks |
+| `crab-falls-on-its-back` | 01 0.20-0.95 with 02 2.70-3.53, one landing | 04 1.70-2.23 (no second bounce) | |
+| `shell-joints` | 02 FIRST: warning 2.94-3.44, 4.85-5.35, 7.67-8.17, 10.39-10.89, 12.82-13.32; the Hermit pulls 15.22-16.99. 03 for the Hermit 1.45-4.45, 9.15-10.27 | 04 21.30-21.78 | |
+| `shell-froth` | | 01 14.53-17.53, very quietly on a Ford crab | nothing for the Hermit: see "Still missing" |
+
+Her verdict on the first cut (2027-01-02): REDO, and what was done. Times are those of the `crabs1-*` clips.
+
+| take | verdict | her words | now |
+|---|---|---|---|
+| `fc-burst`, `fc-rush`, `fc-shell`, `fc-air`, `fc-hit`, `fc-break`, `fc-fall` | PASSED, all takes | the splash after the warning is excellent; the fight is clean from the pebbles on (21.60) | untouched |
+| `fc-joint` | PASSED | the whole group 2 dB lower | 2 dB lower |
+| `fc-froth`, all three | OUT | hollow clicks, pitched bubble pops, playful | gone; a crab that stands there is silent |
+| `fc-suck`, all four (0.30, 2.20, 4.10, 6.00) | REDO | first and third gurgle inside a cavity, second and fourth have a rounded "woop" before the splash. The low beginning is promising; the isolated bubble right after gives away the bucket. Keep the .9 s rise and the last instant of suction; in the middle broad, ever coarser wet sand that shifts under pressure | cut anew: of `crab-sand-sucks` 01 only what lies under 300 Hz at the beginning and its last tenth of a second (01 or 04); between them wet sand of `crab-sand-again` 01 and 02 and `crab-sand-sucks` 03 and 04 at half its speed |
+| `fc-dig` | 10.20, 12.20 OUT; 14.20 kept | a container tipped under water | one take |
+| `fc-close` | 18.50 OUT; 16.90, 20.10 kept | a gulp after the slap | two takes |
+| `fc-wade` | OUT: 1.90 (squeak), 5.10 (whistle), 5.90 (yelp), 7.50 (glug), 9.90 (hollow plop) | | nine takes |
+| `fc-clap` (10.60-14.10) | REDO | the hollow "pock" contacts are rounded and pitched: the sharper contacts as fronts, a short dry shell knock under them. Near 1.80, 4.30, 6.80 every closure is answered by an "ong-ong-ong" that almost gives the crab a voice, also after strikes on dry ground. One decisive hard closure, then silence | cut anew, 60 ms, one contact. The answer was not in the takes but in the ECHO: see below |
+
+Where the "ong-ong-ong" came from: `court/canyon_ir.wav`, with which the court and the open country answer, gives a hard short knock back as separate knocks (.40, .50, .86 and 1.30 s later, the first 19 dB under it); the clips had the bridge's gorge instead, which does the same at .13, .29, .47 and .80 s. So claws and blows of the Ford crabs send nothing into the echo any more (`w:0`), his breaking shell and his fall next to nothing. The Hermit's single hard blows and the crack of his face likewise. Whoever gives another creature a hard dry knock: `w:0`.
+
+**The Hermit** (cut by `tools/vista/sound/green/hermit.py`, played by `js/hermit-own-snd.js`, held: `hermit`. The blades on his shell: `crab-shell-hit` 01 11.43, 55.61, 56.82 and 02 9.79. The melon at 19.64 is the crab's breaking shell and not in here. No froth: still missing)
+
+| folder | USE | RESERVE | her words |
+|---|---|---|---|
+| `hermit-drag` | 02 0.48-1.98, 6.10-7.72, 12.50-14.35 (what it is made of) over 03 0.40-2.23 (it begins), 5.15-7.36 (low, and it settles) | | 01 stays the King's. On wet sand less of 02's grit, and shallow water that moves; the knocks of 03 never in turn |
+| `hermit-sets-down` | 01 FIRST 2.64-3.33, 4.54-5.38, 6.66-7.63 | 02 11.20-11.41, 12.00-12.19; 04 0.05-0.48 | |
+| `hermit-stone-into-water` | 02 FIRST 0-2.65; 04 0.15-2.80 | 01 2.60-3.90; 03 0.10-1.45 | a clear blow of stone right before the water spreads |
+| `hermit-claw-strikes` | 03 FIRST 8.81-9.26, 9.62-11.63, 28.06-29.83; 02 22.95-23.51; 05 on sand 0.10-0.40 | 01 0.91-1.11, its front only | |
+| `hermit-splits` | 03 FIRST 0.04-0.61 | 02 0.16-0.47; 05 only round 1.032 | one event, then silence |
+| `hermit-foot` | 01 FIRST, .15 to .22 s round each of 0.243, 1.629, 2.971, 4.217, 5.420, 10.151, 11.228, 12.022, 12.867, 15.994; 04 on wet ground 8.00-9.35, 9.60-10.27, 12.02-12.40 (other contacts than the crabs') | 02 7.85-8.12 | |
+| `hermit-stone-hit` | 02 1.81-2.15, and the fronts 1.08-1.47, 4.06-4.62 cut short | 01 8.55-8.77 (no breath); 03 4.13-4.36 | a blade that checks on hollow stone |
+| `hermit-back-hit` | 01 FIRST 0-0.45 (less of the pour); 02 9.68-10.04; 03 0-0.28; 04 0-0.29 | 05 43.80-44.60 | unmistakably softer than the head |
+| `hermit-falls` | 01 3.94-4.85; 02 3.42-4.12 | 03 2.84-3.28 | the legs fail (01, 02), stone and water finish it |
+| `hermit-water-runs-off` | 02 FIRST 0.26-2.87; 01 2.30-4.12; 04 1.00-3.95, 7.65-9.98 (before the bucket knocks); 06 0.50-3.50 | 05 1.77-4.77 | |
+| `hermit-wave` | 03 FIRST 0.35-6.80 | 01 9.03-10.99 | it comes on with its first break and loses force; no six seconds of one roar |
+| `hermit-tide` | 01 0.25-8.20; 04 5.00-14.00 (not the slap at 8.886); 05 17.00-26.00 | 02 12.25-15.25; 03 1.51-4.51 | far under the wave |
+
 ### The first field outside the Shore Gate
 
 **To choose from** (2027-01-02, nobody has heard them): 34 uncut passages in five folders, `meadow-grass`, `meadow-touch`, `meadow-insects`, `meadow-air`, `meadow-far`, in [SOUND-SOURCES.md](SOUND-SOURCES.md); how each would be used: [GREEN-SOUNDS.md](GREEN-SOUNDS.md). Questions: does any grass hiss like rain; are flies wanted at all (they hum a note as long as they last); is the town wanted, or only the falls.
@@ -1061,15 +1151,47 @@ Clips in the media folder. A set goes into the game when its name is taken out o
 
 | clips | what is new in them | `HELD` name |
 |---|---|---|
-| `foreman2-*` 5 | the chain: each take, over the sledge as the game plays it, into the rock twice, the whole fight | `foreman-chain` |
-| `king2-*` 5 | the roar, five pulls of the block, the block as the game plays it, the breaking rope, the whole fight | `quarryking` |
-| `watch7-ropemen-*` 2 | the third drag alone, and among the other two | `rope-drag-third` |
+| `apes2-a-fight-with-their-arms-hoots-and-fists` | the one fight she asked for. Arms at 6.75 (all of it comes down), 10.48, 13.2 and 16.6 (the throw), 25.06, and 26.2, which meets nothing; the fists follow at 6.95, 10.62, 25.20; hoots at 5.2, 9.7, 12.2, 15.6, 24.3. In this clip the arm lies 7 to 11 dB under the fist | `ape-arms` |
+| `town1-the-lift-from-eight-metres`, `town1-lift-three-jerks-takes` (0.30, 5.30, 10.30); at 21 s of the clip in the next line, from the rim | the jerk and what dies after it | `town-lift` |
+| `town1-the-square-over-both-gutters-to-the-rim-then-the-lift` | he goes from the lift over the inner ring (near 8 s) and the outer one (near 13 s) to the rim, two falls nearest | `town-water` |
+| `town1-embers-pitch-drips-bucket-takes` (embers 0.30, 1.10, 1.90; pitch 3.50, 5.90, 8.30; drips 11.50, 16.20, 20.90; bucket 26.40, 28.40, 30.40); `town1-rain-arm-pitch-then-the-creel`; vats in `town1-caravan-arm-*`, pot in `town1-lantern-arm-*` | what simmers, glows and drips | `town-work` |
+| `town1-cloth-ropes-scale-chaff-nets-takes` (cloth 0.30, 2.50, 4.70, the strong gust 7.70; rope 10.10, 12.20, 14.30; scale 17.20, 18.30; chaff 20.20, 23.60, 27.00; nets 31.20, 32.90, 34.60); `town1-door-and-shutters-takes` (door 0.30, 2.10, 3.90; shutter 6.50, 7.80, the strong gust 9.90, the sparing one 12.40); `town1-caravan-arm-vats-cloth-in-a-gust-rope`, `town1-harvest-arm-scale-and-chaff`, `town1-lantern-arm-door-shutters-pot-over-embers` | what the wind moves | `town-wind` |
+| `town1-gulls-and-wings-takes` (calls 0.30, 5.70, 7.90; wings 10.30, 13.70, 17.10, 20.50); `town1-shore-arm-gulls-wings-nets-bucket` | gulls | `town-gulls` |
+| `town1-iron-squeak-takes` (0.30, 1.30), `town1-iron-squeak-twice-as-loud-as-it-would-be` | a squeaking swing, or not? | `town-squeak` |
+| `crabs2-out-of-the-sand-twice-as-in-the-game` (1.00 and 5.00; out at 1.90 and 5.90), `crabs2-warning-out-of-the-sand-takes` (0.30, 2.20, 4.10, 6.00) | second time, FIRST: is the bucket gone, and is it wet sand that gives way, ever coarser, and not wind or surf? | `fordcrabs` |
+| `crabs2-both-claws-three-times-as-in-the-game` (1.82, 4.22, 6.42), `crabs2-claws-meet-takes` (0.30 to 4.80, .9 s apart) | second time: one hard closure and then silence? | `fordcrabs` |
+| `crabs2-digs-closes-then-feet-in-water-takes` (dig 0.30; closes 3.00, 4.60; feet 6.90 to 13.30, .8 s apart) | only what is left of them, nothing new | `fordcrabs` |
+| `crabs2-a-fight-in-the-ford-then-on-pebbles` | all together; from 21.6 on dry pebbles | `fordcrabs` |
+| `hermit1-the-face-splits` (crack 2.60, halves 4.17 and 4.57), `hermit1-head-set-down-then-on-its-side-then-half-a-face-takes` (set down 0.30, 1.90, 3.50; on its side 5.80, 7.70; half a face 10.30, 13.80) | FIRST: one crack and then nothing? Is the stone that falls into the water stone before it is water? | `hermit` |
+| `hermit1-he-walks-over-slabs-then-through-wet-sand`, `hermit1-head-loose-drag-on-slab-on-wet-sand-settles-takes` (comes loose 0.30, 2.50; slab 5.40 to 12.90; wet sand 15.10 to 19.60; settles 21.80, 23.30; short and hard 25.50, 26.90, 28.30) | does the drag run on without coming round, and is it another stone than the Quarry King's? | `hermit` |
+| `hermit1-claw-jams-in-a-slab-then-in-sand-then-slab`, `hermit1-claw-on-slab-on-sand-only-set-down-splash-takes` (slab 0.30 to 3.90, sand 5.80, 7.20, 8.60, set down 10.70, 11.50, 12.30, splash 13.80, 15.40, 17.00), `hermit1-tug-joints-air-claws-meet-takes` (tugs 0.30 to 3.90, joints 5.80 to 10.60, air 12.90 to 15.60, claws 17.20, 18.00) | claw, joints | `hermit` |
+| `hermit1-feet-on-stone-feet-in-water-takes` (stone 0.30 to 6.60, .7 s apart; water 8.00 to 15.00, 1 s apart), `hermit1-blade-on-stone-on-shell-in-the-back-takes` (stone 0.30 to 3.00; shell 4.60 to 8.20; back 9.80 to 14.30, .9 s apart), `hermit1-legs-fail-then-the-fall-takes` (0.30, 1.73) | feet, blades, his end | `hermit` |
+| `hermit1-tide-and-three-waves`, `hermit1-sea-drawn-up-wave-tide-in-tide-out-takes` (drawn up 0.30, 2.50; wave 5.40, 9.00; tide in 13.30, 21.30; out 30.00, 34.20), `hermit1-water-off-the-claw-out-of-the-head-takes` (claw 0.30 to 6.00; head 8.60, 12.10, 15.60) | sea and water | `hermit` |
+| (the five `hermit1-*` clips that are scenes were made again on 2027-01-02 under the same names, same times: with the echo the place really has, and none behind single hard blows) | | |
+| `hermit1-the-whole-fight-in-three-phases` | all together: tide out to 24, tide and wave to 41, one crack at 41.2, then without the house; he dies at 62.9 | `hermit` |
 
-Held and not in this round: `ape-arms` (the apes' arms, cut from the seconds she gave). `barn1-*`, `meadow1-*`, `apes1-*`, `king1-*`, `foreman1-*`, `watch6-*` have been heard.
+In the `*-takes` clips every take is equally loud; how loud it is in the town the others say. Those of the town have his boots on stone in them to measure by and are 8 dB louder than the page. Released since: `foreman-chain`, `quarryking`, `rope-drag-third`.
 
-New and uncut (second hand-over): 19 folders `town-*`, 9 `crab-*`, 2 `shell-*`, 12 `hermit-*`; at the end of `foreman-chain-again` files 04 to 06 and at the end of `rope-hook-again` files 04 and 05. Asked of her first: does any squeak in `town-iron-squeak` stand on a note; is `foreman-chain-again` 04 a chain to the ear; may the Hermit have `hermit-drag` 02, now that the Quarry King's block is cut from another recording of the same kind (`king-block-drag-again` 01 is `hermit-drag` 01!): which of the two belongs to whom.
+Second hand-over of sources: the 19 folders `town-*`, 9 `crab-*`, 2 `shell-*`, 12 `hermit-*` have been heard (sixth round). Not heard yet: at the end of `foreman-chain-again` files 04 to 06 and at the end of `rope-hook-again` files 04 and 05. Asked of her first: is `foreman-chain-again` 04 a chain to the ear.
+
+New and uncut (third hand-over, 2 January 2027): 48 folders, 196 clips, 64 minutes: 5 `smithy-*`, 5 `crane-*`, 4 `gold-*` (East road), 9 `north-*` (North road), 9 `thief-*`, 13 `diver-*`, `hermit-drag-again`, `foreman-chain-third`, `ape-grunt`. Seconds in the notes of a LIST.md count from the start of the whole recording, not of the file (the column "of the recording" says where the file begins). Asked of her first:
+
+- `ape-grunt`: no free recording of a grown primate was found, for the third time. 01 and 02 are a cow and a porcupine, 03 to 06 are men. Is any of them good enough, or do the apes stay at two hoots?
+- `foreman-chain-third`: no free recording of a chain under load was found in the fourth search. 01 is the nearest. `foreman-chain-again` 04 to 06 still wait for her too. If none will do: may 03 (a weight over gritty concrete) lie under the links she chose in `foreman-chain-again` 02?
+- `hermit-drag-again`: is 01 clearly another thing than the Quarry King's slab (`king-block-drag-again` 01)?
+- `diver-bubbles` 01: does any burst sing? `smithy-bellows` 01: is there a note in the strokes (a faint line near 775 Hz)?
+- `gold-chalk-steps`: no recording names chalk. Does 01 (hard dry earth) pass for it?
 
 ## Waiting for the listener's choice of a source (2 January 2027, second half)
+
+New and uncut (fourth hand-over, 2 January 2027): 16 folders, 61 clips: 7 `west-*` (the City Road) and 9 `south-*` (the Caravan Road). What we ask of her there:
+
+- `south-dry-mud-steps`: no recording names cracked mud. Does dirt with grit (01, 02) pass for plates that break, with a little of 05 on top?
+- `south-clay-steps`: is the slip in 01 (8.0 to 10.5 s) clay, or only wet earth?
+- `west-ark-timbers`: which strains of 01 and 03 are heavy timber on land, without the sea under it?
+- `south-well-drains` and `south-pit-drip`: where does a drop begin to sing?
+- `west-creek-wade` 01 lies in `diver-wades` too: who gets it, the hero or the Shell divers?
+- `hermit-drag-again` is only wanted if the Hermit's drag (`hermit1-he-walks-over-slabs-then-through-wet-sand`) is still the Quarry King's stone to her.
 
 Nothing of this is in the game. Folders in the media folder under `sources/`, one table each in [SOUND-SOURCES.md](SOUND-SOURCES.md): `glade-fall` (the waterfall in the fern glade); `green-air`, `green-insects`, `green-ferns`, `green-calls`, `green-stream`, `green-sea-above`, `green-sea-beach`, `green-litter-steps`, `green-mud-steps` (the open country, plan: [GREEN-SOUNDS.md](GREEN-SOUNDS.md)); `twin-pass`, `twin-start`, `twin-runout`, `twin-flesh`, `twin-fire` and the five of Ruinwheel's haul and Vesper Halo's point (the twin blades, plan: [TWINBLADE-SOUNDS.md](TWINBLADE-SOUNDS.md)). Asked for each: which file, and which seconds.
 

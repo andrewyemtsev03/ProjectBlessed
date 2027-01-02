@@ -2553,6 +2553,22 @@ Failed already, not here again: fs_349458 and fs_244247 (handling and wind), fs_
 | `03-digging-wet-sand.wav` | a hand in coarse wet sand, ten digs: grains, no water | all of it, 12 s | [Digging in wet course sand (raw file)](https://freesound.org/s/651294/), f3bbbo | `fs_651294` |
 | `04-digging-sand-hands.wav` | hands dig in sand without a pause, darker; the rumble has to come off | 0 to 40 s, 40 s | [digging sand with hands.WAV](https://freesound.org/s/662864/), schneidi67 | `fs_662864` |
 
+## crab-sand-again
+
+The Ford crabs: THE WARNING a second time: .9 s of wet sand that gives way under something broad, and the last instant of suction
+
+Heard as: crab-sand-sucks 01, cut: a gurgle inside a cavity, a rounded woop; the bubble gives away the bucket  
+Wanted: a broad flat stone lifted slowly out of saturated fine sand under a few centimetres of water; or broad, ever coarser wet sand that shifts under pressure, without any bubble  
+Failed already, not here again: crab-sand-sucks 01 and 02 but for their last tenth of a second; fs_349456, fs_349458 (a tone near 1.1 kHz, a rumble), fs_244247 (handling), fs_661221 (a hum); nobody has recorded the stone: searched again 2027-01-02
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-steps-wet-sand.wav` | FIRST CHOICE, already cut from, held: short presses into wet sand, a third of a second each, broad from 100 Hz to 10 kHz, no line stands out. Longer ones near 3.2, 7.7 and 10.9 s | all of it, 48 s | [footsteps-wet-sand.wav](https://freesound.org/s/455062/), audioninja001 | `fs_455062` |
+| `02-steps-wet-coarse-sand.wav` | already cut from, held: coarser and darker, grains one by one, steps run into one another | all of it, 53 s | [footsteps in wet coarse sand.wav](https://freesound.org/s/539175/), bruno.auzet | `fs_539175` |
+| `03-dig-wet-sand.wav` | one and a half seconds of coarse grains without a pause, but a broad place near 700 Hz stands out: a box? | all of it, 2 s | [Dig wet sand-05.wav](https://freesound.org/s/349460/), RUncELL | `fs_349460` |
+| `04-pulled-out-of-mud.wav` | its name is the right thing: something pulled out of mud, 1.7 s; quiet sticky strands and one thump | all of it, 2 s | [Pulling Something Out of the Mud - Foley.wav](https://freesound.org/s/596545/), tothrec2 | `fs_596545` |
+| `05-sandbag-dragged.wav` | a sandbag dragged, smooth, broad, over a rumble that would be cut | all of it, 10 s | [sandbag drag.wav](https://freesound.org/s/623692/), launchsite | `fs_623692` |
+
 ## crab-bursts-up
 
 The Ford crabs (a shell as broad as a door, two thick claws; no voice): it bursts up out of the sand and a hand of water, and the water closes after it
@@ -2905,3 +2921,964 @@ Failed already, not here again: fs_559997 (a grindstone, lines at 1.4 and 3 kHz)
 | `02-stone-in-a-stone-mortar.wav` | stone rolls in a stone bowl, 200 to 500 Hz; thin lines at 4.3 and 5 kHz have to come off | 2 to 15 s, 13 s | [Stone rolling on stone_pestle & mortar.wav](https://freesound.org/s/316688/), Alex_hears_things | `fs_316688` |
 | `03-stone-ball-rolled.wav` | a stone ball rolled to and fro, twice a second, slower at the end; a thin line at 4.3 kHz | all of it, 23 s | [200088_RossJuterbock_Marble herb grinder roll MSH-6.wav](https://freesound.org/s/543470/), RossJuterbock | `fs_543470` |
 | `04-small-wooden-cart.wav` | a small wooden cart on wood, low, short | 18.4 to 21 s, 3 s | [Foley_Elements_Wood_Small-Wooden-Wheeled-Cart-Rolling-On-Wooden-Surface_Mono_192000.wav](https://freesound.org/s/518790/), Sonicquinn | `fs_518790` |
+
+## smithy-bellows
+
+The Smithy (the town, north side of the square): the great leather bag, every 5.6 s
+
+Heard as: nothing: silent there  
+Wanted: a leather bag that fills and empties: air and a soft creak, no wheeze on a note  
+Failed already, not here again: jv_furnace, jv_steadyflame (fire, no bag)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-forge-bellows.wav` | FIRST CHOICE: real bellows at work, some eighteen strokes of a second each, 120 to 900 Hz; a faint line near 775 Hz in some of them: take the strokes without it, slowed or joined to the 5.6 s of the bag. Also offered as king-breath | all of it, 55 s | [bellows.wav](https://freesound.org/s/613613/), noisymichael | `fs_613613` |
+| `02-one-breath-in-one-out.wav` | one slow filling (0.2 to 2.6 s) and one emptying (3.4 to 5.5 s), 300 to 1,000 Hz, creaks at the end: nearest to the right length | all of it, 6 s | [bellows.wav](https://freesound.org/s/368498/), lensson | `fs_368498` |
+| `03-a-long-breath-out.wav` | a mask, one breath out of 2.3 s: dark and broad, no line; to lie under the leather if the bag wants more air | 2.6 to 5 s, 2 s | [Masked_Breathing_Loop](https://freesound.org/s/788056/), Mediasaur | `fs_788056` |
+| `04-thick-leather.wav` | leather creaks, for the soft creak on top (also in shell-joints) | 26.5 to 39 s, 12 s | [Creaking leather.wav](https://freesound.org/s/611460/), guitargeorge-2 | `fs_611460` |
+
+## smithy-coals
+
+The Smithy (the town, north side of the square): the coals roar up with each breath and sink back
+
+Heard as: nothing: silent there  
+Wanted: a soft roar that swells for a second and sinks: fire drawn by air, few cracks  
+Failed already, not here again: jv_furnace, jv_furnace2, jv_steadyflame (a line at 141 to 164 Hz), fs_147252 (only a low flutter), fs_707261 (all below 200 Hz)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-torch-swung.wav` | FIRST CHOICE: a film library: a burning torch is swung: nine roars that swell and sink, each by itself; voices lie outside these seconds | 15 to 22 s, 7 s | [R09-74-Fire Torch.flac](https://archive.org/details/Red_Library_Fire), USC School of Cinematic Arts / Sunset Editorial | `jv_torch` |
+| `02-torch-swung-again.wav` | the same torch, two longer ones, at 27.8 to 28.8 and 31.6 to 34 s | 27.8 to 34 s, 6 s | [R09-74-Fire Torch.flac](https://archive.org/details/Red_Library_Fire), USC School of Cinematic Arts / Sunset Editorial | `jv_torch` |
+| `03-forge-coal-under-a-fan.wav` | a real coal forge with its fan, 12 s, even and full, 200 to 800 Hz: the bed under the roar, to be swelled by hand; the edge at 750 Hz is strong (13 dB) and has to come down | all of it, 12 s | [Forge - Coal burning with fan on short](https://freesound.org/s/386149/), ldezem | `fs_386149` |
+| `04-dying-fire.wav` | single dry ticks with long pauses for the time between the breaths; the hum under 200 Hz has to come off | 0 to 60 s, 60 s | [Dying Fire](https://freesound.org/s/508845/), AugustSandberg | `fs_508845` |
+
+## smithy-beam
+
+The Smithy (the town, north side of the square): the hammer beam tips, twice in a breath of the bag
+
+Heard as: nothing: silent there  
+Wanted: one short creak of big dry timber on iron, low, each time a little different  
+Failed already, not here again: jv_boatdock (a sung groan), jv_shipcreak (near 305 Hz all the time); more in town-scale-creak and town-door-creak
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-slow-wood.wav` | FIRST CHOICE: a film library: five slow creaks of half a second to a second, thick, 100 Hz to 1 kHz, no note (also in door-pull) | 3.3 to 12 s, 9 s | [R29-31-Slow Wood Floor Creaks.flac](https://archive.org/details/Red_Library_Creaks), USC School of Cinematic Arts / Sunset Editorial | `jv_slowfloor` |
+| `02-ships-timbers.wav` | darker and heavier, grains one after the other, four creaks with pauses; the first choice for the tread wheel too, so perhaps not for both | 26 to 45 s, 19 s | [Creaking Floor-Creaking Ship Timbers.m4a](https://freesound.org/s/676033/), nathankwright | `fs_676033` |
+| `03-big-wood.wav` | short single creaks every two seconds (also in town-scale-creak) | 6 to 38 s, 32 s | [R22-45-Big Wood Creaks.flac](https://archive.org/details/Red_Library_Foley_Props_3), USC School of Cinematic Arts / Sunset Editorial | `jv_bigcreaks` |
+| `04-slow-wooden-creaks.wav` | two long ones of 3 s; they stand near 640 and 900 Hz: only if the others fail | 8 to 16 s, 8 s | [Slow wooden creaks x5](https://freesound.org/s/218163/), peridactyloptrix | `fs_218163` |
+
+## smithy-quench
+
+The Smithy (the town, north side of the square): the water in the trough
+
+Heard as: nothing: silent there  
+Wanted: the water only simmers on; now and then a short hiss of steam, quiet  
+Failed already, not here again: jv_steamhiss (even as a machine)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-water-sizzles-twice.wav` | FIRST CHOICE: water on hot iron, twice: a hiss that sinks for 4 s and a shorter, harder one: close, clean; a hum at 130 Hz has to come off | 0.6 to 6 s, 6 s | [Water_Sizzle_TwoDrops.wav](https://freesound.org/s/235597/), tcrocker68 | `fs_235597` |
+| `02-hot-metal-in-water.wav` | the thing itself: hot metal into water, eight or nine hisses of 1 to 4 s; a low rumble lies under all of it, everything below 1 kHz has to come off | all of it, 37 s | [Hot metal in water.wav](https://freesound.org/s/395864/), jokallset | `fs_395864` |
+| `03-burst-of-steam.wav` | a film library: one great burst that sinks; from 8 s on a line near 5 kHz, so only these seconds | 0.3 to 6 s, 6 s | [WATRStm_Large burst of steam_CS_USC.flac](https://archive.org/details/SSE_Library_WATER), USC School of Cinematic Arts / Sunset Editorial | `jv_steamburst` |
+| `04-water-on-a-fire.wav` | water poured onto a burning hearth: it hisses and crackles, then dies | 0 to 9 s, 9 s | [Water Poured onto a Burning Fireplace – Hissing Steam and Sizzling Embers](https://freesound.org/s/870180/), bassimat | `fs_870180` |
+| `05-simmer.wav` | for the simmering that stays: a large cauldron (also in town-vats, its first choice) | 0 to 45 s, 45 s | [WATRBubl-Samsung Galaxy Smartphone, CU_Large Cauldron Bubbling_Nicholas Judy_TDC.flac](https://archive.org/details/Designers-Choice-Collection-Water), Nicholas A. Judy | `jv_cauldron` |
+
+## smithy-links
+
+The Smithy (the town, north side of the square): great links over the trough, in gusts
+
+Heard as: nothing: silent there  
+Wanted: two or three heavy links touch: a dull knock with a short rub, never a bell  
+Failed already, not here again: fs_675455 (rings at 2.2 and 4.3 kHz), fs_199282 (lines), fs_561756 (small; hum)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-chains-dragged-and-dropped.wav` | FIRST CHOICE: nine pulls, each ends in a drop: the drops alone, quiet (also in foreman-chain-breaks) | all of it, 26 s | [chains dragging and dropping.m4a](https://freesound.org/s/663921/), smjosephrn | `fs_663921` |
+| `02-heavy-chain-laid-down.wav` | a heavy chain handled and dropped; single dull falls at 34.3, 36 and 37.5 s, small links between 41 and 43 s: these for the gusts; it clips now and then | 28.5 to 46 s, 18 s | [heavy_chain_211112-152243.WAV](https://freesound.org/s/611673/), genel | `fs_611673` |
+| `03-one-low-blow.wav` | one heavy blow of iron that stops at once (also in foreman-chain-again) | 14.5 to 16 s, 2 s | [R16-43-Metal Rattling and Dragging.flac](https://archive.org/details/Red_Library_Metal), USC School of Cinematic Arts / Sunset Editorial | `jv_metaldrag` |
+
+## crane-wheel
+
+The Crane House (the town, east side of the square): the tread wheel and its axle turn back under the load
+
+Heard as: nothing: silent there  
+Wanted: a groan of wood, low and slow, 1 to 2 s, some 14 s apart and never even  
+Failed already, not here again: jv_boatdock (a sung groan, two strong notes), jv_shipcreak (305 Hz all the time), fs_862995, fs_862996 (a small swing, high and even), fs_437085 (a cart, even)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-ships-timbers.wav` | FIRST CHOICE: the floor or the timbers of a ship: some twenty groans of 1 to 2.5 s with pauses between, 80 Hz to 1 kHz, grain by grain, so no note; a faint place near 1.6 kHz (also in door-pull) | all of it, 70 s | [Creaking Floor-Creaking Ship Timbers.m4a](https://freesound.org/s/676033/), nathankwright | `fs_676033` |
+| `02-slow-wood.wav` | a film library, thicker and shorter (the hammer beam has it as its first choice) | 0 to 12 s, 12 s | [R29-31-Slow Wood Floor Creaks.flac](https://archive.org/details/Red_Library_Creaks), USC School of Cinematic Arts / Sunset Editorial | `jv_slowfloor` |
+| `03-wooden-works-of-a-tide-mill.wav` | a real old mill with wooden wheels: uneven thumps and rubbing, very low: to lie under the groan for weight | all of it, 38 s | [200912_01 Woodbridge Tidemill. (edited).WAV](https://freesound.org/s/535013/), phonoflora | `fs_535013` |
+| `04-old-sailing-boat.wav` | one long roll of a hull, 200 to 700 Hz | 2.6 to 4 s, 2 s | [S29-24 Creak and roll of old sailing boat; closer; wood stressing.wav](https://freesound.org/s/675785/), craigsmith | `fs_675785` |
+
+## crane-rope
+
+The Crane House (the town, east side of the square): the rope strains, between the groans
+
+Heard as: nothing: silent there  
+Wanted: a thick rope takes the load: dry fibres, slow, 1 s  
+Failed already, not here again: fs_500143 (a harbour behind it), fs_862996 (high and even); more in town-rope-creak and works-rope
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-hemp-rope.wav` | FIRST CHOICE: hemp itself: eight strains of half a second to a second, each by itself, full and dry; the rumble under 100 Hz has to come off | 13 to 23 s, 10 s | [hamp rope creaks](https://freesound.org/s/231438/), 6polnic | `fs_231438` |
+| `02-hemp-rope-longer.wav` | the same rope, longer and louder strains; some places near 750 and 1,360 Hz stand out a little | 35 to 54 s, 19 s | [hamp rope creaks](https://freesound.org/s/231438/), 6polnic | `fs_231438` |
+| `03-large-rope.wav` | a large rope, low, slow, each pull by itself (also in town-rope-creak) | 16 to 46 s, 30 s | [Large rope](https://bigsoundbank.com/big-rope-s3426.html), Joseph Sardin | `bsb_3426` |
+
+## crane-drips
+
+The Crane House (the town, east side of the square): drips off the green wheel, down the shaft
+
+Heard as: nothing: silent there  
+Wanted: single soft drops, now and then, never in a beat; not heard landing  
+Failed already, not here again: fs_580931 and fs_177958 (every drop sings in the echo of a cave), fs_162116, fs_234554, fs_177031 (made, or 1,077 Hz all the time), jv_dripplate (a beat, hum); more in cave-drops, cave-drops-2, town-creel-drip
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-real-cave-one-drop-every-six-seconds.wav` | FIRST CHOICE: one dull drop about every six seconds, a fine drizzle far behind it, real stone; low noise under 300 Hz has to come off; an aeroplane later on (also in cave-drops-2) | 0 to 60 s, 60 s | [Teufelsfelsen Cave Dripping Water – Distant Aircraft Overflight (Pirmasens Field Recording) - 20250814_006](https://freesound.org/s/843936/), TSP-Talk | `fs_843936` |
+| `02-into-water-irregular.wav` | nearer, livelier, every drop different; a line at 352 Hz has to come out (also in cave-drops-2) | all of it, 33 s | [AAD WATER DRIPPING INTO WATER](https://freesound.org/s/815419/), AwenAudio | `fs_815419` |
+| `03-grotto.wav` | a grotto, many drops far apart from each other, the quiet of stone | all of it, 20 s | [Ambience INT water drip dropping cave grotto spooky (quinta da regaleira portugal).flac](https://freesound.org/s/392668/), corkob | `fs_392668` |
+| `04-in-a-well.wav` | dripping in a well: dense, for the time after rain | 2 to 36 s, 34 s | [WATER DRIPPING IN WELL LR.WAV](https://freesound.org/s/535849/), shamanth.nag | `fs_535849` |
+
+## crane-falls
+
+The Crane House (the town, east side of the square): the falls far below, up through the shaft
+
+Heard as: nothing: silent there  
+Wanted: a dull far roar with nothing near in it; loud only over the gaps  
+Failed already, not here again: fs_740274 (nearly only wind rumble)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-falls-from-a-lookout.wav` | FIRST CHOICE: falls heard from a lookout: even, soft, dark, nothing above 5 kHz; a bird or a brake at 6 to 10 s is left out | 11 to 29 s, 18 s | [Distant Waterfall - From Lookout](https://freesound.org/s/348827/), Yoyodaman234 | `fs_348827` |
+| `02-distant-falls.wav` | brighter and a little nearer | all of it, 16 s | [Distant waterfall](https://freesound.org/s/670518/), trader_one | `fs_670518` |
+| `03-medium-falls.wav` | the lowest of the three, 16 s | all of it, 16 s | [Medium waterfall distant.m4a](https://freesound.org/s/699478/), smjosephrn | `fs_699478` |
+
+## crane-planks
+
+The Crane House (the town, east side of the square): his steps, planks with a drop under them
+
+Heard as: borrowed: wooden floor  
+Wanted: each step a hollow low knock with air under it, a little loose; not a room, not a stage  
+Failed already, not here again: fs_636080 (a river louder than the steps), fs_494972 (many steps run together), fs_397670 (children and voices), fs_614291 (an indoor floor, dry)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-hollow-wood.wav` | FIRST CHOICE: steps on hollow wood, in groups of four, clean, dry, 60 to 300 Hz with a short knock on top | all of it, 27 s | [Footsteps on hollow wood](https://freesound.org/s/459970/), florianreichelt | `fs_459970` |
+| `02-shoes-on-a-hollow-platform.wav` | ten single steps, deeper and longer, the hollow under them rings out for a fifth of a second | 2.6 to 12 s, 10 s | [footsteps shoes hollow wood platform.flac](https://freesound.org/s/451142/), kyles | `fs_451142` |
+| `03-over-a-wooden-bridge.wav` | a real bridge, 16 steps, air and a little noise round them | all of it, 11 s | [Footsteps over Wooden Bridge (WAV)](https://freesound.org/s/253090/), OBXJohn | `fs_253090` |
+| `04-on-a-wooden-bridge.wav` | another bridge, quieter, two different boards to be heard; a car at 6 to 7 s | all of it, 20 s | [Wooden Bridge Footsteps](https://freesound.org/s/877196/), adamdavidsmith | `fs_877196` |
+
+## gold-mill-sails
+
+Out of the East Gate, the Long Gold: the mill, its four sails turn
+
+Heard as: nothing: silent there  
+Wanted: cloth that fills and falls slack four times a turn, and old wood that creaks behind it; slow, close to it also the sweep of air  
+Failed already, not here again: fs_611148, fs_611149 (a whistle near 920 Hz), fs_148296 (sings at 280 to 400 Hz), fs_585061 and fs_214682 (a microphone fixed to the iron, all below 200 Hz), jv_windmill before 9.4 s (two groans on a note), fs_554439 (a quiet shore with insects)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-inside-a-dutch-windmill.wav` | FIRST CHOICE FOR THE WOOD: inside a real windmill, 41 s: a low tread that comes round, wooden teeth, small knocks; a place near 258 Hz stands out a little | all of it, 41 s | [Inside a traditional Dutch windmill, 2](https://freesound.org/s/345846/), pcwvdmark | `fs_345846` |
+| `02-heavy-cloth-flutters.wav` | FIRST CHOICE FOR THE CLOTH: a film library: heavy cloth, every flap different, 100 to 800 Hz; to be swelled and let go four times a turn | 0 to 28 s, 28 s | [R27-32-Heavy Cloth Fluttering or Torch.flac](https://archive.org/details/Red_Library_Foley_Props_5), USC School of Cinematic Arts / Sunset Editorial | `jv_cloth27` |
+| `03-windmill-one-knock-a-turn.wav` | another mill: one hard knock every 2.5 to 4 s and the sweep of the sails between: shows the right pace | 0 to 60 s, 60 s | [Windmill 4](https://freesound.org/s/853989/), fran_marenco | `fs_853989` |
+| `04-windmill-creaks.wav` | a film library: an old mill creaks and rattles, five seconds | 9.4 to 14 s, 5 s | [MACHAntq-WINDMILL_Windmill turning and creaking_CS_USC.flac](https://archive.org/details/SSE_Library_MACHINES), USC School of Cinematic Arts / Sunset Editorial | `jv_windmill` |
+| `05-canvas-tent-in-wind.wav` | a tent of cloth: soft thumps of canvas and its poles in the wind, darker than 02 | 0 to 30 s, 30 s | [wind, small yurt flaps, occasional wood thump, winter.wav](https://freesound.org/s/460506/), be_a_hero_not_a_patriot | `fs_460506` |
+
+## gold-corn-wind
+
+Out of the East Gate, the Long Gold: wind in the uncut corn
+
+Heard as: nothing: silent there  
+Wanted: dry ears and stalks: a hiss that comes as a wave, crosses and is gone; no leaves, no reeds that whistle  
+Failed already, not here again: fs_482260 (nothing but rumble), fs_38976, fs_240914 (a line at 500 to 600 Hz), fs_215853 (157 Hz through all of it), fs_845415 (insects)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-dry-corn-stalks.wav` | FIRST CHOICE: a brisk breeze in stiff dry stalks: waves of 2 to 6 s, bright, 1.5 to 15 kHz, hardly a rumble; its author heard a sharp whistle in it, the picture shows no steady one (5 dB at 328 Hz) | all of it, 60 s | [wind medium brisk breeze through stiff dry corn stalks or grass sharp whistle.flac](https://freesound.org/s/454364/), kyles | `fs_454364` |
+| `02-windy-corn-field.wav` | a field in the wind, looser and quieter; gusts beat on the microphone under 400 Hz: that has to come off | 0 to 60 s, 60 s | [20161210 Kijjaz - Windy Corn Field 01](https://freesound.org/s/372552/), kijjaz | `fs_372552` |
+| `03-windy-corn-field-2.wav` | two long waves at 19 to 26 and 47 to 52 s | 18 to 55 s, 37 s | [20161210 Kijjaz - Windy Corn Field 02](https://freesound.org/s/372559/), kijjaz | `fs_372559` |
+| `04-dry-grass-in-a-desert.wav` | dry grass, much darker; for far away | 0 to 60 s, 60 s | [Dry grass rustling in the wind, in the desert of Chile.](https://freesound.org/s/146436/), felix.blume | `fs_146436` |
+| `05-dry-husks-by-hand.wav` | dry leaves of corn moved by hand, single bursts: for walking through it | all of it, 64 s | [Corn Husking Sequence x2.wav](https://freesound.org/s/161231/), petersrin | `fs_161231` |
+
+## gold-chalk-steps
+
+Out of the East Gate, the Long Gold: his steps on the chalk road
+
+Heard as: borrowed: stone and earth  
+Wanted: hard and dry, with fine grit that crushes under the sole; duller than paving, no gravel that rolls  
+Failed already, not here again: fs_853198 (a voice, a signal near 517 Hz). No recording names chalk; chalk sounds like hard dry earth with grit on it
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-dry-dirt.wav` | FIRST CHOICE: thirteen steps on hard dry earth, one apart from the other, full and with a dry edge up to 15 kHz | all of it, 10 s | [Footsteps_Dry_Dirt_1](https://freesound.org/s/571935/), Joao_Janz | `fs_571935` |
+| `02-boots-grit-on-paving.wav` | boots on a pavement with grit on it: the crush on top, single (also in rubble) | 0 to 20 s, 20 s | [Boots on Pavement with Gravel.wav](https://freesound.org/s/683655/), B.Harkins | `fs_683655` |
+| `03-stony-dirt-path.wav` | a stony path, 50 steps, small stones; the wind under 150 Hz has to come off | all of it, 29 s | [Walking on stony dirt path.wav](https://freesound.org/s/636840/), Alex_hears_things | `fs_636840` |
+| `04-gritty-ground-pebbles-bark.wav` | ten heavy boots, very clean, lower | all of it, 11 s | [Footsteps_Boots_Gritty_Ground_Pebbles_Barks_Mono.wav](https://freesound.org/s/530385/), Nox_Sound | `fs_530385` |
+
+## gold-straw-steps
+
+Out of the East Gate, the Long Gold: his steps on the threshing floor and in the stubble
+
+Heard as: borrowed: earth and dry grass  
+Wanted: straw that gives and springs back, a short crisp rustle; on stubble the stalks break  
+Failed already, not here again: fs_578453, fs_578459, fs_512666 (thin, irregular, wind), fs_331477 (dense, sea or road behind it)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-steps-on-a-cut-wheat-field.wav` | FIRST CHOICE: the thing itself: some fifty steps on a cut, dry wheat field, close; from 46 s on it is only handling | 0 to 46 s, 46 s | [Footsteps and actions on cut and dry wheat field](https://freesound.org/s/779752/), YannSauvin | `fs_779752` |
+| `02-steps-in-dry-grass.wav` | longer and softer, 23 steps, more rustle than break: for the deep straw | 2 to 45 s, 43 s | [steps_dry_grass.wav](https://freesound.org/s/377323/), Mystikuum | `fs_377323` |
+| `03-straw-moved.wav` | straw moved by hand (also in town-chaff): only to lay over a step | 5 to 20 s, 14 s | [SFX-Dry Grass,Hay,Movement](https://freesound.org/s/776155/), soundandmelodies | `fs_776155` |
+| `04-hay-in-a-box.wav` | hay, 11 s, the softest | all of it, 11 s | [Hay moving in a box](https://freesound.org/s/708545/), StellahUwU | `fs_708545` |
+
+## north-bark-steps
+
+Out of the North Gate: his steps on bark and splinters
+
+Heard as: borrowed: forest floor  
+Wanted: dry bark that breaks and gives: a dull crunch, now and then a splinter cracks; no leaves  
+Failed already, not here again: fs_154849 (a city park), fs_255249 (hum and birds), fs_505967 (birds), fs_610126 and fs_636844 (twigs and leaves: nothing but crackle)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-dry-bark.wav` | FIRST CHOICE: the thing itself: 34 steps on dry bark, a wooden crunch, 300 Hz to 10 kHz; hum under 200 Hz has to come off | 1.3 to 25 s, 24 s | [Warlking on dry bark crunch (woody gravel) XY](https://freesound.org/s/801791/), Sadiquecat | `fs_801791` |
+| `02-wood-chips-walk.wav` | 24 slow steps on wood chips, softer, low knock under each | all of it, 21 s | [SFX_Steps_ChipWood_Walk.wav](https://freesound.org/s/401347/), GiocoSound | `fs_401347` |
+| `03-wood-chips-run.wav` | the same place, running: for the sprint | all of it, 23 s | [SFX_Steps_ChipWood_Run.wav](https://freesound.org/s/401348/), GiocoSound | `fs_401348` |
+| `04-steps-on-bark.wav` | 18 steps, each with a hard first knock | all of it, 16 s | [Footsteps on Bark](https://freesound.org/s/871632/), innov8_Music | `fs_871632` |
+| `05-sticks-snapped.wav` | a film library: ten single snaps, for the splinters, seldom | 3 to 30 s, 28 s | [R27-14-Break Sticks and Twigs.flac](https://archive.org/details/Red_Library_Foley_Props_5), USC School of Cinematic Arts / Sunset Editorial | `jv_twigs` |
+| `06-on-log-bark.wav` | on the bark of logs, loud and dense | 5 to 27 s, 22 s | [Walking on Log shells.wav](https://freesound.org/s/443266/), Ittaisha | `fs_443266` |
+
+## north-gravel-steps
+
+Out of the North Gate: his steps on cold gravel
+
+Heard as: borrowed: pebbles of the shore  
+Wanted: hard small stones pressed together, short, dry, cold: no rolling away, no beach  
+Failed already, not here again: fs_480675 (a marching column), fs_133487 (wind), fs_828885 and fs_622740 (weak, wind)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-gravel-stones.wav` | FIRST CHOICE: 40 even steps on gravel stones, close, full; an edge near 164 Hz has to come down | 0 to 30 s, 30 s | [Footsteps Walking On Gravel Stones Medium Pace.wav](https://freesound.org/s/565720/), ralph.whitehead | `fs_565720` |
+| `02-heavy-steps.wav` | six heavy steps, short, the stones spring (also in foreman-foot) | 0.2 to 6 s, 6 s | [Heavy steps on gravel.wav](https://freesound.org/s/679108/), IlMotografo | `fs_679108` |
+| `03-boots-grit.wav` | harder and thinner gravel on a firm ground: for the hard middle of the road (also in gold-chalk-steps) | 0 to 20 s, 20 s | [Boots on Pavement with Gravel.wav](https://freesound.org/s/683655/), B.Harkins | `fs_683655` |
+| `04-film-gravel-walk.wav` | a film library: 55 steps, lighter and drier, nothing under 200 Hz and nothing above 7 kHz | all of it, 42 s | [R17-11-Walking on Gravel.flac](https://archive.org/details/Red_Library_Footsteps_4), USC School of Cinematic Arts / Sunset Editorial | `jv_gravel17` |
+| `05-film-gravel-run.wav` | a film library: running: for the sprint; a place near 305 Hz | all of it, 15 s | [R10-17-Running On Gravel.flac](https://archive.org/details/Red_Library_Footsteps_1), USC School of Cinematic Arts / Sunset Editorial | `jv_gravelrun` |
+
+## north-log-steps
+
+Out of the North Gate: his steps on logs laid across the road
+
+Heard as: borrowed: wooden floor  
+Wanted: one log a step: hollow, round, one knock, each log another; the step between two logs softer  
+Failed already, not here again: fs_828612 (each blow on a note between 500 and 750 Hz), fs_614291 (a floor), fs_554916 (a note near 1 kHz)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-big-hollow-wood.wav` | FIRST CHOICE: a film library: six single blows on something large and hollow, 100 to 500 Hz, each another; a voice-like click at 7 s is to be left out | 0.3 to 16 s, 15 s | [R28-55-Thumps on Large Hollow Wooden Surface.flac](https://archive.org/details/Red_Library_Impacts), USC School of Cinematic Arts / Sunset Editorial | `jv_hollowthump` |
+| `02-logs-stacked.wav` | logs put on a stack by hand, one knock each, some 25, no two alike, real round wood: the nearest to one knock a log | all of it, 41 s | [Bois-empile.wav](https://freesound.org/s/316728/), rombart | `fs_316728` |
+| `03-knocks-on-hollow-wood.wav` | 25 single dull knocks, deep and round near 130 Hz, one like the other: under 02, for the hollow | all of it, 33 s | [Knocking wood.wav](https://freesound.org/s/578136/), ATG65 | `fs_578136` |
+| `04-hollow-wood-steps.wav` | real steps on hollow wood, for the sole on top (first choice of crane-planks) | all of it, 27 s | [Footsteps on hollow wood](https://freesound.org/s/459970/), florianreichelt | `fs_459970` |
+| `05-wood-thrown.wav` | pieces of wood thrown on a heap, harder; some ring near 516 Hz | 0 to 60 s, 60 s | [Throwing wood.wav](https://freesound.org/s/369967/), eneibol | `fs_369967` |
+
+## north-stack-wind
+
+Out of the North Gate: the wind drops behind a wall of stacked wood
+
+Heard as: nothing: silent there  
+Wanted: the same wind, all at once dull and small, a low breath in the gaps  
+Failed already, not here again: jv_windsteady (sings at 352 Hz), jv_windloop (made, notes), every wind that whistles
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-dull-wind.wav` | FIRST CHOICE: a film library: a dull wind, nothing above 4 kHz, hardly moves: the air behind the wall. What makes the drop is the change from north-fir-wind to this in half a second | 0.5 to 42 s, 42 s | [R22-15-Noisy Dull Wind.flac](https://archive.org/details/Red_Library_Nature_Wind), USC School of Cinematic Arts / Sunset Editorial | `jv_winddull` |
+| `02-gusty-desert-wind.wav` | a film library: lower, in slow pushes: the wind outside that leans on the wall; a thin line near 3 kHz has to come out | all of it, 22 s | [WIND_Gusty desert wind_CS_USC.flac](https://archive.org/details/SSE_Library_WIND), USC School of Cinematic Arts / Sunset Editorial | `jv_windgust` |
+| `03-canvas-tent-calm.wav` | the quiet half of a tent in winter: pressure of wind and hardly any hiss | 30 to 92 s, 62 s | [wind, small yurt flaps, occasional wood thump, winter.wav](https://freesound.org/s/460506/), be_a_hero_not_a_patriot | `fs_460506` |
+
+## north-wood-ticks
+
+Out of the North Gate: the stacked wood ticks in the sun
+
+Heard as: nothing: silent there  
+Wanted: one dry tick, then nothing for 5 to 20 s; now and then two together; close and small  
+Failed already, not here again: fs_624429 and fs_635540 (an iron stove: fire and metal)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-light-wood.wav` | FIRST CHOICE: a film library: single dry ticks and short runs of light wood; only the single ones (3.4, 5.1, 7.5, 12.8, 15.2 s); hum at 141 Hz has to come off; voices before and after | 3.2 to 25 s, 22 s | [R22-34-Light Wood Creaks.flac](https://archive.org/details/Red_Library_Foley_Props_2), USC School of Cinematic Arts / Sunset Editorial | `jv_lightcreak` |
+| `02-single-cracks-of-a-dying-fire.wav` | single tiny cracks with long pauses, no flame to be heard: also for wood that dries | 0 to 60 s, 60 s | [Dying Fire](https://freesound.org/s/508845/), AugustSandberg | `fs_508845` |
+| `03-bark-cracks.wav` | dead bark that is bent: single cracks at 5.5, 7.2, 10.2 s, bigger (another part is in ape-climb) | 0 to 18 s, 18 s | [dead tree bark cracking](https://freesound.org/s/674323/), Benoît.Déchaut | `fs_674323` |
+
+## north-log-slides
+
+Out of the North Gate: a log slides in the stack, now and then
+
+Heard as: nothing: silent there  
+Wanted: a short rub of round wood on wood, a low knock when it lies, and after it one small piece; 1 to 2 s, far apart  
+Failed already, not here again: fs_828612 (notes); jv_wagonhill (a wagon)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-log-falls-and-settles.wav` | FIRST CHOICE: a log comes down and rolls until it lies, five times, 1 to 2 s each, 200 Hz to 10 kHz, close, clean | all of it, 15 s | [Foley_Wood_Log_Small_Fall_CloseGround_Stereo_DR05.wav](https://freesound.org/s/554128/), Nox_Sound | `fs_554128` |
+| `02-log-onto-a-pile.wav` | one log thrown on a pile: a hard knock, then the pile settles for a second and a half; a place at 188 Hz | all of it, 3 s | [Throwing a log on a pile of logs](https://freesound.org/s/801818/), Sadiquecat | `fs_801818` |
+| `03-big-wood-pulled.wav` | a film library: short pulls of a big wooden thing on wood, low, each stops at once; voices before and after | 20.8 to 40 s, 19 s | [R26-07-Large Wooden Object Dragged on Wood Floor.flac](https://archive.org/details/Red_Library_Foley_Props_3), USC School of Cinematic Arts / Sunset Editorial | `jv_bigwooddrag` |
+| `04-log-scraped-and-rolled.wav` | a log scraped and rolled on concrete, twelve times; a place near 1.1 kHz (also in foreman-sledge) | all of it, 30 s | [Wood_Log_Scrape_Roll_Concrete_02](https://freesound.org/s/828614/), LamaMakesMusic | `fs_828614` |
+| `05-log-heap-collapses.wav` | a whole heap comes down, 3 s, single pieces after it: once in a long while, far away | 0.4 to 9 s, 8 s | [log collapse 1](https://freesound.org/s/811116/), Logicogonist | `fs_811116` |
+
+## north-rope-pegs
+
+Out of the North Gate: ropes creak on their pegs
+
+Heard as: nothing: silent there  
+Wanted: a rope wound round a wooden peg takes up the wind: short, dry, two or three grains, then nothing  
+Failed already, not here again: fs_862995 and fs_862996 (even as a pump), fs_734598 (leather); more in town-rope-creak and town-nets
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-rope-creaks-3.wav` | FIRST CHOICE: one dry creak, a second, grain by grain, no note | all of it, 1 s | [Creaking rope  #3](https://bigsoundbank.com/rope-3-s3422.html), Joseph Sardin | `bsb_3422` |
+| `02-rope-creaks-6.wav` | the same rope, a third of a second | all of it, 0 s | [Creaking rope  #6](https://bigsoundbank.com/rope-6-s3425.html), Joseph Sardin | `bsb_3425` |
+| `03-mooring-rope.wav` | a mooring rope, it loosens: grains that come slower and slower; a harbour under 3 kHz has to come off | 35.5 to 50 s, 14 s | [Mooring Rope.wav](https://freesound.org/s/145721/), Rmutt | `fs_145721` |
+| `04-hemp-rope.wav` | hemp, eight strains (first choice of crane-rope) | 13 to 23 s, 10 s | [hamp rope creaks](https://freesound.org/s/231438/), 6polnic | `fs_231438` |
+
+## north-lamp-flame
+
+Out of the North Gate: the small steady flame of a lamp
+
+Heard as: nothing: silent there  
+Wanted: hardly anything: a soft flutter of air and one tiny crack now and then; heard only from 2 m  
+Failed already, not here again: jv_firesteady, jv_steadyflame (big fires, a line at 141 Hz), jv_clearflames (a camp fire), fs_461079 (clicks only)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-one-wooden-wick.wav` | FIRST CHOICE: one candle with a wooden wick, very near, quiet: flutter under 1 kHz and single ticks, no line | all of it, 64 s | [Candle wood wick flame mono 01.wav](https://freesound.org/s/680476/), roisin.gleeson | `fs_680476` |
+| `02-oil-lamp.wav` | candles and oil lamps being lit: these seconds are the flame alone, softer, everything under 4 kHz | 18 to 34 s, 16 s | [Candle & oil lamps - Lighting](https://freesound.org/s/734665/), Vrymaa | `fs_734665` |
+| `03-double-wick.wav` | livelier, two wicks, more cracks | all of it, 21 s | [Candle double wood wick flame stereo 02.wav](https://freesound.org/s/680475/), roisin.gleeson | `fs_680475` |
+
+## north-fir-wind
+
+Out of the North Gate: wind in the firs
+
+Heard as: nothing: silent there  
+Wanted: needles: a soft even breath that swells and goes, no leaves that rattle  
+Failed already, not here again: fs_848978 (leaves), jv_windveg (a line at 151 Hz), jv_windsteady (sings at 352 Hz), jv_windloop (made, several notes)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-gusts-in-a-conifer.wav` | FIRST CHOICE: gusts in one conifer, waves of 3 to 8 s, 150 Hz to 5 kHz, no bird; a broad place near 328 Hz may come down a little | 0 to 60 s, 60 s | [gusts on coniferous tree 2](https://freesound.org/s/829004/), bruno.auzet | `fs_829004` |
+| `02-dry-wind-in-pines.wav` | dry wind in pines on an island, softer, one long wave at 11 to 18 s; something hums at 19 to 21 s near 200 Hz | 0 to 60 s, 60 s | [GAVDOS_Another_Dry_Wind_Pine_Trees](https://freesound.org/s/843926/), nicotep | `fs_843926` |
+| `03-quiet-pine-forest.wav` | a whole pine wood, even and broad: the far layer; insects near 9 kHz have to come off | 0 to 48 s, 48 s | [silent windy pine forest.wav](https://freesound.org/s/670307/), bruno.auzet | `fs_670307` |
+| `04-wind-in-a-tree.wav` | not a fir: gusts that come and go very clearly: for their shape | 0 to 60 s, 60 s | [Wind in a Tree](https://bigsoundbank.com/wind-in-a-tree-s0659.html), Joseph Sardin | `bsb_0659` |
+
+## thief-tapping
+
+The Palm thieves (a crab of thirty kilos under a round shell; no voice): ten hard pointed feet over sand and stone; the same foot knocks ONCE, hard, and that warns of the run
+
+Heard as: borrowed from other creatures  
+Wanted: a burst of 0.2 s of dry single taps, each to be heard, small and hard; it stops dead before a pinch. The one knock: louder, lower, alone  
+Failed already, not here again: fs_764889 (a line at 727 Hz)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-crab-walking.wav` | FIRST CHOICE: a crab walks, 3 s: single dry taps, 3 to 10 kHz, nothing else in it | all of it, 3 s | [crab walking](https://freesound.org/s/761559/), stuniverso | `fs_761559` |
+| `02-crab-legs.wav` | crab legs on each other, 12 s: runs of six to ten knocks, fuller and lower, 500 Hz to 2 kHz, close (also in crab-claws-meet): FIRST CHOICE FOR THE ONE KNOCK, a single one at 0.8 or 3.6 s | all of it, 12 s | [Crab - Legs](https://freesound.org/s/770031/), Vrymaa | `fs_770031` |
+| `03-bug-legs.wav` | made for an insect, dense; a place near 469 Hz | 1.3 to 18 s, 17 s | [bug legs tapping](https://freesound.org/s/828623/), c64cosmin | `fs_828623` |
+| `04-bones-on-bones.wav` | sticks or bones, single and in groups, 1 to 5 kHz (also in bone) | 1 to 25 s, 24 s | [Clatter of sticks on sticks or bones on bones](https://freesound.org/s/837032/), Wigglesworth | `fs_837032` |
+
+## thief-feet-in-water
+
+The Palm thieves (a crab of thirty kilos under a round shell; no voice): the same feet in a finger of water
+
+Heard as: borrowed from other creatures  
+Wanted: many small quick splashes, each very short, no step of a man  
+Failed already, not here again: fs_777609 (the sea covers it); more in crab-feet-in-water
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-puddle.wav` | FIRST CHOICE: hands in a puddle, twelve quick splashes, thin and bright, 1.5 to 15 kHz (also in crab-feet-in-water) | 13.4 to 24 s, 10 s | [water splash and flounder about in a puddle](https://freesound.org/s/249929/), launemax | `fs_249929` |
+| `02-puddle-single.wav` | the same puddle, five single ones with silence between | 1 to 12 s, 11 s | [water splash and flounder about in a puddle](https://freesound.org/s/249929/), launemax | `fs_249929` |
+| `03-steps-in-water.wav` | steps in shallow water, bigger: for the run through it | 0 to 15 s, 15 s | [Footsteps in the water](https://bigsoundbank.com/shoes-in-the-water-s0690.html), Joseph Sardin | `bsb_0690` |
+
+## thief-claw-shuts
+
+The Palm thieves (a crab of thirty kilos under a round shell; no voice): the claw snaps shut
+
+Heard as: borrowed from other creatures  
+Wanted: one small, hard, dry crack, over at once; no ring  
+Failed already, not here again: fs_264205 (rings at 926 Hz and 3 kHz), fs_264203 (rings at 431 Hz); more in crab-claws-meet
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-nut-shells-struck.wav` | FIRST CHOICE: a film library: a nut shell is struck: single cracks at 14.8, 15.8, 21.5 and 27.5 s, 0.05 s long, to 8 kHz (also in crab-shell-hit) | 14 to 31 s, 17 s | [R21-39-Nut Shells Breaking.flac](https://archive.org/details/Red_Library_Foley_Props_4), USC School of Cinematic Arts / Sunset Editorial | `jv_nutshells` |
+| `02-sticks-snapped.wav` | a film library: ten single snaps, sharper and brighter, each with its echo of a room | 3 to 30 s, 28 s | [R27-14-Break Sticks and Twigs.flac](https://archive.org/details/Red_Library_Foley_Props_5), USC School of Cinematic Arts / Sunset Editorial | `jv_twigs` |
+| `03-crab-legs-single.wav` | single knocks of crab legs, duller | 0.5 to 5 s, 4 s | [Crab - Legs](https://freesound.org/s/770031/), Vrymaa | `fs_770031` |
+| `04-almonds-cracked.wav` | almonds (also in crab-claws-meet) | 25 to 33 s, 8 s | [Cracking almonds - h4n](https://freesound.org/s/318105/), frederic.font | `fs_318105` |
+
+## thief-shell-rocks
+
+The Palm thieves (a crab of thirty kilos under a round shell; no voice): the shell rocks on a stone when it sits down, one knock
+
+Heard as: borrowed from other creatures  
+Wanted: one round hollow knock of thick shell on stone, then a small second one  
+Failed already, not here again: fs_264205, fs_264203 (horns on a stone floor: both ring)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-sea-shell-put-down.wav` | FIRST CHOICE: a big sea shell, eight single short strikes with silence between, full from 60 Hz to 15 kHz; much above 10 kHz: to be made darker | 6 to 20 s, 14 s | [SeaShell_03.wav](https://freesound.org/s/152776/), agoniasboy | `fs_152776` |
+| `02-shells-and-stones.wav` | small shells against stones, single (also in crab-shell-on-pebbles) | 0 to 45 s, 45 s | [Small-Shells-Stones-Steps-Impacts-Scrapes_04_Mono_96000.wav](https://freesound.org/s/435841/), Sonicquinn | `fs_435841` |
+| `03-seashells-dropped.wav` | five single ones, bright | 1.8 to 8 s, 6 s | [Objects, mis, seashells, handling, movement, dropping, rattling, shifting](https://freesound.org/s/853538/), Oldome | `fs_853538` |
+
+## thief-shell-hit
+
+The Palm thieves (a crab of thirty kilos under a round shell; no voice): a blade on the round hard shell
+
+Heard as: borrowed from other creatures  
+Wanted: a hard short knock with a hollow behind it, dry; never iron that rings  
+Failed already, not here again: fs_774269, fs_883789 (sticks that ring), fs_264205, fs_264203 (horns: they ring); more in crab-shell-hit, fs_363028 (coconuts: a horse, and a note at 680 Hz)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-sea-shell-struck.wav` | FIRST CHOICE: eight short full strikes of a big sea shell, over in a tenth of a second (also in thief-shell-rocks): these louder | 6 to 20 s, 14 s | [SeaShell_03.wav](https://freesound.org/s/152776/), agoniasboy | `fs_152776` |
+| `02-axe-thuds.wav` | a film library: an axe goes into wood, dull: the weight of the blade under it | all of it, 12 s | [R15-11-Axe Thuds.flac](https://archive.org/details/Red_Library_Tools), USC School of Cinematic Arts / Sunset Editorial | `jv_axethuds` |
+| `03-melon-struck.wav` | single blows on a melon: hollow and a little wet: for the meat in the shell (the first choice of crab-shell-hit) | 0 to 16 s, 16 s | [Water Melon Stabs and impacts](https://freesound.org/s/841318/), Cam_Alexander | `fs_841318` |
+
+## thief-shell-cracks
+
+The Palm thieves (a crab of thirty kilos under a round shell; no voice): the round shell cracks, hollow
+
+Heard as: borrowed from other creatures  
+Wanted: one crack that opens something hollow, two or three pieces, over in half a second  
+Failed already, not here again: jv_nutshells is used in crab-shell-breaks; fs_614367 (egg shells, too small), fs_186363, fs_810043, fs_378290, fs_583310, fs_148036 (crockery and tiles: they ring from 1.5 to 9 kHz)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-clay-pot-drops-and-breaks.wav` | FIRST CHOICE: thick clay falls and breaks, four times, half a second to a second each, dull and dry, full down to 100 Hz; the third has one piece that sings near 1.5 kHz at its end (6.6 s) | all of it, 11 s | [Clay Pottery Drop ’n’ Break](https://freesound.org/s/399080/), Kinoton | `fs_399080` |
+| `02-small-pot-breaks.wav` | a film library: a small pot breaks in few pieces, one second; hollow, hard | 1.4 to 3 s, 1 s | [CERMCrsh_Pottery fall and breaks; several takes_CS_USC.flac](https://archive.org/details/SSE_Library_CERAMICS), USC School of Cinematic Arts / Sunset Editorial | `jv_pottery` |
+| `03-pot-breaks-dry.wav` | the driest of the same series | 9.8 to 12 s, 2 s | [CERMCrsh_Pottery fall and breaks; several takes_CS_USC.flac](https://archive.org/details/SSE_Library_CERAMICS), USC School of Cinematic Arts / Sunset Editorial | `jv_pottery` |
+| `04-nut-shells-crushed.wav` | thicker and duller, several (also in crab-shell-breaks) | 79.5 to 91 s, 12 s | [R21-39-Nut Shells Breaking.flac](https://archive.org/details/Red_Library_Foley_Props_4), USC School of Cinematic Arts / Sunset Editorial | `jv_nutshells` |
+| `05-sticks-snapped.wav` | ten single snaps: only for the front edge (also in thief-claw-shuts) | 3 to 30 s, 28 s | [R27-14-Break Sticks and Twigs.flac](https://archive.org/details/Red_Library_Foley_Props_5), USC School of Cinematic Arts / Sunset Editorial | `jv_twigs` |
+
+## thief-claw-air
+
+The Palm thieves (a crab of thirty kilos under a round shell; no voice): the one claw is swung
+
+Heard as: borrowed from other creatures  
+Wanted: short and blunt, no blade in it; quieter than the hit  
+Failed already, not here again: more in crab-claws-air
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-flat-stick.wav` | FIRST CHOICE: eleven swings of a flat stick, dull, 60 Hz to 2 kHz, no note (also in twin-board and ape-air) | all of it, 14 s | [Whoosh - 30x15x1000mm stick - Multitake ST 3 Slicing side swings](https://freesound.org/s/855753/), Sadiquecat | `fs_855753` |
+| `02-heavy-swing.wav` | one swing, round, low | 0.2 to 1 s, 1 s | [GASP_Swing_Heavy_3.wav](https://freesound.org/s/542017/), Rob_Marion | `fs_542017` |
+| `03-baseball-bat.wav` | a bat (first choice of crab-claws-air) | 0 to 12 s, 12 s | [Swoosh](https://freesound.org/s/201216/), pasdepoisson | `fs_201216` |
+
+## thief-shell-falls
+
+The Palm thieves (a crab of thirty kilos under a round shell; no voice): thirty kilos of round shell fall on their back in sand
+
+Heard as: borrowed from other creatures  
+Wanted: one dull thump, sand gives; the shell rocks once  
+Failed already, not here again: fs_729566 (a wooden floor); more in crab-falls-on-its-back
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-log-on-dirt.wav` | FIRST CHOICE: a heavy log thrown on earth, six single thumps, 60 to 300 Hz, two with a small second knock: the rocking (also in king-fall and others) | 3.7 to 14 s, 11 s | [big log on dirt throwing.wav](https://freesound.org/s/584891/), KrystianPawlowski | `fs_584891` |
+| `02-heavy-soft-falls.wav` | two heavy soft falls without a floor | 0 to 4 s, 4 s | [Body - Fall, heavy dangerous](https://freesound.org/s/734629/), Vrymaa | `fs_734629` |
+| `03-brick-on-soil.wav` | a brick on soil, twice: for the hardness on top (also in ape-stone) | all of it, 4 s | [Brick on soil.wav](https://freesound.org/s/325268/), deleted_user_2104797 | `fs_325268` |
+
+## thief-claw-creaks
+
+The Palm thieves (a crab of thirty kilos under a round shell; no voice): a large claw creaks open in the silence, half a second
+
+Heard as: borrowed from other creatures  
+Wanted: dry, horn on horn, a few hard grains; no door  
+Failed already, not here again: fs_218163 (notes), fs_724073; more in shell-joints
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-wood-creaks-in-grains.wav` | FIRST CHOICE: short groups of four to eight hard grains, each group half a second to a second, low body (also in shell-joints, door-pull): play it faster and it is smaller | 3 to 45 s, 42 s | [Wood Creaking.wav](https://freesound.org/s/397620/), laft2k | `fs_397620` |
+| `02-rope-grains.wav` | nine grains in a third of a second, dry and bright: for the small claw | all of it, 0 s | [Creaking rope  #6](https://bigsoundbank.com/rope-6-s3425.html), Joseph Sardin | `bsb_3425` |
+| `03-scrape-on-a-skull.wav` | real bone under friction (first choice of diver-rim-grinds) | 1.9 to 5 s, 3 s | [Metal scrape on skull LONG](https://freesound.org/s/880107/), kabaalmaker | `fs_880107` |
+
+## diver-surfaces
+
+The Shell divers (a man behind a shell as large as a door): the man comes up out of water to his waist with the shell before him; a quick version
+
+Heard as: borrowed: the Ford crabs bursting up  
+Wanted: a heave of water, not a splash of something that falls in: it rises, breaks, runs off; 1 s, the quick one 0.5 s  
+Failed already, not here again: fs_98451 and other stones (they fall in)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-heavy-movement-in-water.wav` | FIRST CHOICE: a body heaves itself through water: two great swells at 3.6 and 5 s, 200 Hz to 5 kHz, soft at the front (the whole of it is in crab-feet-in-water) | 3.3 to 6 s, 3 s | [moving around in water- woosh, splash](https://freesound.org/s/390006/), morganveilleux | `fs_390006` |
+| `02-out-of-the-water.wav` | one rise with water coming off; it has been offered and turned down for two others | 0 to 2 s, 2 s | [coming out of water- woosh](https://freesound.org/s/389987/), morganveilleux | `fs_389987` |
+| `03-body-steps-out-of-a-pool.wav` | 5 s, two steps and the heave | all of it, 5 s | [water movement body step out of pool splash drips.flac](https://freesound.org/s/637948/), kyles | `fs_637948` |
+| `04-lifted-out-1.wav` | a film library: lifted out of a tub: for the quick one (also in hermit-water-runs-off) | 8.3 to 15 s, 7 s | [R27-11-Water Splash Into and Out of Tub..flac](https://archive.org/details/Red_Library_Water_2), USC School of Cinematic Arts / Sunset Editorial | `jv_tubsplash` |
+
+## diver-bubbles
+
+The Shell divers (a man behind a shell as large as a door): WARNING OF THE RISE: bubbles in a ring, 0.85 s, thicker and thicker
+
+Heard as: borrowed from other creatures  
+Wanted: single big bubbles that come faster and bigger and run into each other; each rises a little, none may hold a note  
+Failed already, not here again: fs_888071 (every bubble rises through the same octave: it sings), jv_straws (a line at 516 Hz, 18 dB), jv_bubblelarge (258 Hz), fs_422656 (in a mug), fs_882270 (every bubble rises through an octave), fs_539823 (each rises by itself and sings)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-bubbles-in-water-thirteen-bursts.wav` | FIRST CHOICE: thirteen bursts of bubbles of half a second to two seconds, each dense, 150 Hz to 1.5 kHz, all different: several have just the length of the warning | all of it, 40 s | [Bubbles In Water](https://freesound.org/s/529383/), calebrankin | `fs_529383` |
+| `02-bubbles.wav` | for the thin beginning: quick single bubbles, 300 Hz to 2 kHz, very uneven (also in shell-froth); breaths of the man at 14 to 17 s are left out | 0 to 14 s, 14 s | [Bubbles.aiff](https://freesound.org/s/242853/), lynelliot | `fs_242853` |
+| `03-large-cauldron.wav` | bigger and softer, 200 to 700 Hz: for the end, when it boils (also in town-vats) | 0 to 45 s, 45 s | [WATRBubl-Samsung Galaxy Smartphone, CU_Large Cauldron Bubbling_Nicholas Judy_TDC.flac](https://archive.org/details/Designers-Choice-Collection-Water), Nicholas A. Judy | `jv_cauldron` |
+| `04-heavy-gurgles.wav` | a film library: water gurgles heavily and densely: the last quarter of a second (also in hermit-water-runs-off) | 0.3 to 11 s, 11 s | [R13-57-Heavy Water Gurgles.flac](https://archive.org/details/Red_Library_Water_1), USC School of Cinematic Arts / Sunset Editorial | `jv_gurgles` |
+| `05-big-bubbles-under-water.wav` | a few big soft ones under water, 100 to 700 Hz, just 1.4 s long; it was heard under water, so everything above 2 kHz is missing | 0.5 to 2 s, 1 s | [26.07.26- Underwater Bubble](https://freesound.org/s/865358/), Valerie-Vivegnis | `fs_865358` |
+
+## diver-shell-runs-out
+
+The Shell divers (a man behind a shell as large as a door): water runs out of the big shell
+
+Heard as: borrowed from other creatures  
+Wanted: a gush that thins to strings of drops in a second, with a hollow under it  
+Failed already, not here again: fs_448116 (a bucket: knocks with a tone); more in hermit-water-runs-off
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-body-steps-out-of-a-pool.wav` | FIRST CHOICE: somebody steps out of a pool: water falls off and drips, 2 s | 1.6 to 4 s, 2 s | [water movement body step out of pool splash drips.flac](https://freesound.org/s/637948/), kyles | `fs_637948` |
+| `02-lifted-out-2.wav` | a film library: something is lifted out of a tub, it gushes and the gush climbs and thins for 8 s: its first second and a half (01 and 03 of the same are in hermit-water-runs-off) | 20.8 to 30 s, 9 s | [R27-11-Water Splash Into and Out of Tub..flac](https://archive.org/details/Red_Library_Water_2), USC School of Cinematic Arts / Sunset Editorial | `jv_tubsplash` |
+| `03-gurgling-splashes.wav` | a film library: thicker, gurgling, 200 Hz to 2 kHz: for the hollow | 7 to 10 s, 2 s | [R23-15-Several Water Splashes.flac](https://archive.org/details/Red_Library_Water_1), USC School of Cinematic Arts / Sunset Editorial | `jv_severalsplash` |
+
+## diver-breath
+
+The Shell divers (a man behind a shell as large as a door): one deep breath in through a mask, and under
+
+Heard as: nothing: borrowed bubbles  
+Wanted: one long breath in, close, hollow from the mask; cut off by the water  
+Failed already, not here again: fs_252225 (a held note at 431 Hz), fs_788055 (notes at 350 to 430 Hz), fs_554928 (voice), fs_256519 (430 Hz), fs_615047 (1 kHz)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-masked-breathing.wav` | FIRST CHOICE: breath in and out through a mask, three pairs; the breaths IN are at 0.2 to 2.1, 5.6 to 7.3 and 10.5 to 12 s, 800 Hz to 5 kHz, no line | 0 to 15 s, 15 s | [Masked_Breathing_Loop](https://freesound.org/s/788056/), Mediasaur | `fs_788056` |
+| `02-heavy-breathing-through-a-mask.wav` | rises for a second and stops short: 0 to 1.2, 4.8 to 6.1, 9.6 to 11 s: the stop is right for going under; a place near 844 Hz | all of it, 14 s | [Heavy breathing through mask](https://freesound.org/s/818481/), hotpin7 | `fs_818481` |
+| `03-deep-breath.wav` | one breath in without a mask, even, 1.4 s | 1 to 3 s, 2 s | [deepbreath.wav](https://freesound.org/s/21983/), billipo | `fs_21983` |
+| `04-deep-breaths.wav` | breaths in at 4, 8.6, 12.3 and 17 s; the breaths out between them carry lines: not those | 4 to 18 s, 14 s | [Deep Inhales and Exhales (Compilation)](https://freesound.org/s/471080/), Sheyvan | `fs_471080` |
+
+## diver-rim-grinds
+
+The Shell divers (a man behind a shell as large as a door): WARNING OF THE PUSH: the rim is set on sand or stone and ground forward, 0.7 s
+
+Heard as: borrowed: clubs and blocks  
+Wanted: first a short heavy set-down, then a coarse grind of something hard and thick, not iron  
+Failed already, not here again: fs_880097 (see bone), fs_700537 (notes)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-scrape-on-a-skull.wav` | FIRST CHOICE: something hard is scraped along a skull: 3 s, it grows, 200 Hz to 1 kHz, grainy, really bone; a thin line near 5.9 kHz has to come out | 1.9 to 5 s, 3 s | [Metal scrape on skull LONG](https://freesound.org/s/880107/), kabaalmaker | `fs_880107` |
+| `02-block-on-concrete.wav` | seven pulls of a block, each begins with its knock: that is the set-down and the grind in one; also in rope-hook-drag and king-block-drag, and offered to the Hermit: one owner only | 9.5 to 28 s, 19 s | [Dragging block on concrete.mp3](https://freesound.org/s/370715/), Jadester64 | `fs_370715` |
+| `03-shells-and-stones.wav` | for the sand and grit under the rim | 0 to 45 s, 45 s | [Small-Shells-Stones-Steps-Impacts-Scrapes_04_Mono_96000.wav](https://freesound.org/s/435841/), Sonicquinn | `fs_435841` |
+| `04-seashells-moved.wav` | thinner, for the top | 8 to 13 s, 5 s | [Objects, mis, seashells, handling, movement, dropping, rattling, shifting](https://freesound.org/s/853538/), Oldome | `fs_853538` |
+
+## diver-shell-hit
+
+The Shell divers (a man behind a shell as large as a door): steel on thick shell, dull
+
+Heard as: borrowed from other creatures  
+Wanted: a dull short blow, something thick and wet stops it; the steel does not ring  
+Failed already, not here again: fs_128103 (a stage), fs_276600; more in crab-shell-hit and hermit-claw-strikes
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-on-leather-wood-and-metal.wav` | FIRST CHOICE: a film library: seven single hard blows on something thick, full, over in two tenths (also in mjolnir-hide); one at 11.5 s has a voice in it | 2.2 to 17 s, 15 s | [R27-05-Foley Hits - Leather Wood Metal.flac](https://archive.org/details/Red_Library_Foley_Props_4), USC School of Cinematic Arts / Sunset Editorial | `jv_leather4` |
+| `02-axe-thuds.wav` | a film library: an axe into wood, duller and lower | all of it, 12 s | [R15-11-Axe Thuds.flac](https://archive.org/details/Red_Library_Tools), USC School of Cinematic Arts / Sunset Editorial | `jv_axethuds` |
+| `03-dull-knocks.wav` | twelve dull knocks, one like the other (also in rope-shove-again) | all of it, 7 s | [knock pillow-Kissen](https://freesound.org/s/703290/), Mingual | `fs_703290` |
+| `04-sea-shell-struck.wav` | for the shell on top (first choice of thief-shell-hit) | 6 to 20 s, 14 s | [SeaShell_03.wav](https://freesound.org/s/152776/), agoniasboy | `fs_152776` |
+
+## diver-shell-breaks
+
+The Shell divers (a man behind a shell as large as a door): a shell as large as a door breaks in three
+
+Heard as: borrowed from other creatures  
+Wanted: a thick dull crack, then three heavy pieces part; no glass, no crockery  
+Failed already, not here again: fs_614367 (too small), jv_panedull (glass); more in crab-shell-breaks and hermit-splits, fs_186363, fs_810043, fs_378290, fs_583310, fs_148036 (crockery and tiles: they ring from 1.5 to 9 kHz)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-clay-pot-drops-and-breaks.wav` | FIRST CHOICE: the same as thief-shell-cracks 01, slower and lower for the big one: thick clay breaks, four times, heavy pieces part | all of it, 11 s | [Clay Pottery Drop ’n’ Break](https://freesound.org/s/399080/), Kinoton | `fs_399080` |
+| `02-pottery-falls-and-breaks.wav` | a film library: two big pots break, heavy pieces part from each other and lie; slow them down and they are a shell as large as a door | 9.7 to 14 s, 5 s | [CERMCrsh_Pottery fall and breaks; several takes_CS_USC.flac](https://archive.org/details/SSE_Library_CERAMICS), USC School of Cinematic Arts / Sunset Editorial | `jv_pottery` |
+| `03-concrete-breaks.wav` | two thick dry cracks with little after them (also in hermit-splits): the crack under it | 3 to 7 s, 4 s | [Concrete Breaks Several Denoised](https://freesound.org/s/843339/), loganzsound | `fs_843339` |
+| `04-thick-wood-cracks.wav` | one hard crack of thick wood (also in hermit-splits) | 0.2 to 1 s, 1 s | [R04-32-Wood Sticks Break.flac](https://archive.org/details/Red_Library_Foley_Props_4), USC School of Cinematic Arts / Sunset Editorial | `jv_stickbreak` |
+| `05-pottery-3.wav` | a longer one with more pieces; weak notes near 1.2 and 3 kHz | 7 to 9 s, 2 s | [CERMCrsh_Pottery fall and breaks; several takes_CS_USC.flac](https://archive.org/details/SSE_Library_CERAMICS), USC School of Cinematic Arts / Sunset Editorial | `jv_pottery` |
+
+## diver-pieces-fall
+
+The Shell divers (a man behind a shell as large as a door): one piece of the shell falls: on sand, on stone, in water
+
+Heard as: borrowed from other creatures  
+Wanted: sand: a flat dull thump. Stone: a hard clap that rocks and lies. Water: a flat slap and it sinks  
+Failed already, not here again: fs_883789 (sticks that ring near 1.6 kHz)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-bones-on-a-floor.wav` | FIRST CHOICE FOR STONE: bones clap on a hard floor and rock until they lie, six times (also in bone) | 3.4 to 14 s, 11 s | [Bones Clacking Angainst Floor](https://freesound.org/s/702293/), baal125_3 | `fs_702293` |
+| `02-brick-on-soil.wav` | FIRST CHOICE FOR SAND: a brick on soil, twice (also in ape-stone) | all of it, 4 s | [Brick on soil.wav](https://freesound.org/s/325268/), deleted_user_2104797 | `fs_325268` |
+| `03-rock-into-water.wav` | FIRST CHOICE FOR WATER: a rock falls in (also in hermit-stone-into-water) | all of it, 3 s | [Rock Splash](https://freesound.org/s/583348/), Fission9 | `fs_583348` |
+| `04-sea-shell-put-down.wav` | real shell, short, for the edge | 6 to 20 s, 14 s | [SeaShell_03.wav](https://freesound.org/s/152776/), agoniasboy | `fs_152776` |
+
+## diver-blade-air
+
+The Shell divers (a man behind a shell as large as a door): the short blade of shell is swung
+
+Heard as: borrowed: knives  
+Wanted: short, light, a dry hiss; no whistle  
+Failed already, not here again: every sword whoosh that whistles; the board recordings are the twin blades' and are not here
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-short-stick.wav` | FIRST CHOICE: a short stick, five quick ones of a tenth of a second, 500 Hz to 5 kHz, light, no whistle (also in twin-thrust) | 2.3 to 5 s, 2 s | [Swooshes, swish, small, variations, bamboo, stick, woosh, swing, weapon](https://freesound.org/s/855285/), Oldome | `fs_855285` |
+| `02-fishing-rod.wav` | three hard short ones, drier and higher (also in twin-thrust) | 2.4 to 6 s, 4 s | [Fishing Rod Swish Swoosh.wav](https://freesound.org/s/371313/), Mrthenoronha | `fs_371313` |
+| `03-thirteen-short-ones.wav` | thirteen, rounder and lower, each another (also in twin-thrust) | all of it, 14 s | [Short Whoosh, 13x](https://freesound.org/s/427979/), Kinoton | `fs_427979` |
+
+## diver-shell-into-man
+
+The Shell divers (a man behind a shell as large as a door): the shell runs into a man
+
+Heard as: borrowed from other creatures  
+Wanted: broad, hard in front and soft behind: a door that is pushed into somebody  
+Failed already, not here again: fs_276600, fs_626405 (a club)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-against-a-wall.wav` | FIRST CHOICE: a man throws himself against a wall, six times, broad and low (first choice of hauler-shoulder: the same blow from the other side) | all of it, 15 s | [Against the Wall.wav](https://freesound.org/s/573691/), MWsfx | `fs_573691` |
+| `02-twelve-dull-blows.wav` | twelve, shorter and harder | all of it, 16 s | [Punches/hits](https://freesound.org/s/853588/), Wigglesworth | `fs_853588` |
+| `03-on-leather-wood-and-metal.wav` | harder in front (first choice of diver-shell-hit) | 2.2 to 17 s, 15 s | [R27-05-Foley Hits - Leather Wood Metal.flac](https://archive.org/details/Red_Library_Foley_Props_4), USC School of Cinematic Arts / Sunset Editorial | `jv_leather4` |
+
+## diver-wades
+
+The Shell divers (a man behind a shell as large as a door): one man wades to the waist, slow and quick
+
+Heard as: borrowed from other creatures  
+Wanted: a big soft push of water, one a step, no splash on top; the quick one breaks  
+Failed already, not here again: fs_627004 (weak, wind), fs_321594 and fs_563555 (the river covers the steps), fs_777609 (the sea), fs_861369 (single slaps, a room)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-heavy-movement-in-water.wav` | FIRST CHOICE FOR SLOW: six single pushes through water, 0.5 to 1 s each, soft at the front; 3.6 and 5 s are the heaves of diver-surfaces: the other four here | all of it, 10 s | [moving around in water- woosh, splash](https://freesound.org/s/390006/), morganveilleux | `fs_390006` |
+| `02-wading-through-a-river.wav` | FIRST CHOICE FOR QUICK: real wading in a small river, some forty steps, each a soft push with a body from 250 Hz up; a road far behind, under 120 Hz | 2 to 57 s, 55 s | [WATRMvmt_Outdoor, Small River, Wading Through water, Distant Traffic Hum, Recording 1, Tascam DR-05X, Mono, 48Khs, 24 bit_JW Audio](https://freesound.org/s/803665/), JW_Audio | `fs_803665` |
+| `03-wading-in-shallow-water.wav` | real wading, closer and cleaner, only to the shin: 500 Hz and lower are missing | all of it, 26 s | [Wading in Shallow Water.wav](https://freesound.org/s/342932/), ryansitz | `fs_342932` |
+| `04-steps-in-water.wav` | steps in shallow water, some sixty, lively | 0 to 52 s, 52 s | [Footsteps in the water](https://bigsoundbank.com/shoes-in-the-water-s0690.html), Joseph Sardin | `bsb_0690` |
+| `05-gurgling-splashes.wav` | a film library: thick, gurgling: deep water round a body | all of it, 10 s | [R23-15-Several Water Splashes.flac](https://archive.org/details/Red_Library_Water_1), USC School of Cinematic Arts / Sunset Editorial | `jv_severalsplash` |
+
+## diver-body-falls
+
+The Shell divers (a man behind a shell as large as a door): the wet man falls on sand, and in water
+
+Heard as: borrowed from other creatures  
+Wanted: a soft heavy fall with wetness in it; in water a broad flat slap  
+Failed already, not here again: fs_729566 (a wooden floor, bright), fs_266346 (a hard floor)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-heavy-falls.wav` | FIRST CHOICE FOR THE SAND: four heavy soft falls, 60 to 500 Hz, no floor to be heard | all of it, 9 s | [Body - Fall, heavy dangerous](https://freesound.org/s/734629/), Vrymaa | `fs_734629` |
+| `02-falls-and-staggers.wav` | a body falls on earth, three knocks (the whole has getting up in it) | 0 to 2 s, 2 s | [BODY FALL - STAGGER - GET UP](https://freesound.org/s/504627/), leonelmail | `fs_504627` |
+| `03-into-the-water.wav` | FIRST CHOICE FOR THE WATER: a film library: a body goes into water, big, 3 s | all of it, 3 s | [WATRSplsh_Water Splash, Big, Dive Into Water, Person or Animal_Nicholas Judy_TDC.flac](https://archive.org/details/Designers-Choice-Collection-Water), Nicholas A. Judy | `jv_divein` |
+| `04-into-a-tub.wav` | a film library: shorter and nearer | 31.4 to 35 s, 4 s | [R27-11-Water Splash Into and Out of Tub..flac](https://archive.org/details/Red_Library_Water_2), USC School of Cinematic Arts / Sunset Editorial | `jv_tubsplash` |
+| `05-wet-towel-falls.wav` | a wet towel, twelve times: the wetness on top of 01 (also in town-wet-cloth) | all of it, 20 s | [Wet Towel Floor Impact Punch Drop Bag Cloth](https://freesound.org/s/74488/), qubodup | `fs_74488` |
+
+## diver-wet-feet
+
+The Shell divers (a man behind a shell as large as a door): wet bare feet on sand and on stone
+
+Heard as: borrowed from other creatures  
+Wanted: a soft slap that sticks for a moment; nothing of a shoe  
+Failed already, not here again: fs_498691, fs_712858 (nothing but hiss), fs_403600 (a hollow floor), fs_461251 (too far, a room), fs_583756 (hiss)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-bare-feet-on-tiles.wav` | FIRST CHOICE: 32 steps, clean, skin on stone (also in hauler-steps, rope-steps) | 0 to 26 s, 26 s | [Barefoot walking on tiles](https://freesound.org/s/614628/), johnnydekk | `fs_614628` |
+| `02-wet-feet-in-a-shower.wav` | FIRST CHOICE FOR THE WETNESS: really wet bare feet on a wet hard floor, 22 quick slaps; a small room answers at 190 and 668 Hz: short pieces | 5.5 to 15 s, 10 s | [Fast Wet Footsteps in Small Shower Cabin.wav](https://freesound.org/s/51148/), RutgerMuller | `fs_51148` |
+| `03-wet-footsteps.wav` | twelve wet quick steps, heavy, low, each like the next: for the run | all of it, 5 s | [WetFootsteps.wav](https://freesound.org/s/326543/), sqeeeek | `fs_326543` |
+| `04-bare-feet.wav` | twelve clean bare steps, 6 s (also in ape-palms) | all of it, 6 s | [Bare feet padding.wav](https://freesound.org/s/245937/), sophiehall3535 | `fs_245937` |
+| `05-running-barefoot.wav` | some fifty quick ones, for the run | 0 to 25 s, 25 s | [Running barefoot, Foley](https://freesound.org/s/850273/), Wigglesworth | `fs_850273` |
+| `06-wet-cloth-slaps.wav` | wet cloth slapped quickly, one slap like the other: only the wetness, under a step | all of it, 17 s | [Wet Cloth Hits Slapping Fish Flopping Rhythmic 3](https://freesound.org/s/846431/), ChristopherJngs | `fs_846431` |
+
+## hermit-drag-again
+
+The Hermit: his stone head of thirty tons over stone and sand
+
+Heard as: a cut of the Quarry King's slab  
+Wanted: thirty tons: low, slow, in jerks, grit crushed under it; clearly another sound than the King's slab  
+Failed already, not here again: hermit-drag 01 (it is now the King's: fs_738784), fs_424169 (notes), fs_578489 (a line at 280 Hz), fs_798753, fs_508403, fs_576087 (lines at 1.4 to 3.3 kHz), fs_799521 (a place at 860 Hz), fs_558216 (mixed from others, nothing but 188 Hz), fs_846434 (notes at 1, 1.5 and 2.4 kHz)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-heavy-stone-over-concrete.wav` | FIRST CHOICE: a heavy stone is pushed over concrete eight times, two and a half seconds each, deep and full, most of it between 60 and 150 Hz; a place at 310 Hz has to come down (15 dB lower than the rest is enough); its author let each push swell and fade | all of it, 28 s | [Stone heavy - Scraping concrete](https://freesound.org/s/802691/), Vrymaa | `fs_802691` |
+| `02-stone-door.wav` | one long slow grind of five and a half seconds, 80 to 300 Hz, grit over it, never stops: for the long way; weak lines near 650 and 850 Hz | all of it, 6 s | [DOORSton_Stone Door Opening, Secret Passage Entry](https://freesound.org/s/833925/), harrisonlace | `fs_833925` |
+| `03-boulders-slow.wav` | to lie under 01 or 02: a film library: boulders down a mountain, played at a slow speed: one long low rolling grind, 100 to 600 Hz, uneven, no single stone: the weight of thirty tons (also in king-slab, as something far away) | 11 to 30 s, 19 s | [NATDAval_Boulders crashing down mountain [two speeds]_CS_USC.flac](https://archive.org/details/SSE_Library_NATURAL_DISASTER), USC School of Cinematic Arts / Sunset Editorial | `jv_boulders1` |
+| `04-boulder-pushed.wav` | one boulder is pushed, 2.7 s, grain by grain, 150 Hz to 1 kHz; it was called far too large for the Rope men (also in king-block-drag) | all of it, 3 s | [Boulder Push](https://freesound.org/s/513236/), IDLauncher | `fs_513236` |
+| `05-large-object-on-the-ground.wav` | still free: hermit-drag 02, a large thing in jerks over the ground | 0.5 to 28 s, 28 s | [R10-52-Large Object Dragged on Ground.flac](https://archive.org/details/Red_Library_Foley_Props_1), USC School of Cinematic Arts / Sunset Editorial | `jv_bigdrag` |
+| `06-brick-the-heaviest-two.wav` | the two lowest pulls of a brick over concrete, at 51 to 53 and 56 to 58 s (also in king-block-drag) | 50.5 to 58 s, 8 s | [dekk_fractanimal_dragging_brick_concrete.wav](https://freesound.org/s/581338/), johnnydekk | `fs_581338` |
+| `07-over-gritty-concrete.wav` | grit crushed under a weight: to lie over 01, for sand | 1.5 to 5 s, 4 s | [Repositioning a Body on Gritty Concrete](https://freesound.org/s/535762/), PostProdDog | `fs_535762` |
+
+## foreman-chain-third
+
+The Foreman: the loaded chain between him and the sledge, as long as it drags (fourth search)
+
+Heard as: borrowed: a club dragged; his own cuts are held  
+Wanted: heavy links hauled over rough stone under load: friction and work at the ground, not a chain that is poured out  
+Failed already, not here again: all nine of foreman-chain and foreman-chain-again, judged or held; fs_199282 (lines at 1.5, 2.8 and 4.4 kHz), fs_611673 (body, but hardly a pull), fs_452574, fs_452575, fs_867041 (everything above 10 kHz), fs_486285 (the same file as jv_chaindrag), fs_155859 (a hall of chains), fs_669695 (a winch), fs_561756 (half a second), fs_583199 (small, all above 10 kHz), fs_368263 (rings at 4 kHz), fs_273351 (a tow truck: its engine at 151 Hz over everything), fs_477129 and fs_347837 (motor, wind)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-chain-pulled-nine-times.wav` | A POOR FIRST CHOICE: the nearest that is free: one chain pulled nine times, two seconds each, every pull ends in its weight coming down; body from 100 Hz to 1 kHz, but a strong hiss above 13 kHz has to come off, and it is pulled by hand, without a load (so far only offered for the breaking chain) | 0 to 23 s, 23 s | [chains dragging and dropping.m4a](https://freesound.org/s/663921/), smjosephrn | `fs_663921` |
+| `02-heavy-chain-moved.wav` | a heavy chain by its name: it is moved at 3 to 4.7 and 12.5 to 15.5 s, low, and laid down at 7.8, 9.3 and 11.1 s; it was put aside in the second search because some links ring (5 dB at 603 Hz: weak); it clips now and then | 2.5 to 16 s, 14 s | [heavy_chain_211112-152243.WAV](https://freesound.org/s/611673/), genel | `fs_611673` |
+| `03-weight-over-gritty-concrete.wav` | no chain: a weight over gritty concrete: the load on the ground, to lie under moving links | 1.5 to 5 s, 4 s | [Repositioning a Body on Gritty Concrete](https://freesound.org/s/535762/), PostProdDog | `fs_535762` |
+
+## ape-grunt
+
+The Bough apes: a contact grunt of a grown ape, or a hoarse breath out
+
+Heard as: four baboon calls  
+Wanted: one grown primate by itself, close: a contact grunt or a short hoarse breath out; no alarm, no answering  
+Failed already, not here again: NO PRIMATE WAS FOUND. fs_65879 (bonobos scream all through it), fs_338030 (the apes of Gibraltar: only birds to be heard), fs_59834, fs_59827 (made by a machine), fs_400084, fs_400085, fs_417823, fs_400083, fs_67355 (people and gibbons), fs_332944 (a voice), fs_205891, fs_178188 (a toy or a person), fs_232748, fs_632110 (howler monkeys, already turned down), jv_baboons (ape-cough and ape-hoot: judged). On Wikimedia Commons there are orang-utan calls from a scientific paper, but under CC BY 4.0, which asks for a credit: not fetched
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-cow-three-short-breaths.wav` | NOT A PRIMATE. FIRST CHOICE OF THE STAND-INS: three short hoarse breaths of a cow, a fifth of a second each, 200 Hz to 3 kHz, no note: by length and roughness the nearest to a grunt; a hum at 281 Hz has to come out | 0.4 to 3 s, 2 s | [Cow - Breath Multiple 2 - 96kHz.wav](https://freesound.org/s/233144/), JarredGibb | `fs_233144` |
+| `02-porcupine-puffs.wav` | NOT A PRIMATE: a film library: a porcupine puffs, hoarse, hard at the front, three times (4.7, 12 and 14.3 s); long and bright: only its first quarter of a second | 4.4 to 16 s, 12 s | [ANMLWild_Porcupine puffing grunting & rattling quills_CS_USC.flac](https://archive.org/details/SSE_Library_ANIMALS), USC School of Cinematic Arts / Sunset Editorial | `jv_porcupine` |
+| `03-man-two-hard-breaths.wav` | A MAN: two short hard breaths out without voice, at 6.4 and 8.3 s; the others in this recording have voice in them | 6 to 9 s, 3 s | [DyingBreaths_Male](https://freesound.org/s/718904/), BaggoNotes | `fs_718904` |
+| `04-man-one-hard-breath.wav` | A MAN: the lowest of them | 14.8 to 16 s, 1 s | [DyingBreaths_Male](https://freesound.org/s/718904/), BaggoNotes | `fs_718904` |
+| `05-man-six-breaths-out.wav` | A MAN: six heavy breaths, hard at the front, much body (also in hauler-breath) | all of it, 14 s | [Heavy Breathing - TBDL.wav](https://freesound.org/s/620932/), Teebee_Deael | `fs_620932` |
+| `06-man-five-breaths-out.wav` | A MAN: five, very close, darker (also in hauler-breath) | all of it, 11 s | [Exhaling very close and intense](https://freesound.org/s/434830/), florianreichelt | `fs_434830` |
+
+## west-creek-wade
+
+Out of the West Gate, the City Road through the salt marsh: his steps through the shallow creek that runs over the road, ankle deep (metres 92 to 101)
+
+Heard as: nothing yet  
+Wanted: one step at a time: the boot goes in, water closes over it and runs off as it comes out; shallow, never a splash of something that falls in  
+Failed already, not here again: fs_321594 and fs_553159 (the river and the sea cover the steps), fs_563555 (a place near 352 Hz all the time), fs_627004 (wind in the microphone)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-wading-in-shallow-water.wav` | FIRST CHOICE: one person wades, some twenty steps, 300 Hz to 10 kHz, quiet between them (also in diver-wades: one owner only) | 0 to 17 s, 17 s | [Wading in Shallow Water.wav](https://freesound.org/s/342932/), ryansitz | `fs_342932` |
+| `02-splashing-footsteps.wav` | twelve steps in shallow water, closer and lower, with the weight of the foot in them | 0.6 to 9 s, 8 s | [Splashing Footsteps Shallow Water](https://freesound.org/s/861369/), ChristopherJngs | `fs_861369` |
+| `03-footsteps-water.wav` | eleven single steps on a wet floor with a film of water, thin and bright: for the edge of the creek | 0 to 9 s, 9 s | [Footsteps Water 01](https://freesound.org/s/265582/), aglinder | `fs_265582` |
+| `04-to-the-shore.wav` | a walk through shallow water, soft; low noise under 200 Hz has to come off | 0 to 22 s, 22 s | [Walking in shallow water to shore.m4a](https://freesound.org/s/612964/), sandralaughs | `fs_612964` |
+
+## west-turf-steps
+
+Out of the West Gate, the City Road through the salt marsh: his steps on soaked turf and peat beside the road
+
+Heard as: nothing yet  
+Wanted: short wet grass over soft ground: weight, then water pressed out of it; no mud that sucks, no dry rustle  
+Failed already, not here again: fs_559820 (the coat and the noise of the place are louder than the boot)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-wet-grass.wav` | FIRST CHOICE: about 27 single steps on wet grass, one a second, nothing between them; the weight is in front | 0 to 26 s, 26 s | [Footsteps on Wet Grass](https://freesound.org/s/880335/), Guy_Personface | `fs_880335` |
+| `02-marshy-ground.wav` | 28 steps on marshy ground, soft, hardly any front; quiet recording | all of it, 21 s | [footsteps marshy ground_2](https://freesound.org/s/807161/), Threes1 | `fs_807161` |
+| `03-wet-field.wav` | a quick even walk over a wet field, brighter, water in every step | 0 to 26 s, 26 s | [steps on wet field.wav](https://freesound.org/s/670305/), bruno.auzet | `fs_670305` |
+| `04-very-wet-grass.wav` | extremely wet grass, rustling and bright; a thin line near 1.1 kHz has to come out | 1 to 13 s, 12 s | [Isolated footstep sounds on extremely wet grass // Walking on wet grass w/ extremely wet rustling sounds](https://freesound.org/s/854489/), serøutōnin--deprivəd | `fs_854489` |
+| `05-long-grass-wet-ground.wav` | boots through long grass on wet ground: for where the reeds stand | 5 to 35 s, 30 s | [Walking through long grass and brush on wet ground wearing boots male](https://freesound.org/s/760861/), Whats_The_Frequency_Kennett | `fs_760861` |
+
+## west-trickle
+
+Out of the West Gate, the City Road through the salt marsh: a slow trickle, where a pool runs over into the creek, close by only
+
+Heard as: nothing yet  
+Wanted: thin, slow, single threads of water, nearly nothing; not a brook. At no place may it hold a note  
+Failed already, not here again: fs_179361 (lines at 280 Hz and 2 kHz), fs_179364 (hum at 100 Hz); fs_637977 is steadier and stronger than wanted. Brooks: green-stream, town-gutter
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-water-trickle.wav` | FIRST CHOICE: a trickle, 600 Hz to 2 kHz, gurgles one by one, quiet under it; the end is wind | 0 to 25 s, 25 s | [Water Trickle](https://freesound.org/s/363120/), TheWoodlandNomad | `fs_363120` |
+| `02-trickling-stream.wav` | fuller and a little lower, 48 s, alive, no line: the longest clean one | all of it, 48 s | [Trickling Stream](https://freesound.org/s/733226/), hargissssound | `fs_733226` |
+| `03-stream-droplets.wav` | very close, single drops in it up to 10 kHz | 0 to 11 s, 11 s | [Close-Up Stream Droplets – Flowing Water Details](https://freesound.org/s/846435/), NikoletB | `fs_846435` |
+| `04-small-splashes.wav` | six seconds that thin out into single drops: for a pool that only now and then gives some | all of it, 6 s | [water trickle small splash roomy bgsound.flac](https://freesound.org/s/454337/), kyles | `fs_454337` |
+| `05-badlands-trickle.wav` | a trickle in dry land, wide and thin | 1 to 22 s, 22 s | [Badlands, water trickling, stream, close, ALBERTA, 100315.mp3](https://freesound.org/s/575454/), TRP | `fs_575454` |
+
+## west-reeds-wind
+
+Out of the West Gate, the City Road through the salt marsh: the stands of reeds in the pools, wind from the coast
+
+Heard as: nothing yet  
+Wanted: dry blades on each other, high and fine, in slow waves; no leaves, no sea  
+Failed already, not here again: fs_411845 (an engine passes), fs_411847, fs_613960 and fs_795323 (rumble, hardly any reed); fs_844604 is in green-ferns
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-reed-in-the-wind.wav` | FIRST CHOICE: reed close by, slow waves between 1.5 and 10 kHz; short knocks of the wind under 400 Hz have to come off | 9 to 45 s, 36 s | [Juist-Hear-the-Gras, Sound of Reed in Wind](https://freesound.org/s/250815/), the_very_Real_Horst | `fs_250815` |
+| `02-roseaux.wav` | 57 s, fuller, every gust to be told from the next | 3 to 60 s, 57 s | [Roseaux.wav](https://freesound.org/s/559483/), nicotep | `fs_559483` |
+| `03-light-breeze.wav` | a light breeze in reeds and dry grass, quiet and thin | 0 to 26 s, 26 s | [A light breeze, the rustle of reeds. The rustle of dry grass](https://freesound.org/s/843069/), ReflektWave | `fs_843069` |
+| `04-wind-in-reed.wav` | stronger wind, the reed behind it | 8 to 35 s, 27 s | [Wind in reed](https://freesound.org/s/777598/), YannSauvin | `fs_777598` |
+
+## west-ark-timbers
+
+Out of the West Gate, the City Road through the salt marsh: the Ark: ribs and trestles of a great ship on its stocks, old wood at the bow, new at the stern
+
+Heard as: nothing yet  
+Wanted: thick timber that takes up a load and gives a little: one low slow creak, then long silence. Dry, on land: no water, no rocking, and no note  
+Failed already, not here again: jv_shipcreak and jv_boatdock (sliding notes), jv_shipcreak2 (a line at 603 Hz), fs_31574 (the same creak every three seconds, it rocks)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-ship-creaks.wav` | FIRST CHOICE: a film library: four or five separate strains of heavy timber, 60 Hz to 5 kHz, grain and no note | 18 to 44 s, 26 s | [G27-11-Ship Creaks.wav](https://freesound.org/s/438357/), craigsmith | `fs_438357` |
+| `02-next-to-the-mast.wav` | below deck beside the mast: many small cracks and ticks of thick wood, 200 Hz to 10 kHz; a line near 164 Hz has to come off | 7.5 to 40 s, 32 s | [Lovis ship sailboat below deck wood creaks next to mast bottom close intense cool +water sloshing.flac](https://freesound.org/s/450255/), kyles | `fs_450255` |
+| `03-large-wooden-ship.wav` | a large wooden ship, low and broad, every strain 3 s; it rocks: only single ones of it, far apart | 2 to 48 s, 46 s | [LargeWoodenShip.mp3](https://freesound.org/s/195193/), PimFeijen | `fs_195193` |
+| `04-tide-mill.wav` | an old tide mill of wood at work: drier and smaller; its low knocking under 120 Hz has to come off | all of it, 38 s | [200912_01 Woodbridge Tidemill. (edited).WAV](https://freesound.org/s/535013/), phonoflora | `fs_535013` |
+
+## west-ark-cloth
+
+Out of the West Gate, the City Road through the salt marsh: strips of sailcloth on the old ribs, they stream inland
+
+Heard as: nothing yet  
+Wanted: heavy narrow canvas in a steady wind: it pulls, shakes at the end and lies down again; each another length  
+Failed already, not here again: fs_763521 and fs_254130 (music, a harbour)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-flag.wav` | FIRST CHOICE: a heavy flag, in gusts with rests between, dark, hardly anything above 2 kHz | 6 to 22 s, 16 s | [flag.wav](https://freesound.org/s/448975/), GeorgeHopkins | `fs_448975` |
+| `02-flapping-fabric.wav` | closer, single slaps, lighter | 0 to 12 s, 12 s | [RAH_Flapping_Fabric_3.flac](https://freesound.org/s/57280/), _earthbound_ | `fs_57280` |
+| `03-sail-with-wind.wav` | a real sail, far softer; insects near 5 kHz have to come off | 66 to 91 s, 25 s | [Sailboat sail flapping with insect summer ambience](https://freesound.org/s/554439/), maryhelena.clark | `fs_554439` |
+| `04-flag-in-the-wind.wav` | a flag in gusts, close, even (also in twin-air) | 20 to 62 s, 42 s | [Flag in the wind  #1](https://bigsoundbank.com/flag-in-the-wind-1-s1632.html), Joseph Sardin | `bsb_1632` |
+
+## west-boat-knocks
+
+Out of the West Gate, the City Road through the salt marsh: the boat that waits in its pool: water under its planks, a knock on the stone now and then
+
+Heard as: nothing yet  
+Wanted: still water that moves a little under wood, and one dull wooden knock a minute  
+Failed already, not here again: jv_boathull 10.5 to 15.7 (a horn)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-water-against-a-wooden-boat.wav` | FIRST CHOICE FOR THE WATER: a film library: small lapping on planks, single | 15.9 to 24 s, 8 s | [R23-36-Water Against Wooden Boat.flac](https://archive.org/details/Red_Library_Water_2), USC School of Cinematic Arts / Sunset Editorial | `jv_boathull` |
+| `02-boat-knocks.wav` | FIRST CHOICE FOR THE KNOCK: the same boat: four dull knocks of wood at 7.5, 8.5, 9 and 10.2 s | 6.8 to 10 s, 4 s | [R23-36-Water Against Wooden Boat.flac](https://archive.org/details/Red_Library_Water_2), USC School of Cinematic Arts / Sunset Editorial | `jv_boathull` |
+| `03-small-boat-lapping.wav` | a small boat, denser; rumble under 150 Hz (also in wet-water) | 0 to 40 s, 40 s | [Venise_small_Boat_Lapping_water](https://freesound.org/s/843246/), nicotep | `fs_843246` |
+| `04-boat-at-a-dock.wav` | a film library: five knocks at a dock, harder; what follows them slides in notes and is left out | 1.8 to 4 s, 2 s | [BOATMisc-CREAKS_Boat creaking; moving against dock_CS_USC.flac](https://archive.org/details/SSE_Library_BOATS), USC School of Cinematic Arts / Sunset Editorial | `jv_boatdock` |
+
+## south-dry-mud-steps
+
+Out of the South Gate, the Caravan Road: his steps on cracked mud, plates of it that lie loose where water stood
+
+Heard as: nothing yet  
+Wanted: the plate breaks dry and thin under the weight, small crumbs slide; firm earth under it. Not gravel, not shards  
+Failed already, not here again: fs_813374 (a line at 280 Hz), fs_529692 (wind), jv_dirtuneven (noise of the place). No recording names cracked mud; gold-chalk-steps 01 is the nearest relative and the East road's
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-dirt-with-grit-2.wav` | FIRST CHOICE: fourteen single steps on dirt with grit, short front, crumbs after it, 200 Hz to 15 kHz, silence between | all of it, 9 s | [Footsteps_Gravel+Dirt_2](https://freesound.org/s/571954/), Joao_Janz | `fs_571954` |
+| `02-dirt-with-grit-1.wav` | the same ground, twenty steps, slower roll, more crumbs | all of it, 13 s | [Footsteps_Gravel+Dirt_1](https://freesound.org/s/571955/), Joao_Janz | `fs_571955` |
+| `03-dirt-with-grit-4.wav` | the same, quicker, harder fronts: the run | all of it, 9 s | [Footsteps_Gravel+Dirt_4](https://freesound.org/s/571952/), Joao_Janz | `fs_571952` |
+| `04-crunchy-thuds.wav` | five very heavy ones, dull, with a dry top: for the weight | all of it, 3 s | [Heavy Footsteps | Crunchy Thuds](https://freesound.org/s/854190/), GammaGool | `fs_854190` |
+| `05-crunch-on-dirt.wav` | a forest floor: small sharp breaks on top: only for the plate that breaks | all of it, 19 s | [foley, forest footsteps, crunch, dirt](https://freesound.org/s/869611/), camdenavenue | `fs_869611` |
+
+## south-clay-steps
+
+Out of the South Gate, the Caravan Road: his steps on the wet clay stair and the benches of the pits
+
+Heard as: nothing yet  
+Wanted: dense, smooth, cohesive: the weight sinks a finger deep, a short suction as the boot comes free, sometimes it slips a hand's breadth. No water, no clap  
+Failed already, not here again: fs_692537 (noise), fs_888367 (by hand, wet all the time). The mud that passed as a direction is green-mud-steps-2; its first choice stays the ferns'
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-through-mud-then-slipping.wav` | FIRST CHOICE: eight dull steps on soft ground, then at 8 to 10.5 s the boot slips: the one recording that has the slipping | 0.5 to 14 s, 14 s | [Hiking on Soft Ground 1 - Through Mud Then Slipping](https://freesound.org/s/349082/), Yoyodaman234 | `fs_349082` |
+| `02-slowly-over-mud.wav` | five slow steps, one every 2.7 s, a long press and a release; small birds above 3 kHz have to come off | 49 to 62 s, 13 s | [Slowly walking over mud](https://freesound.org/s/413841/), felix.blume | `fs_413841` |
+| `03-mud-squelch.wav` | by hand: thirteen single suctions, small and sticky: only for the boot that comes free | 0 to 11 s, 11 s | [MudSquelch.wav](https://freesound.org/s/207142/), ahill86 | `fs_207142` |
+| `04-walking-in-wet-mud.wav` | a walk in wet mud, thinner and quicker; people far behind | 16 to 55 s, 39 s | [Rosentreterbecken_WalkingInMud_WetWalking](https://freesound.org/s/854300/), SMKoski02 | `fs_854300` |
+| `05-rubber-boots-deep.wav` | deep and slow, each step in and out (also in green-mud-steps) | 2 to 13 s, 11 s | [rubber boots in mud.wav](https://freesound.org/s/670850/), bruno.auzet | `fs_670850` |
+
+## south-pit-drip
+
+Out of the South Gate, the Caravan Road: one drop falls into the water at the bottom of the clay pit
+
+Heard as: nothing yet  
+Wanted: one dull round drop every few seconds into still water between walls of clay: close, no echo of a cave, no two alike  
+Failed already, not here again: fs_419741 (echo that sings at 495 Hz), fs_139748 (the same drop every 0.4 s); more in cave-drops-2 and crane-drips
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-water-drip.wav` | FIRST CHOICE: fifteen single drops, 2 to 4 s apart, low and full, quiet between; a hum near 305 Hz has to come off | all of it, 42 s | [sfx_waterdrip.wav](https://freesound.org/s/530730/), FairSonicStudio | `fs_530730` |
+| `02-water-drops.wav` | close and brighter, one every 1.4 s; each has a little near 500 Hz (also in cave-drops-2) | all of it, 20 s | [Water drops  #1](https://bigsoundbank.com/drops-of-water-1-s1384.html), Joseph Sardin | `bsb_1384` |
+| `03-drips-into-water.wav` | lively, each another; a line at 352 Hz (also in crane-drips) | all of it, 33 s | [AAD WATER DRIPPING INTO WATER](https://freesound.org/s/815419/), AwenAudio | `fs_815419` |
+| `04-giant-cave-drips.wav` | very low, but with the echo of a cave: only if the pit is to be deep | 0 to 40 s, 40 s | [Drips, Giant Cave Drips, Slow](https://freesound.org/s/870748/), CHallSmith | `fs_870748` |
+
+## south-dye-drips
+
+Out of the South Gate, the Caravan Road: cloth over its pole in the dye bath, and what it lets fall
+
+Heard as: nothing yet  
+Wanted: heavy wet cloth: single drops that come slower and slower, now and then a handful; once it is moved  
+Failed already, not here again: fs_528477 (wind, the drops are hardly there); town-vats and town-wet-cloth are the town's
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-drips-on-cloth.wav` | FIRST CHOICE: single drops on wet cloth, and three times a small gush that thins out, at 12, 27 and 36 s; nothing else in it | all of it, 40 s | [WATER_Drips-On-Carpet-Bathmat_Bathroom_Clean_Stereo_01](https://freesound.org/s/783810/), roisin.gleeson | `fs_783810` |
+| `02-wet-cloth.wav` | wet cloth is handled, wrung and laid down | 0 to 34 s, 34 s | [wet cloth.wav](https://freesound.org/s/391125/), Alexbuk | `fs_391125` |
+| `03-cloth-wrung.wav` | a cloth wrung, single splashes; a phone, noise under 500 Hz (also in town-creel-drip) | 3.5 to 20 s, 16 s | [WATRDrip-Samsung Galaxy Smartphone, MCU_Cloth, Wet, Wring Out_Nicholas Judy_TDC.flac](https://archive.org/details/Designers-Choice-Collection-Water), Nicholas A. Judy | `jv_wringcloth` |
+
+## south-well-drains
+
+Out of the South Gate, the Caravan Road: the baths drain to the middle: a thread of water falls into the black well
+
+Heard as: nothing yet  
+Wanted: a thin thread from several sides into something deep and dark, heard only at its kerb; it stops and comes again  
+Failed already, not here again: fs_381419 (a line at 305 Hz), fs_637977 (too even)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-dripping-in-a-well.wav` | FIRST CHOICE: a real well, dense dripping from all sides, no line (also in crane-drips, where it is the last choice) | 2 to 36 s, 34 s | [WATER DRIPPING IN WELL LR.WAV](https://freesound.org/s/535849/), shamanth.nag | `fs_535849` |
+| `02-down-a-drain.wav` | water goes down a drain in spurts and stops between them; lines at 800 and 1,270 Hz have to come out | 18 to 60 s, 42 s | [water-down-drain.aif](https://freesound.org/s/125309/), alienistcog | `fs_125309` |
+| `03-trickle-on-a-hard-floor.wav` | thin and high (also in town-gutter) | 0 to 9 s, 9 s | [water trickle run onto floor from ice melt leaky faucet tap gutter drain.wav](https://freesound.org/s/452664/), kyles | `fs_452664` |
+
+## south-cloth-lines
+
+Out of the South Gate, the Caravan Road: dyed cloth on lines, high, and the lashes laid out on the earth, whose free ends lift
+
+Heard as: nothing yet  
+Wanted: wide, heavy, slow: one fold goes through the whole cloth; on the earth only a low dry slide and a flap  
+Failed already, not here again: town-wet-cloth is the town's: 01 18.36-19.34, 02 17.46-18.19, 04 0.76-2.45 are used
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-clothesline-gently.wav` | FIRST CHOICE: cloth on a line in light wind, slow, rests between; the brother of town-wet-cloth 01 | all of it, 34 s | [Cloth Flapping On A Clothesline Gently](https://freesound.org/s/330639/), leonelmail | `fs_330639` |
+| `02-heavy-cloth-flutters.wav` | a film library: heavy cloth in steady wind, full, 100 Hz to 2 kHz: for a gust | 0.5 to 28 s, 28 s | [R27-32-Heavy Cloth Fluttering or Torch.flac](https://archive.org/details/Red_Library_Foley_Props_5), USC School of Cinematic Arts / Sunset Editorial | `jv_clothflutter` |
+| `03-heavy-cloth-shaken.wav` | a film library: heavy cloth, single strokes and long ones (other seconds than in town-wet-cloth); something like a voice at 25 to 27 s must not get into a cut | 13 to 43 s, 30 s | [R26-10-Shaking Heavy Cloth.flac](https://archive.org/details/Red_Library_Foley_Props_3), USC School of Cinematic Arts / Sunset Editorial | `jv_heavycloth` |
+| `04-cloth-moved-by-hand.wav` | dry cloth moved, short and light: for the free end on the ground | 0 to 44 s, 44 s | [Wild Cloth Movement for Foley](https://freesound.org/s/870604/), CHallSmith | `fs_870604` |
+
+## south-kiln-fire
+
+Out of the South Gate, the Caravan Road: the potters' kiln: fire behind brick, heard at its mouth
+
+Heard as: nothing yet  
+Wanted: wood burns deep inside: soft ticks and cracks, a low breath of the draught; not a camp fire  
+Failed already, not here again: fs_624425 (a hum at 141 Hz, 26 dB), jv_furnaceflame and jv_furnace2 (one even roar), fs_386167 (gas); the town's embers are town-embers
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-pottery-kiln.wav` | FIRST CHOICE: a real wood-fired pottery kiln: dry cracks, many sizes, the draught under them very quiet, no line | all of it, 65 s | [Anagama Kiln Pottery Fire](https://freesound.org/s/761354/), nicotep | `fs_761354` |
+| `02-closed-stove.wav` | wood burns in a closed stove: duller, behind iron; 234 Hz has to come out | 2 to 20 s, 18 s | [closed_wood_stove_heating_up_01.flac](https://freesound.org/s/624429/), wwstudioswastaken | `fs_624429` |
+| `03-fire-close.wav` | close, sharper (also in town-embers) | all of it, 36 s | [Fire, Foley](https://bigsoundbank.com/fire-foley-s3322.html), Joseph Sardin | `bsb_3322` |
+
+## south-wheel-strips
+
+Out of the South Gate, the Caravan Road: the wheel to which every caravan ties a strip of its colour
+
+Heard as: nothing yet  
+Wanted: many small narrow strips, each by itself, quick and light, they rest when the wind rests  
+Failed already, not here again: nothing
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-flag-rustle.wav` | FIRST CHOICE: seven seconds of small cloth, close, quick, 200 Hz to 3 kHz | all of it, 7 s | [Flag Rustle 1, Foley, Close, Active](https://freesound.org/s/870601/), CHallSmith | `fs_870601` |
+| `02-flapping-fabric-quiet.wav` | the calmer middle of the recording in west-ark-cloth 02: thin strokes, each alone | 12 to 28 s, 16 s | [RAH_Flapping_Fabric_3.flac](https://freesound.org/s/57280/), _earthbound_ | `fs_57280` |
+
+## south-dust-wind
+
+Out of the South Gate, the Caravan Road: dry wind over red earth, a little dust in it
+
+Heard as: nothing yet  
+Wanted: a broad soft breath that comes and goes, grains along the ground at its end; no whistle, no desert storm  
+Failed already, not here again: fs_133487 (a voice, steps), fs_763521 (music); jv_windgust is in north-stack-wind and has a thin whistle near 3 kHz
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-dunes-1.wav` | FIRST CHOICE: wind over dry sand, the grains to be heard above 2 kHz, even | 1 to 21 s, 20 s | [Desert sand - Dune atmosphere](https://freesound.org/s/825860/), Vrymaa | `fs_825860` |
+| `02-dunes-2.wav` | the same place: four gusts, 13 s apart, each comes and goes; it was cleaned, some of the quiet places sound washed | 66 to 119 s, 53 s | [Desert sand - Dune atmosphere](https://freesound.org/s/825860/), Vrymaa | `fs_825860` |
