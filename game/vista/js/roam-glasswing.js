@@ -36,7 +36,7 @@ export class Flight extends Bed{
  enter(w,prime){Herd.prototype.enter.call(this,w,prime)}
  begin(F,host){Herd.prototype.begin.call(this,F,host);const P=this.place_=F.arena.w?.place;this.perches=P?.perches||[];for(const c of this.L){c.deep=(x,z)=>this.deep_(x,z);c.on((n,d)=>this.hears_(c,n,d))}return this}
  body(i){const c=this.L[i];c.herd=this;c.whole();return c}
- beds(P){let i=0;for(const q of P.live){const b=q.b;b.perch=this.perches[i++];q.winged=true;if(b.perch&&i<=3){q.x=b.perch[0];q.z=b.perch[1];q.sits=true}q.y=q.W.y(q.x,q.z)??q.y;q.high=this.stands(q);q.face=Math.atan2(P.area.x-q.x,P.area.z-q.z)+pn()*.6}}
+ beds(P){let i=0;for(const q of P.live){const b=q.b;b.perch=(P.area.perches||this.perches)[i++];q.winged=true;if(b.perch&&i<=3){q.x=b.perch[0];q.z=b.perch[1];q.sits=true}q.y=q.W.y(q.x,q.z)??q.y;q.high=this.stands(q);q.face=Math.atan2(P.area.x-q.x,P.area.z-q.z)+pn()*.6}}
  meets(q){const b=q.b;b.q=q;b.whole();b.hop=null;b.wait=R();q.sits=false;q.lands=q.takesOff=()=>false;q.winged=true;q.high=N.hangs}
  stands(q){return q.sits?Math.max(.5,q.b.perch[2]):N.hangs}
 
