@@ -22,7 +22,7 @@ The face, masks and seat of the Watcher's house are Agent 188's (assets/world/gr
 ## Open
 - The rows (`js/slow-rows.js`): hung nets 645 to 688, keels 777 to 822, the coming water 839 to 919, the plank way 908 to 1028, eight faces 1606 to 1646. In each row that counts one place is empty.
 - world.json, track `marshway`: [640,2110] to [610,2330] still runs through the drowned face. Inserting [643,2168], [643,2195], [651,2212], [642,2232], [636,2271] follows the planks, but makes the track 7 m longer: every metre after the lake in slow-water.js and slow-west.js would then have to move by 7.
-- Metres 2110 to 2173, from the last milestone to the Yard's floor, are dressed by nobody. They lie inside the outline of piece 5, but its file dresses only the way `yard`; the build sheet has piece 17 go "to the back of the Yard".
-- `packs.js` gives each pack its own `area.perches`; `roam-glasswing.js` (`beds`) still reads the shared list.
+- Metres 2101 to 2172 are the Long Drag (`DRAG` in slow-west.js, `drag` in js/slow-rows.js): the carvers' sledge way to the back of the Yard, and the eighth face beside it. To be sculpted for it, in this order: a rope-worn post, a course of the way (steps, two greased grooves), the face with open eyes on its sledge, a spoil tip that runs down a slope.
+- The coming water is `COMING`: kerb, poles, three floors at y 6.3; bands of linen at y 5.95, on the house's posts too.
 - The Green Mantis: her ground is right as it is, dry (Agent 190). The empty place in the front row, `[601.6, 1985]`, is hers, facing out of the reeds; she is not placed yet.
 - After metre 2110 the track goes on into land nobody has laid out; the thickets end there.
