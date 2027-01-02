@@ -506,6 +506,8 @@ Clips `watch5-ropemen-*`.
 | hooves | the Tusk hog's in mud; not 13, 14, 15 |
 | out | 04, the piglet, the rising screams: never funny |
 
+*Done, held (`barn-hogs`):* `barn-feed` 4, `barn-grunt` 3, `barn-pain` 3, beside the Tusk family; some of its breaths, grunts and squeals give way to them. The second pain lies at 2.20, .3 s before her seconds. The other snort (08) was not needed: the warning stays one. Clips `barn1-*`.
+
 **The meadow.**
 
 | what | take | not |
@@ -517,6 +519,8 @@ Clips `watch5-ropemen-*`.
 | insects | 02, single dry ticks at .55-.86, 2.45-2.75, 7.95-8.24, 10.85-11.16, one now and then, the talk behind them taken out; if that cannot be done, none | a bed of insects; flies |
 | air, very low, fading toward the gate as the falls take over | 04 at 4-13, 20-29; in reserve 01 at 7-16 | 02, 05, 06 |
 | far | 01 at 5-25: a dark distant rush from where the gorge is | the town (05-07): voices, a dog. The falls behind, the quiet field ahead |
+
+*Done, held (`meadow`):* three beds, `meadow_grass`, `meadow_air`, `meadow_far`, and single `meadow_gust` 3, `meadow_touch` 3, `meadow_brush` 3, `meadow_big` 1, `meadow_tick` 4. The ticks could be cleaned: nothing below 4.5 kHz is left; two of them lie .6 and .25 s before her seconds. Clips `meadow1-*`.
 
 **The Bough apes.**
 
@@ -531,6 +535,8 @@ Clips `watch5-ropemen-*`.
 | stone | earth 02 at .25-.67 (reserve 01 at .22-.62); stone 05 at .14-.72, 1.65-2.25, 6.17-6.85; body 06 at .16, 1.41, 2.70, 4.73, .15 to .22 s each; fists into earth 07 at 4.75-5.10, 6.27-6.6, 8.4-8.75, two different ones close together, one quieter | |
 | air | push-off 04 at 0-.48; arms: nothing here (03 woops). Wanted: a heavy sleeve of fur swung fast, dry room, 40 cm from a shielded microphone. The drop needs no long rush: branch, departure, landing | the boards |
 | lands | 07 near .15, 1.80, 3.40, 5.1, 6.8, a weaker hand before the main landing; dirt 03 at .80-1.12; stone 06 at .9-1.24; dead 09 at .18-1.02, less low weight | 01, 02 |
+
+*Done, held (`apes`):* twenty sets, `ape-*` (`ape-own-snd.js`). The arms through the air and the thrown stone stay borrowed. Looked for again: no macaque and no second baboon is to be had under CC0; one vervet monkey is laid out in `ape-hoot-again`. No sleeve of fur either; heavy cloths swung in a dry room in `ape-arm-again`. Clips `apes1-*`.
 
 **The Quarry King.**
 
@@ -547,6 +553,57 @@ Clips `watch5-ropemen-*`.
 | the rope breaks | fraying 04 at 11.03-11.58, 12.9-13.3, 13.47-13.88, 14.0-14.48; tension 03 at 5.55-6.48, 8.55-9.7; the break 05 whole 0-.20 with 06 at 2.7-3.08; silence just before he reacts | 01, 02, 07 |
 | THE ROAR, one only, as the rope breaks | 01 (the gorilla) at .15-1.42 at two thirds of its speed, some 1.9 s, its own breaks kept, the zoo's room trimmed, not drawn out. Stagger, very quiet: 04 at 6.8-7.65 | |
 | fall, in stages, no second roar | 02 at .28-.97, 7.63-8.58; 03 at 5.45-6.1, 9.35-10.05; 01 at .16-1.0; last air 06 at 1.57-2.9; against the guardian 04 at .94-1.56 | |
+
+*Done, held (`quarryking`):* 27 sets, `king-*` (`quarryking-own-snd.js`). Beside her seconds lay: the strikes of 01 (they begin at 2.62, 4.52, 6.64; the second held a line near 500 Hz, let down), the body on tiles (03 at 4.85 and 8.72), the breaths of 04 (.12 s earlier), the third catch (8.08). Both loops stay borrowed. Found for the drag: a big slab of rock dragged about in a park, recorded close: `king-block-drag-again`. Nothing was found for the rope in the air. Clips `king1-*`.
+
+### The listener's fourth round (2027-01-02)
+
+The Rope men a third time, and the Foreman's source folders. All seconds are hers, counted from the start of each WAV and checked by her against the waveform.
+
+**The Rope men:** `ropemen` stays held. The sling that runs faster and faster remains good: its timing is not to be touched. What passed before stays passed.
+
+| clip | take | verdict |
+|---|---|---|
+| `watch5-ropemen-sling-let-go-takes` | 0 (.30-.76, peak .356) | FAIL: an explosive puff full of bass with a hollow falling tail, like a discharge |
+| | 1 (1.40-1.90, peak 1.478) | FAIL, the least objectionable: still a compressed burst with two pulses |
+| | 2 (2.50-2.95, peak 2.540) | FAIL, the sharpest front: a little cannon shot |
+| `watch5-ropemen-hook-dragged-then-home-takes` | drag 0 (.30-1.00) | FAIL: a sharp clack at .329, then a small splash and a wet grinding gulp near .696 |
+| | drag 1 (1.80-2.48) | FAIL, the driest: a promising catch at 1.811, then two little wet movements near 2.226 |
+| | drag 2 (3.30-3.99) | FAIL: a snap at 3.341, then liquid scattering, a hollow swallow near 3.773 |
+| | back 0 (5.70-5.94, peak 5.716), back 1 (7.20-7.45, peak 7.217) | FAIL: a sharp snap, then a small squeaking wet click; nearly the same twice |
+
+The upward whistle is gone; the new fault is the explosive front. In `watch5-ropemen-five-warnings-and-throws` the releases peak at 1.539, 4.358, 7.176, 9.956, 12.758 and each of them overwhelms the turns before it; the impacts are smaller and clearer. In the fights the hook stands out at 13.1-14.6 and 17.7-19.2 s.
+
+- **The release next:** out of one good crossing of `rm-quick`; the movement of air she knows, 2 to 3 dB over the last turn; it lengthens a little and is gone; no front of its own at all. The stone that lands makes the full stop.
+- **The hook next:** the hard catch of drag 1 may stay as an ingredient; all the friction after it is replaced. Wanted: an unpolished iron bar or a large forged hook, its rounded end against a broad stone slab, drawn sideways under load: one sustained irregular rasp of .6 to .9 s, a brief catch, a return of .25 to .4 s; microphone 40 to 60 cm away, the iron damped where it is held, no ring. The small stones were her mistake, she says: in the whole action they are a wet rattle. This needs a new recording.
+
+*Done, held (`ropemen`):* `rm-loose` is one crossing of the quick sling whose going is drawn out to a fifth of a second (time, not pitch), some 2 to 3 dB over the last turn, nothing in front of it. `rm-drag`: the dry catch of before, then a crowbar drawn over concrete, which catches once on its way; `rm-back`: the same iron, a quarter to a third of a second. Found for it, CC0, and laid out for her uncut: `rope-hook-again` (01 the crowbar, 02 a piece of metal scraped over concrete, quietly under it). Clips `watch6-ropemen-*`.
+
+**The Foreman.** The strongest: `foreman-knock` 02 and 04, `foreman-sledge` 02-04 and 08, `foreman-chain` 02 in parts, `foreman-sledge-strikes` 03, 05, 08. Still missing: a loaded chain that goes on (thick towing or anchor chain hauled over coarse concrete, something heavy at its far end, at the ground, 1 to 2 m; friction and links at work, not a chain poured out).
+
+| what | take | not |
+|---|---|---|
+| chain, drags: the low parts of 02, now and then 01, over the sledge's own grind, with gaps, never regular. One bright note to be heard: that contact goes | 02, the best: 23.25-24.24 (end before the bright collision at 24.41), 9.35-10.05, 17.73-18.50, 25.08-25.43; 01 at 5.10-5.97, 13.65-14.52 without the bright clinks; 04 at 14.2-17.3, 21.8-23.4 only as loose ends | 01 where links arrive ringing (6.66, 15.20, 20.51, 28.76); 03 (a hollow box), 04 for the loaded chain (chimes near 9.38, 10.22), 05, 06 |
+| chain, tight and parting. Tight: the first rush of 01, ending in the dull part of 04 at 9.88, one compact clash. Parting: 02's dull 1.060 or 5.269 is the break, a short silence, then two different arrivals out of 04 and a little 03. No long metal explosion | 02, KEEP in parts: 1.02-1.18, 5.22-5.41, a harder front from 3.11-3.23 if needed; 01 at .36-.69, 7.55-7.85, 14.00-14.40, 22.02-22.35, each cut before its bright end; 03 at .05-.57; 04 at 7.15-7.52, 9.78-10.12, 18.55-18.85 | 02 at 2.095, 4.195, 6.346; 01 at 34.35, 40.77 (they ring); the ping of 03 near .85; the squeal before those of 04; 05, 06 |
+| THE KNOCK, his warning. Wood in front from 02 over the body from 04: .280/.164, 5.063/1.410, 29.440/2.700, 32.277/5.954. The contacts lie on one another; some 40 ms of approach; the brighter wood is gone 70 to 100 ms after the contact, the body after 150 to 180; the wood a little under the body. A dense dead blow: no ring, no second knock, no chips | 02, the best: .24-.39, 5.02-5.16, 29.37-29.56, 30.83-31.00, 32.20-32.39, its room cut off at once; 04, KEEP: .164, 1.410, 2.700, 5.954; 01 very quietly, if it needs size: .113, .990, 1.958; 03, a small hard detail only: .488, 9.536, 16.014, 18.814 | 05 (a tick near 8.435 at most) |
+| eight men breathe in: three or four single ones out of 04, each 20 to 65 ms after the last, the group 7 to 10 dB under them, the sharpest hiss let down, soon over into the ropes that take the weight | 04, KEEP: 1.65-2.30, 8.12-8.76, 15.19-15.85, 22.12-22.83; the group: 01 at 1.14-1.87 (alone it is wind in a room), 02 at 1.20-1.88, 03 at 1.15-1.83 without the click after it; 05 at .13-.83; 06 at 12.48-13.18, 17.04-17.72, 24.42-25.05, 39.96-40.65, only those without a whistle of the nose | 07 |
+| ropes: two different contacts of 01, 20 to 30 ms apart, one quieter, the strands right behind | 01, KEEP: .507, 2.068, 3.224; 03 at 5.95-6.13 (first choice), 9.29-9.54, 17.27-17.53; 02, short catches without the hum: 2.06-2.51, 13.20-13.72, 15.35-15.90, 31.65-32.30 | 04; the talking at the start of 03 |
+| the sledge moves: mostly 02 to 04 in many irregular overlaps, 01 quietly under them; it catches and lets go unevenly; starts and stops are kept apart from what goes on | 02, KEEP: 18.43-19.40, 23.49-24.26, 24.47-25.23, 30.35-31.14, stops near 25.76-26.16, 34.80-35.16; 03, KEEP: 5.42-6.86, 14.12-15.65, 16.193 perhaps a stop; 04, in parts: .66-2.48, 5.04-5.93; 06 at 21.67-22.37, 24.12-24.78, 32.13-32.74; 08, KEEP: 8.60-9.25, and for the sledge that swings round 11.76-12.59, 15.30-16.18; 01, only low: 12.20-15.90, 21.90-26.00, 32.50-36.80 | the wet rising note of 04 after 6 s; 01 at 28-30; 05 (at most 8.25-8.65 as chips), 07 |
+| the staff through the air (the board stays with the twin blades) | on trial: `foreman-sledge` 08 at 5.44-5.95, 6.89-7.52, 16.76-17.51, only its broad middle, .3 to .45 s, the scraping edge out; it turns hollow when it comes again and again. Better: a thick round hardwood pole swung past a shielded microphone, low air, no whistle | |
+| the sledge on rock. Straight: 03 with a little 01 in front, then 05, then small movements of 08. Sideways: more of 04 and of the last boulders. Wood and stone both to be heard in one event | 03, KEEP, the body: 3.85-4.24, 7.24-7.66, 8.50-8.91, 11.00-11.36; 05, KEEP: 13.02-14.04, 17.22-18.42, 22.80-23.70, 26.00-26.90; 08, KEEP: .26-1.74, 9.95-11.35, 20.05-21.70, 28.43-30.15; 01, the first 40 to 70 ms, low: 4.521, 12.330, 16.052, 25.000; 04 at 8.43-8.82, 14.48-14.77 | 02, 06, 07 |
+| cloak and shells; the shells very restrained, no rustling bed | 02, KEEP: 1.55-1.96, 3.23-3.95, 5.19-5.91, 7.95-8.44; 03, KEEP: .12-.78 (from .45 on for his fall); 04, KEEP, the cloak opens wide: .70-1.96; 05 at 11.70-12.50, 14.85-15.55; 06, KEEP in parts: .12-.42, 2.20-2.55, 3.28-3.59, 6.53-6.90 | 01, RESERVED |
+| the staff's foot in the chips: the hardest of 01 over the weight of 02, crumbs after. Never for the bare knock | 01, KEEP: 10.199, 12.031, 13.832, 17.546; 02, KEEP: 2.12-2.38 (in reserve the fronts at .157, 3.879), the rebound cut, the ring let down; 03 at .31-.72; 04 at .40-.86, 2.31-2.77; 05 at .20-.66, 1.39-1.86; 06 at 1.011, 1.509, 2.108, 2.710, 3.326, 3.894 | |
+| eight men walk: ONE foot of 01 for all of them, one or two quieter bare ones a little behind it; fewer as men fall; never the march's own beat | 01, the best: 2.813, 3.420, 4.415, 5.532, 6.614, 8.818, 9.927, 11.034, from 40 ms before to 170-220 after, less shoe and hiss; 04 at .94-1.56, 2.44-3.06, chips, when they stop or slip | 02, 03 |
+
+She wants to hear it in its place: clips of the fight, as for the Watch.
+
+*Done, held (`foreman`):* 27 sets, `fm-*` (`foreman-own-snd.js`, cut by `green/foreman.py`). Clips `foreman1-*`: each set alone, and five scenes. What was decided on the way:
+
+- **The knock.** In takes 0, 2 and 3 the log touches twice, about 40 to 75 ms apart; her seconds name the second contact, and that one lies on the body's. The .04 s before it are a quiet sound of their own (`fm-near`), begun ahead, so the blow itself stays on its frame.
+- **The chain** is cut at 1.7 kHz and every line that stood out is let down; single pieces with gaps. A longer pull was found and is laid out uncut: `foreman-chain-again` 01.
+- **The staff in the air** is a real wooden staff swung, slowed (`foreman-pole-again` 01), since she asked for a pole and one was to be had. Her trial with `foreman-sledge` 08 stands beside it in the clip `foreman1-staff-in-the-air-three-of-a-pole-then-three-of-sledge-08`.
+- **When the chain breaks** the fragments of the collision step back 14 dB, or the silence after the crack would not be heard.
+- **The eight** on foot, one by one, have the Haulers' passed sounds (`hl-*`). His fall is a Hauler's body slowed, on the gravel of `foreman-foot` 03, with the leaves of `foreman-air-and-leaves` 03. The blade in him stays borrowed.
 
 ### The first field outside the Shore Gate
 
@@ -980,6 +1037,21 @@ After that:
 
 - (Done, fourth batch.) The Tyrant's old pain, effort, breath and death sound like compressed air and explosions beside the new throat (pain worst; the death "collapsing ground"). From the same throat recordings: short involuntary grunts, strained inhalations, failing breaths.
 - Her next three: (1) blade penetration and withdrawal, sword, dagger and Thorn-iron into flesh, hide and armour (done, fifth batch); (2) window glass, oak and straw impacts, different per weapon (done, sixth batch; the torch to be heard again); (3) the hero's roll and equipment: no recurring bright jingle, ground contact by place, heavy cloth, leather, restrained hardware (done, seventh batch).
+
+## Waiting for her ears (2027-01-02)
+
+Clips in the media folder. A set goes into the game when its name is taken out of `HELD` in `js/unheard.js`; the apes and the Quarry King need one import line each as well (at the head of their `*-own-snd.js`).
+
+| clips | part | `HELD` name |
+|---|---|---|
+| `barn1-*` 2 | (C) the Barn hogs' own feeding, grunts, pain; among the Tusk family | `barn-hogs` |
+| `meadow1-*` 4 | (C) the field outside the Shore Gate: swells, stirs, ticks, tall grass, the beds | `meadow` |
+| `apes1-*` 10 | (D) the Bough apes | `apes` |
+| `king1-*` 14 | (E) the Quarry King | `quarryking` |
+| `watch6-ropemen-*` 6 | (F) the sling's release and the iron hook, fourth time | `ropemen` |
+| `foreman1-*` 17 | (G) the Foreman | `foreman` |
+
+`watch5-ropemen-*` and older are replaced. Uncut folders under `sources/` for her: `king-block-drag-again`, `ape-hoot-again`, `ape-arm-again`, `rope-hook-again`, `foreman-pole-again`, `foreman-chain-again`.
 
 ## Waiting for the listener's choice of a source (2 January 2027, second half)
 
