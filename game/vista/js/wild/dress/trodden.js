@@ -42,5 +42,5 @@ export const trod=(POOLS,round,/* pools whose muddy side is laid by hand (black_
  const D=DRINK.map(([n,s,w,k,o=0])=>{const m=side(POOLS[n])+o;return[n,m-s/2,m+s/2,w,k]});
  return{D,box:[-2336,736,-1752,1000],to:5,paths,cat:CAT.map(L=>({L:fine(L),half:.11})),
   /* how the herd spreads out before a pool: bare earth, then mud, the deepest at the water */apron:D.map(d=>laid.has(d[0])?[d[0],(d[1]+d[2])/2-.03,(d[1]+d[2])/2+.03,d[3]*.62,d[4]]:d).map(([n,a,b,w,k])=>({L:arc(POOLS[n],w*.55,a-.04,b+.04),half:w*.72,bare:.62})),mud:D.filter(d=>!laid.has(d[0])).flatMap(([n,a,b,w,k])=>[{L:arc(POOLS[n],w*.30,a,b),half:w*.42,churn:k*.72},{L:arc(POOLS[n],.15,a+.03,b-.03),half:w*.24,churn:k}]),
-  lairs:LAIRS.map(([x,z,a,b,f,k])=>({out:blob(x,z,a+1.1,b+.9,f),in:blob(x,z,a*.72,b*.70,f),k})),tall:TALL.map(([x,z,a,b,f])=>blob(x,z,a*1.28+.4,b*1.22+.5,f)),
+  lairs:LAIRS.map(([x,z,a,b,f,k])=>({out:blob(x,z,a+1.1,b+.9,f),in:blob(x,z,a*.72,b*.70,f),k})),/* k: how high, 255 is .7 m; round the cat's stone it may hide no cat: under half a metre */tall:TALL.map(([x,z,a,b,f])=>Object.assign(blob(x,z,a*1.28+.4,b*1.22+.5,f),{k:Math.hypot(x+2250,z-870)<26?140:255})),
   /* round the water and the lying ground all is bitten down */short:[...POOLS.map(q=>round(q,q[2]>4.5?4.2:2.4,30)),blob(-2119,889,12,9,.4),blob(-2249,870,5.4,5,.3)]}};

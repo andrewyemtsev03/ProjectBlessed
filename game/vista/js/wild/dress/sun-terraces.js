@@ -18,12 +18,14 @@ const along=s=>{let i=1;while(i<LONG.length-1&&AT[i]<s)i++;const a=LONG[i-1],b=L
 const strip=(a,b,c,d,n=14)=>[...Array.from({length:n+1},(_,i)=>L(a+(b-a)*i/n,c)),...Array.from({length:n+1},(_,i)=>L(b-(b-a)*i/n,d))];
 const RINGS=[[-478,2032],[-530,2088],[-590,2122],[-634,2158],[-655,2200],[-700,2228],[-760,2238],[-832,2226],[-862,2190],[-858,2142],[-806,2098],[-740,2080],[-680,2056],[-620,2026],[-560,1996],[-510,1968],[-484,1990]];
 /* two lamps of the Watch before the door, lit by day as well: gpu/wild/main.js */const LAMP=[-1,1].map(s=>DP(s*6.6,-5.4));export const LAMPS={at:DP(0,-5),lamps:LAMP.map(([x,z])=>[x+.18,COURT+1.25,z-.18,9,9])};
+/* broad treads off the track, for a pack each: x, z, how high */const TREADS=[[-597,2106,124.1],[-705,2160,145.1],[-753,2127,146.5]];
 export default{id:'terraces',way:'yard',long:826,sheet:['terraces'],
  terraces:[{ring:RINGS,soft:12,step:1.4,from:.9,side:.95,way:[.4,3.2],
-  calm:[[DOOR[0]+6,DOOR[1]-6,8,9]],raw:[{y:135.3,ring:strip(1.5,54,4,-3)}],
+  calm:[[DOOR[0]+6,DOOR[1]-6,8,9],...TREADS.map(([x,z])=>[x,z,11.5,7])],raw:[{y:135.3,ring:strip(1.5,54,4,-3)}],
   /* pale dust and chips trodden in, where he cuts, and the swept floor before the door */dust:[{ring:strip(1.5,52,.7,4.6),soft:1.6},{ring:[DP(-5.9,-2.6),DP(5.9,-2.6),DP(5.9,-13.4),DP(-5.9,-13.4)],soft:.5,swept:.55}],
   mounds:[{at:TOMB,ring:RING,steps:[[S1,COURT+7.5,3],[15,COURT+10.1,2.2],[8.5,COURT+12.7,2]]},{at:[-808,2190],ring:.1,steps:[[24,148.2,1.6],[28.5,145,1.6],[33,141.6,1.6],[37.5,138,1.6],[42,134,1.6]]}]}],
- level:[{at:[DOOR[0]+6,DOOR[1]-6],r:8,y:COURT,soft:9}],
+ level:[{at:[DOOR[0]+6,DOOR[1]-6],r:8,y:COURT,soft:9},...TREADS.map(([x,z,y])=>({at:[x,z],r:11.5,y,soft:8}))],
+ /* three broad treads, each the height of a step: killing ground off the track (packs.js, OPEN) */open:[['tread_low',-597,2106,11,'Haulers',8],['tread_middle',-705,2160,11,'Rope men',8],['tread_high',-753,2127,11,'Haulers',10]],
  packs:{terrace_mason:{at:L(7.6,1.9),yaw:-.96}},
  ground:[/* nothing but turf, and no leaf on it */{kind:'clipped',ring:RINGS}],
  grass:[/* clipped short, and flowers in it that are lower still */{ring:RINGS,thick:.95,high:.16,dry:.14,flowers:.04,soft:6},{ring:strip(3,50,-.2,5.6),thick:.05,high:.1,soft:1.2},{ring:[DP(-6.5,-3),DP(6.5,-3),DP(6.5,-13),DP(-6.5,-13)],thick:0,high:.1,soft:.8}],
