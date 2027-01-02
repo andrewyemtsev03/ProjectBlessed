@@ -176,3 +176,40 @@ Its models and shaders are made before the first picture (`early()`), its height
 3. **What was worked out beforehand stays useful.** `baked/<place>.bin` has the shorter lists of triangles and the light copy: to be given to `shadow` and `copy` of the patch, or let `place.mjs` bake it like the test place.
 4. **Its light** is a row of numbers like `light` in the test place, over a band of 12 to 40 m.
 5. Its own shaders (the shore's river, jungle roof and plants) are not in this page; they come in with the place, within its bounds.
+
+## The ground under the ground
+
+The dungeons lie beneath the country, and the country has one height at each place. So he has a LEVEL: up, or down in one stretch. `js/wild/under.js` has the rules and the two lists (doors, stretches), `gpu/wild/under.js` what is drawn and lit. There is no loading screen, no cut of the camera and no fade: the level changes in one picture, as he crosses a line on the floor under a rock that hides him from the eye. The same happens on his way back up.
+
+**To see it:** `world.html?at=-1628.2,1320.6&under=1`. Walk round the near side of the grey rock and in under it. The one door so far is at the Last Step of the Drowned Steps; behind it lies the Black Breath's first stretch, the Swallow, in plain grey (`js/deep/swallow.js`), down to -18.6 m. The door says `open:false`: without `?under=1` no file of all this is loaded and nothing is different.
+
+What happens, in this order:
+
+1. The place the door belongs to stands (`needs`) and he is nearer than 230 m: the rock comes. Nearer than 90 m: the stretch comes, its shaders, its copy for the light and its own points of indirect light. Until all that is ready the door is shut to him, like rock.
+2. He crosses the line: the country's meshes, plants, sea and creatures are taken out of the picture and the stretch is set in; sun and sky go out; height, water, what stops him and the sound of his boots are the stretch's. What was worked out on the other ground is forgotten.
+3. He crosses it back: all of it the other way. Falling, waking and being set somewhere else bring him up too.
+
+### To dress a stretch
+
+A module in `js/deep/` with `make({land,door})`, one line for it in `STRETCHES`. What it gives is written at the head of `js/wild/under.js`. `js/deep/swallow.js` is the example; `js/deep/pipe.js` makes a winding way out of the points of `stretches.json` and answers height and edge along it.
+
+- Everything hangs in `root`, in the numbers of the page (`land.here(x,z)` of the plan), in the game's own surfaces. Put pieces of your own in there, the grey ones go.
+- Floor and door have the same height for `back` metres before the line and `on` metres behind it, and level.
+- At most 20 lamps, and all lamps of a page together at most 32: the town, the torch and the belt have 23 of them. The stretch's own throw no shadow; the torch does. Everything else is as dark as `light(p)` says.
+- The floor has to answer with a number a metre beyond the edge too.
+- What closes the view over him does not belong there: nothing is cut away and nothing is see-through, so a ceiling between him and the eye hides him. Build the far side and the floor, as the grey trial does.
+
+**Not there yet:** a second door out of the same stretch, or one stretch behind another; creatures, chests and packs below (those of the country stay up there and wait); the sea and its foam below (`water` stops him and sounds, but nobody draws it); sounds of its own; a stretch that reaches under another one.
+
+### To open another door
+
+One entry in `DOORS`, and the rock. The rule: **at the moment he crosses, he is wholly covered by something that really stands there.** `V.under.covered` says how much of his outline was covered as he last crossed, 1 is all of it. What else is in the picture does change in that one picture, from beach to cave: the rock is what the eye holds on to, so it stands in both (`both`).
+
+What the rock has to be, when the eye looks down at 50 degrees:
+
+- It stands on the eye's side of the line (at the Steps that is north-west, lower on the screen), and he walks in from the side, left or right on the screen.
+- A point h over the floor and d metres behind a wall is covered by a wall h + 1.19 d high. So it has to lean over him: a straight wall would be far too high.
+- At the Last Step: 6.6 m long from south-west to north-east, its foot 1.3 m from the line's middle and 1.8 m thick, 4.3 m high, its lip 4.0 to 4.3 m up and .15 to .45 m to the eye's side of the line's middle. Under it a level floor 2.1 m wide, from 2.4 m before the line to 2.2 m behind it. Open to the north-east, closed at its south-west end.
+- He needs to be hidden about a metre before the line and a metre behind it.
+
+The mouth of the Last Step as it stands hides nothing: it is a sheer pipe with the sea in it, its crest at most half a metre over the sand. `js/deep/mouth.js` is a grey stand-in beside it that has the measures above. When the real rock is there, `rock` points at it, `open` becomes true, and the stand-in goes.

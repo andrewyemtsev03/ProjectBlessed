@@ -12,8 +12,8 @@ All three parts stand, metres 440 to 2110 of the Marshway.
 | 1573 - 1597 | the west arm's ford | `slow-west.js` |
 | 1610 - 2110 | the climb into the jungle, milestones rising | `slow-west.js` |
 
-Paints: `gpu/slow-paint.js`. Views: `harvest`, `watcher`, `boats`, `lid` in `js/wild/eye.js`. The reeds are Agent 188's (`assets/world/green/reeds.js`).
+The face, masks and seat of the Watcher's house are Agent 188's (assets/world/green, kit.json group 17). Paints: `gpu/slow-paint.js`. Views: `harvest`, `watcher`, `brow` (on its deck), `boats`, `lid` in `js/wild/eye.js`. The reeds are Agent 188's (`assets/world/green/reeds.js`).
 
 ## Open
-- The Green Mantis asks for .05 to .35 m of water and reeds 3.5 to 4 m close behind and beside her. The harvest is dry and its standing reed begins 17 m up the picture from its middle. Either the round is flooded a hand deep and the reed brought close, or she takes it dry.
+- The Green Mantis: her ground is right as it is, dry (Agent 190). The empty place in the front row, `[601.6, 1985]`, is hers, facing out of the reeds; she is not placed yet.
 - After metre 2110 the track goes on into land nobody has laid out; the thickets end there.
