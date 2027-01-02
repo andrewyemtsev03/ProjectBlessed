@@ -218,6 +218,9 @@ Step by step, with what is made already and what is still stand-in: `design/worl
 - **Creatures and chests** are the sheet's: packs by their name there (`NAMES` in `gpu/wild/under-life.js`), the rules those of the open country. The bodies are shared with the packs above. Who is after him stops before the level floor under the rock, on both grounds; comes he back within 6 seconds it is still after him, later it has gone home. What his fight cannot do down there is done by no second set of rules: a creature that works above works below, if the floor is wide enough for it.
 - **Sound.** The country's surf, wind, birds and town are silent down there. `js/wild/under-snd.js` has `VOICES`, empty, for the sound engineer; how a voice looks is said at its head.
 
+- **Water that runs, and the wave of the Breath.** `runs` in what a stretch gives, drawn and heard (`at.runs`). The wave comes by itself in the stretches named in `WAVE` (`net.js`): `js/deep/breath.js` has its rules, `gpu/wild/under-breath.js` its picture, `at.breath` is its hook for a voice. What it asks of a builder: `UNDER-HANDOVER.md`.
+- **The country round a door, from below:** `js/deep/opening.js`, and `node tools/vista/deep/over.mjs` for where it may lie. A rock may also give `runs`, `lamps`, `rays`, `sea` (`gpu/wild/under-shore.js`) and `leaves` (`gpu/wild/under-leaves.js`).
+
 **Not there yet:** the Drowned Carver and the Plated One (nobody has made them); the two stairs up to the island, whose doors want the Lost Shore in this page first (one line each in `DOORS`, nodes of `cove_mouth` and `cave_mouth`); a stretch that reaches under another one.
 
 ### To open another door
