@@ -103,7 +103,7 @@ In the game since a774090, every sound borrowed (`js/hauler-snd.js`). Recordings
 
 In the game since a72a8b0, every sound borrowed (`js/ropeman-snd.js`). Recordings to choose from lie in seven folders (the listener has picked from them; [SOUND-SOURCES.md](SOUND-SOURCES.md)). `roam-ropeman.js` tells every moment already; what is cut goes into a file of its own beside `ropeman-snd.js`, held, with the same names.
 
-**Cut, heard once, redone in part, held (2027-01-02):** `snd/fight/shore/rm-*`, by `tools/vista/sound/green/watch.py` from the listener's picks ([SOUND-REVIEW.md](SOUND-REVIEW.md)). `js/ropeman-own-snd.js`, loaded by `roam-ropeman.js`, answers the same words; while `ropemen` stands in `HELD` it is the borrowed voice. `&unheard=1` plays them.
+**Cut, heard three times, the release and the hook made a fourth time, held (2027-01-02):** `snd/fight/shore/rm-*`, by `tools/vista/sound/green/watch.py` from the listener's picks ([SOUND-REVIEW.md](SOUND-REVIEW.md)). `js/ropeman-own-snd.js`, loaded by `roam-ropeman.js`, answers the same words; while `ropemen` stands in `HELD` it is the borrowed voice. `&unheard=1` plays them.
 
 - One crossing for each turn told, `rm-slow` below two turns a second and `rm-quick` above.
 - The cord jumps tight .25 s after `throws`, when the hook has flown (`NUMBERS.hook.flies`; if that changes, `FLIES` in the sound file goes with it). Has the hook caught him before, that jerk is the only one.
@@ -166,6 +166,8 @@ What nobody has found: a cough of an ape close by and alone; palms on real earth
 `js/ape-snd.js` has one set for earth and stone alike, and one for hurt bark and cough; the cuts will want a name for each.
 
 ## The Foreman
+
+**Cut, held, not heard yet (2027-01-02):** `snd/fight/shore/fm-*`, by `tools/vista/sound/green/foreman.py` from the listener's picks ([SOUND-REVIEW.md](SOUND-REVIEW.md): fourth round). `js/foreman-own-snd.js` answers the same words; `fight-foreman.js` has to import it in the place of `foreman-snd.js`, and while `foreman` stands in `HELD` it is the borrowed voice. Its numbers, how often a piece of grinding, a link, a step comes, stand in `drags()`, `chain()` and `foot()`. The knock's approach is begun ahead by the times of `foreman-clips.js` (`wake` .52, `run_wind` .22): if those change, `s:wake` and `s:wind` go with them. The table below is the plan it was cut from.
 
 He is in the project since 8556df3 (card in `design/world/first-green/creatures.md`), every sound borrowed, and nothing at all fits his chain. The wanted names and numbers stand beside each line in `js/foreman-snd.js`. Recordings to choose from lie in ten folders (2027-01-02, nobody has heard them; [SOUND-SOURCES.md](SOUND-SOURCES.md)). He has no voice; nothing of his rings.
 

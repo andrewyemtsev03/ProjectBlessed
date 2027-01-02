@@ -58,8 +58,10 @@ Cut and layered by `tools/vista/sound/green/`. All are Creative Commons Zero 1.0
 | ropemen | [01-14 Footsteps, Tile, Male Barefoot, Scuffs.wav](https://freesound.org/s/197404/) | SpliceSound | rope-steps 01 |
 | ropemen | [Bodyfall_wood surface.wav](https://freesound.org/s/235702/) | speedygonzo | rope-man-falls 01 |
 | ropemen | [Running in place Dirt Tennis Shoes.wav](https://freesound.org/s/319224/) | worthahep88 | rope-soft-again 01 |
+| ropemen | [Metal Scraping on Concrete](https://freesound.org/s/383794/) | deleted_user_7146007 | rope-hook-again 02 |
 | ropemen | [soft impact.wav](https://freesound.org/s/427973/) | lipalearning | rope-shove-again 02 |
 | ropemen | [Small-Shells-Stones-Steps-Impacts-Scrapes_04_Mono_96000.wav](https://freesound.org/s/435841/) | Sonicquinn | rope-drag-again 05 |
+| ropemen | [crowbar metal drag on concrete scrape and handling.wav](https://freesound.org/s/452587/) | kyles | rope-hook-again 01 |
 | ropemen | [50.Roce_cuerda_01.wav](https://freesound.org/s/468267/) | Amadeho | rope-cord-tight 03 |
 | ropemen | [cable fall.WAV](https://freesound.org/s/556503/) | cupido-1 | rope-man-falls 03 |
 | ropemen | [Foley_Rocks_Stones_Impacts_Mono.wav](https://freesound.org/s/567701/) | Nox_Sound | rope-stone-hit 01 |
@@ -149,3 +151,45 @@ Cut and layered by `tools/vista/sound/green/`. All are Creative Commons Zero 1.0
 | meadow | [Meadow prairie atmosphere with insect, subtle gust of wind, grass, cicada, distant bird in Agua Fría falls in Amazon rainforest](https://freesound.org/s/672330/) | felix.blume | meadow-air 04 |
 | meadow | [Distant Waterfall](https://freesound.org/s/740274/) | Skannemusic | meadow-far 01 |
 | meadow | [Tall Grass Brushing Together in the Wind with Small Waterfall master](https://freesound.org/s/818505/) | BenHarmSound | meadow-grass 02 |
+| foreman | [leafdigging.wav](https://freesound.org/s/106129/) | j1987 | foreman-air-and-leaves 02 |
+| foreman | [leafpilehit.wav](https://freesound.org/s/106130/) | j1987 | foreman-air-and-leaves 03 |
+| foreman | [ROPE_GOES_TIGHT.WAV](https://freesound.org/s/137711/) | dansotak | foreman-ropes 03 |
+| foreman | [Steel chain soft drop](https://freesound.org/s/167913/) | ani_music | foreman-chain-breaks 03 |
+| foreman | [FallingDown.wav](https://freesound.org/s/172413/) | cinevid | hauler-fall 05 |
+| foreman | [Gravel Impacts and Falls.wav](https://freesound.org/s/179341/) | lolamadeus | foreman-foot 04 |
+| foreman | [Quick Chain Drops](https://freesound.org/s/191511/) | Hitrison | foreman-chain-breaks 01 |
+| foreman | [Chain Drag Floor.flac](https://freesound.org/s/191513/) | Hitrison | foreman-chain 01, foreman-chain 02 |
+| foreman | [Bodyfall_tile floor.wav](https://freesound.org/s/235701/) | speedygonzo | hauler-fall 01 |
+| foreman | [Stone dropping to ground_northern87](https://freesound.org/s/369981/) | northern87 | foreman-knock 03 |
+| foreman | [RockFall1b.wav](https://freesound.org/s/381645/) | AlanCat | foreman-sledge-strikes 08 |
+| foreman | [Swing Stick.WAV](https://freesound.org/s/403000/) | crawfordjohnb@bellsouth.net | foreman-pole-again 01 |
+| foreman | [29 Tirar Hojas.wav](https://freesound.org/s/443633/) | checholio | foreman-air-and-leaves 04 |
+| foreman | [concrete cinder block drop on gravel.wav](https://freesound.org/s/452579/) | kyles | foreman-foot 02 |
+| foreman | [heavy-metal-chain-dragging-handling.wav](https://freesound.org/s/455078/) | audioninja001 | foreman-chain 04 |
+| foreman | [Wood-break-stress.wav](https://freesound.org/s/467014/) | audioninja001 | foreman-sledge-strikes 05 |
+| foreman | [slow deep breath and sharp intake of breath (breathing).wav](https://freesound.org/s/511256/) | Tac_333 | foreman-men-breathe 04 |
+| foreman | [thump_thud_slam_fist_heavy.wav](https://freesound.org/s/529396/) | bouncyballblue | foreman-knock 01 |
+| foreman | [Rope under tension.WAV](https://freesound.org/s/547862/) | gear_clinkz | foreman-ropes 02 |
+| foreman | [Gravel Stone Dirt Debris Falling Small 1 13](https://freesound.org/s/569746/) | Sheyvan | foreman-foot 05 |
+| foreman | [big log on dirt throwing.wav](https://freesound.org/s/584891/) | KrystianPawlowski | foreman-sledge-strikes 03 |
+| foreman | [Cushion Impacts.wav](https://freesound.org/s/593948/) | mincedbeats | foreman-knock 04 |
+| foreman | [Rope - leash - medium - stretched - tighten - whoosh.wav](https://freesound.org/s/624485/) | ValentinPetiteau | foreman-ropes 01 |
+| foreman | [chains dragging and dropping.m4a](https://freesound.org/s/663921/) | smjosephrn | foreman-chain-breaks 04 |
+| foreman | [Heavy steps on gravel.wav](https://freesound.org/s/679108/) | IlMotografo | foreman-foot 06 |
+| foreman | [Metal Drop](https://freesound.org/s/679994/) | imnotdubMass | foreman-chain-breaks 02 |
+| foreman | [Hard Impact on Gravel](https://freesound.org/s/683787/) | Elements-Library | foreman-foot 01 |
+| foreman | [Vahine skirt - grass skirt Polynesian](https://freesound.org/s/735402/) | Vrymaa | foreman-air-and-leaves 05 |
+| foreman | [CRWDMisc_Group Inhale, Nose_ShaneVincent_GSC24_XY-AKG214-96k.wav](https://freesound.org/s/763856/) | ShangusBurger | foreman-men-breathe 01 |
+| foreman | [CRWDMisc_Group Inhale, Nose_ShaneVincent_GSC24_MSDEC-MKH435-Spirit.wav](https://freesound.org/s/764191/) | ShangusBurger | foreman-men-breathe 02 |
+| foreman | [CRWDMisc_Group Inhale, Nose_ShaneVincent_GSC24_SpacedOmni-MK012.wav](https://freesound.org/s/764300/) | ShangusBurger | foreman-men-breathe 03 |
+| foreman | [Dragging a suitcase on gravel](https://freesound.org/s/766006/) | Elizabethmoimane | foreman-sledge 06 |
+| foreman | [dragging feet in gravel](https://freesound.org/s/811939/) | DigPro120 | foreman-steps 04 |
+| foreman | [ impact](https://freesound.org/s/819656/) | DeqstersLab | foreman-foot 03 |
+| foreman | [Wood_Log_Hit_Concrete_03](https://freesound.org/s/828612/) | LamaMakesMusic | foreman-knock 02 |
+| foreman | [Objects, mis, seashells, handling, movement, dropping, rattling, shifting](https://freesound.org/s/853538/) | Oldome | foreman-air-and-leaves 06 |
+| foreman | [R10-52-Large Object Dragged on Ground.flac](https://archive.org/details/Red_Library_Foley_Props_1) | USC School of Cinematic Arts / Sunset Editorial | foreman-sledge 01 |
+| foreman | [R26-07-Large Wooden Object Dragged on Wood Floor.flac](https://archive.org/details/Red_Library_Foley_Props_3) | USC School of Cinematic Arts / Sunset Editorial | foreman-sledge 02, foreman-sledge 03, foreman-sledge 04 |
+| foreman | [R30-08-Big Wooden Scrape and Quick Movement.flac](https://archive.org/details/Red_Library_Foley_Props_5) | USC School of Cinematic Arts / Sunset Editorial | foreman-sledge 08 |
+| foreman | [R16-16-Small Platoon Marching.flac](https://archive.org/details/Red_Library_Footsteps_4) | USC School of Cinematic Arts / Sunset Editorial | foreman-steps 01 |
+| foreman | [R27-16-Wood Splinters and Creaks.flac](https://archive.org/details/Red_Library_Creaks) | USC School of Cinematic Arts / Sunset Editorial | foreman-sledge-strikes 04 |
+| foreman | [R26-22-Hitting Objects on Stone Wall with Breakage.flac](https://archive.org/details/Red_Library_Foley_Props_4) | USC School of Cinematic Arts / Sunset Editorial | foreman-sledge-strikes 01 |

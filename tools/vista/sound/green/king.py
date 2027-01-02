@@ -2,10 +2,6 @@
    The listener's third round (2027-01-02). Breaths are single slow movements, with silence between them; one roar in the whole fight; stone comes down with all its weight at once, and what breaks off it comes after. NO loop is made here: every long drag resonated or growled, every rope that goes round held a note. Where her seconds lay beside the sound, they were taken where it is heard (said at each)."""
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from watch import *
 BR, CO, DR, AI, ST, SL, FI, SP, RO, VO, FA = 'king-breath', 'king-cough', 'king-block-drag', 'king-rope-air', 'king-block-strikes', 'king-slab', 'king-fists-and-chest', 'king-steps', 'king-rope-breaks', 'king-roar', 'king-fall'
-def flat(x, top=5, lo=230):
-    """nothing rings on: a line that stands `top` dB out of what lies beside it, above lo Hz, is let down to that"""
-    from scipy.ndimage import median_filter
-    f, t, S = signal.stft(np.pad(x, (0, 2048)), SR, nperseg=2048, noverlap=1536); P = abs(S)+1e-9; m = median_filter(P, size=(23, 1)); g = np.minimum(1, m*lin(top)/P); g[f < lo] = 1; return signal.istft(S*g, SR, nperseg=2048, noverlap=1536)[1][:len(x)]
 def air(s, i, a, b, lo, hi, f, o, r=1, much=12): """air out of a big chest: what hums behind it let down"""; p = min(a, .4); x = quiet(seg(s, i, a-p, b), much)[int(p*SR):]; return fade(speed(band(x, lo, hi), r), f, o)
 def breath(): return [air(BR, 2, .98, 1.95, 55, 5500, .10, .35, r) for r in (1, .92, 1.07)]
 def pant(): return [air(BR, 4, a, b, 90, 6500, .03, .09, .9) for a, b in ((.32, .50), (.66, .96), (1.55, 1.80), (2.12, 2.56))]      # 03 and 04 begin .12 s before her seconds

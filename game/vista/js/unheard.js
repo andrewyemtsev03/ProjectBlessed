@@ -7,6 +7,7 @@ export const HELD=new Set([
  'meadow',          // green-snd.js: the fields between the town and the wood (beds, swells, his way through tall grass); without it they are as quiet as before
  'apes',            // ape-own-snd.js is their borrowed voice until this goes
  'quarryking',      // quarryking-own-snd.js is his borrowed voice until this goes
+ 'foreman',         // foreman-own-snd.js is his borrowed voice until this goes
 ]);
 if(/[?&]unheard=1\b/.test(globalThis.location?.search||''))HELD.clear();
 export const held=n=>HELD.has(n);

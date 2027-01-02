@@ -2206,3 +2206,45 @@ Failed already, not here again: king-block-drag 01-06
 | file | what is on it | of the recording | recording, author (all CC0) | key |
 |---|---|---|---|---|
 | `01-big-slab-in-a-park.wav` | FIRST CHOICE, and just what was asked for: a big slab of rock found in a park and dragged about, recorded close, nothing done to it: eight slow pulls of .6 to 1.6 s, each begins with a catch, silence between; the lowest part is strong near 150 Hz, no line that holds a note in the picture | all of it, 28 s | [Heavy Stone Scraping, Being Dragged](https://freesound.org/s/738784/), CheatinSloth | `fs_738784` |
+
+## rope-hook-again
+
+The Rope men: the hook is drawn over the stone towards him, and comes home short
+
+Heard as: small stones drawn over one another: in the whole action a wet rattle  
+Wanted: an unpolished iron bar or a large forged hook, its rounded end on a broad dry stone slab, drawn sideways under load: one uneven rasp of .6 to .9 s, a brief catch, a return of .25 to .4 s; 40 to 60 cm away, the iron damped where it is held  
+Failed already, not here again: rope-hook-drag, rope-drag-again; fs_545562, fs_545544 (an iron weight: it sings at 1.5 to 2.5 kHz), fs_774260 (a shovel, it rings), fs_104361 (a pipe, all notes), fs_450356 (a bar on a gate, a line at 1.4 kHz)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-crowbar-over-concrete.wav` | FIRST CHOICE, and already cut from, held: a crowbar drawn over concrete, close. Short pulls that catch and go on near 5.7 to 8.9 s, lower and heavier ones from 13.2 to 16.4 s; after 22 s it holds a line near 1 kHz | all of it, 31 s | [crowbar metal drag on concrete scrape and handling.wav](https://freesound.org/s/452587/), kyles | `fs_452587` |
+| `02-metal-scraped-over-concrete.wav` | nine pulls of .6 to .9 s, even and broad; a faint line near 500 Hz. It lies quietly under the first | all of it, 16 s | [Metal Scraping on Concrete](https://freesound.org/s/383794/), deleted_user_7146007 | `fs_383794` |
+| `03-metal-slides.wav` | a film library: nine slides of metal, a second each, smooth, more hiss than weight | all of it, 25 s | [METLFric_Sliding metal scrapes_CS_USC.flac](https://archive.org/details/SSE_Library_METAL), USC School of Cinematic Arts / Sunset Editorial | `jv_metslide` |
+
+## foreman-chain-again
+
+The Foreman: the loaded chain between him and the sledge, as long as it drags
+
+Heard as: borrowed: a club dragged, faster; his own cuts (held) are short pieces of foreman-chain 02 and 01  
+Wanted: a thick towing or anchor chain hauled over coarse concrete with something heavy at its far end, at the ground, 1 to 2 m away: friction and links at work, not a chain poured out  
+Failed already, not here again: foreman-chain 03, 05, 06; measured and out, because links ring or everything lies above 5 kHz: fs_452575, fs_707860, fs_436462, fs_611673, fs_199282, fs_377489, fs_155859; fs_347837 (wind)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-chains-dragged-ten-pulls.wav` | FIRST CHOICE: chains dragged, an old recording, ten long pulls of about a second, broad round 1 kHz, no link stands out of them; the hum under 200 Hz has to come off | all of it, 28 s | [Dragging dropping chains prisoner foley 07.mp3](https://freesound.org/s/573674/), TRP | `fs_573674` |
+| `02-chain-dragged-then-again.wav` | a film library: one long pull at 2 to 5 s, a harder one at 9 to 11 s; duller than most | 11 to 24 s, 13 s | [S09-07 Hitting chain with metal object; dragging chain; hitting deadened chain.wav](https://freesound.org/s/675455/), craigsmith | `fs_675455` |
+| `03-hoist-chain-on-its-track.wav` | a thick hoist chain pulled on its track in a shop: it goes on and on, dull, but it runs over iron, not over stone | 0 to 20 s, 20 s | [metal shop hoist chains thick rattle pull on track1.flac](https://freesound.org/s/453383/), kyles | `fs_453383` |
+
+## foreman-pole-again
+
+The Foreman: his staff goes through the air
+
+Heard as: borrowed: a club through the air, slowed  
+Wanted: a thick round hardwood pole swung past a shielded microphone, low air, no whistle. The flat board is the twin blades'  
+Failed already, not here again: foreman-sledge 08 as air turns hollow when it comes again and again; fs_855840 (a stick of 60 cm, a note near 300 Hz), fs_855844, fs_422513 (bamboo, a note), fs_485279 (small)
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-bo-staff.wav` | FIRST CHOICE, and already cut from, held: a wooden bo staff swung fast in front of a shielded recorder, eleven passes, low, no line in the picture | all of it, 14 s | [Swing Stick.WAV](https://freesound.org/s/403000/), crawfordjohnb@bellsouth.net | `fs_403000` |
+| `02-baseball-bat.wav` | a bat swung past, four passes, the heaviest; the second is overdriven | all of it, 14 s | [Swoosh](https://freesound.org/s/201216/), pasdepoisson | `fs_201216` |
+| `03-low-pass.wav` | one low pass; its author made it darker | all of it, 1 s | [FX - Swoosh - Low Pitch](https://freesound.org/s/475135/), bolkmar | `fs_475135` |

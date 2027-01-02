@@ -30,6 +30,16 @@ def add(*L):
 def quiet(x, much=12):
     """what runs on behind it is let down, not cut away"""
     f, t, S = signal.stft(x, SR, nperseg=1024, noverlap=768); P = abs(S)**2; n = np.percentile(u(P, 9, axis=1), 12, axis=1, keepdims=True)*2.2; g = np.maximum(1-n/np.maximum(P, 1e-15), 0)**.5; g = u(u(g, 3, axis=1), 3, axis=0); y = signal.istft(S*np.maximum(g, lin(-much)), SR, nperseg=1024, noverlap=768)[1]; return np.pad(y, (0, max(0, len(x)-len(y))))[:len(x)]
+def flat(x, top=5, lo=230):
+    """nothing rings on: a line that stands `top` dB out of what lies beside it, above lo Hz, is let down to that"""
+    from scipy.ndimage import median_filter
+    f, t, S = signal.stft(np.pad(x, (0, 2048)), SR, nperseg=2048, noverlap=1536); P = abs(S)+1e-9; m = median_filter(P, size=(23, 1)); g = np.minimum(1, m*lin(top)/P); g[f < lo] = 1; return signal.istft(S*g, SR, nperseg=2048, noverlap=1536)[1][:len(x)]
+def longer(x, P, w=480, stray=.009):
+    """time drawn out, pitch kept: P = [(second in the new one, second in the old one) ..]. For air only: short pieces over one another, each from a little beside its place, or the air would hold a note"""
+    h = w//4; W = np.hanning(w); N = int(P[-1][0]*SR); y = np.zeros(N+w); q = np.zeros(N+w); x = np.pad(x, (w, 2*w)); a, b = zip(*P); R = np.random.default_rng(7)
+    for o in range(0, N, h):
+        t = o/SR; s = np.interp(t, a, b); i = int((s+(R.uniform(-stray, stray) if s-np.interp(t-.01, a, b) < .0095 else 0))*SR)+w-w//2; y[o:o+w] += x[i:i+w]*W; q[o:o+w] += W
+    return (y/np.maximum(q, .2))[w//2:w//2+N]
 def limit(x, top=.9):
     w = int(.004*SR)|1; return x*u(minimum_filter1d(np.minimum(1, top/np.maximum(abs(x), 1e-9)), 2*w+1), w)
 def even(x, sec=.25, much=.7):

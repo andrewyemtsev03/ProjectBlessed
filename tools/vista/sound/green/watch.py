@@ -29,13 +29,11 @@ def away(x, t0, hi, lo):
     F = np.geomspace(hi, lo, 6); Y = [band(x, 0, f, 1) for f in F]; n = np.arange(len(x))/SR; q = np.clip((n-t0)/(n[-1]-t0), 0, 1)*5; o = np.zeros(len(x))
     for k in range(6): o += Y[k]*np.clip(1-abs(q-k), 0, 1)
     return o
-def loose():     # crossings of the SLOW sling, drawn out to nearly twice their length, three of them running into one another: there at once, broad, and then it leaves. The low note of each crossing is let down (that and its slide were the "woop"); its length and its force tell that the stone has gone, no pitch does
-    P = spread(hits(G, 1, .12, 3.0, .24, 300, .02), 6); o = []
-    for k in range(3):      # third time: no burst of air at the front, less above 2.5 kHz, and it goes on leaving for a tenth of a second longer
-        y = np.zeros(int(.78*SR))
-        for q, (r, t, g) in enumerate(((.62, 0, 0), (.50, .035, -1), (.44, .14, -4))):
-            x = band(speed(band(seg(G, 1, P[(k*2+q) % 6]-.055, P[(k*2+q) % 6]+.15), 130, 11000), r), 320, 0, 2); x = fade(x*lin(g-k50(x)), .03, .12); n = int(t*SR); x = x[:len(y)-n]; y[n:n+len(x)] += x
-        L = (.56, .60, .53)[k]; y = shelf(low_(y, 420, -5), 2500, -4); e = env(y); y = y[int(np.argmax(e > e.max()-17)):][:int(L*SR)]; o.append(fade(shape(away(y, .10, 7500, 1100), [(0, -10), (.022, -4), (.05, 0), (.14, 0), (.27, -4), (L-.10, -11), (L, -20)]), .025, .20))
+def loose():     # fourth time. ONE crossing of the quick sling, no more: it comes as the turn before it came, and only its going is drawn out (time, not pitch), until nothing is left. Whatever stood in front of it was an explosion to her, every second pulse a discharge. How much louder it is than the last turn stands in LIST (2.5 dB, as the game plays them)
+    P = spread(hits(G, 1, 5.1, 9.75, .13, 300, .02), 8); o = []
+    for k, L in ((6, .17), (4, .19), (5, .155)):
+        x = band(seg(G, 1, P[k]-.085, P[k]+.085), 190, 9000); y = longer(x, [(0, 0), (.088, .085), (.088+L, .085+.062)]); n = len(y)/SR; e = np.sqrt(u(y**2, 480)); m = np.interp(np.arange(len(y))/SR, [0, .088, .088+L*.35, n], np.array([0, 0, -7, -30])); e0 = e[int(.088*SR)]
+        t = np.arange(len(y))/SR > .088; y = np.where(t, y*np.minimum(2.5, e0*lin(m)/np.maximum(e, e0*.02)), y); o.append(fade(away(y, .088, 9000, 1500), .045, .06))
     return o
 def strike(hi=12000, L=.05): return cut(H_, 3, .17, .30, L, 300, hi, o=.02)
 def stone():     # beside him: one blow on the ground, and its own small jumps
@@ -43,13 +41,15 @@ def stone():     # beside him: one blow on the ground, and its own small jumps
 def struck():    # in him: small and hard for an instant, then something densely stuffed gives way under it. Nothing in it sounds on
     return [add((fade(shape(cut(HA, 1, a, a+.16, .15, 110, 7000, r, o=.07), [(0, 0), (.03, -1), (.08, -9), (.15, -18)]), .0006, .06), 0, 0), (fade(shape(cut(HA, 2, .15, .40, .17, 45, 520, q, o=.10), [(0, 0), (.06, -1), (.17, -12)]), .003, .09), .004, -3), (strike(5000, .018), 0, -15)) for a, r, q in ((1.35, .96, 1), (3.67, 1.04, .92), (7.0, .92, 1.06))]
 def rub(a, b, r=1, lo=260, hi=7500): """small stones drawn over one another: dry, no growl in it"""; return band(quiet(speed(seg(DA, 5, a, b), r), 10), lo, hi)
-def touch(a, L=.08, r=1): return cut(DA, 5, a, a+.10, L, 300, 9000, r, rel=14, o=.065)
-def drag():      # third time. One short contact of a stone, and behind it, far quieter, the dry scrape; no rock over concrete any more, that growled. Her seconds in this file lie some .3 s before the sounds she names, so they are taken where they are heard: contacts at 1.55, 4.02, 5.47, the scrapes after them; not the loose rattle nor the rounded noise (7.0 to 8.1)
+I_ = 'rope-hook-again'      # iron over dry paving: 01 a crowbar drawn over concrete, 02 a piece of metal scraped over it
+def rasp(i, a, b, r=.92, lo=170, hi=5200): """iron with its weight on it: what would ring in it is let down"""; return band(speed(flat(quiet(seg(I_, i, a, b), 8), 4, 300), r), lo, hi)
+def home(a, L, lo=200): """how the iron takes hold"""; return cut(I_, 1, a, a+.10, L, lo, 5200, .92, rel=14, o=L*.6)
+def drag():      # fourth time. No small stones any more: they were a wet rattle. The dry catch of before, then one long uneven rasp of iron, which catches once on its way
     o = []
-    for t, L in ((4.0, ((1.66, 2.34, 1, 0),)), (1.53, ((4.11, 4.44, .94, 0), (2.46, 2.84, 1, .31))), (5.45, ((1.72, 2.34, .93, 0),))):
-        o.append(add((touch(t), 0, 0), *((fade(shape(rub(a, b, r), [(0, 0), ((b-a)/r*.55, -1), ((b-a)/r, -9)]), .05, .14), .045+d, -9) for a, b, r, d in L)))
+    for t, i, (a, b), (c, d), g in ((1.53, 1, (7.56, 8.42), (13.84, 14.14), 0), (5.45, 1, (14.38, 15.12), (7.02, 7.34), 0), (1.53, 1, (15.28, 16.06), (8.24, 8.50), 0)):
+        x = rasp(i, a, b); n = len(x)/SR; w = np.zeros(len(x)); q = shelf(rasp(2, 6.78, 7.36, .8), 2200, -6); q = q[:len(w)]; w[:len(q)] += fade(q, .05, .3); o.append(add((cut(DA, 5, t, t+.10, .05, 300, 7000, rel=14, o=.04), 0, -2), (fade(shape(x, [(0, -3), (.06, 0), (n*.7, 0), (n, -12)]), .012, .13), .012, 0), (w, .02, -9)))
     return o
-def back(): return [add((touch(5.45, .07, r), 0, 0), (fade(rub(5.60, 5.60+.20*r, r), .02, .11), .05, -7)) for r in (1, .92)]      # home: one contact, a short scrape
+def back(): return [fade(shape(rasp(1, a, b, r), [(0, 0), ((b-a)/r*.6, -1), ((b-a)/r, -10)]), .006, .10) for a, b, r in ((5.815, 6.03, .84), (8.385, 8.69, .96))]      # home: it takes hold at once and slides a third of a second
 def cord(): return [fade(band(quiet(seg(T, 3, a-.3, b+.3), 20)[int(.3*SR):-int(.3*SR)], 240, 2600), .03, .18) for a, b in ((3.55, 4.05), (5.20, 5.66))]      # it runs out through his hand
 def jerk(): return [cut(T, 2, a, b, .20, 100, 6500, r, o=.10) for a, b, r in ((4.30, 4.52, 1), (6.77, 7.0, 1), (4.30, 4.52, 1.1))]
 def creak(): return [fade(band(seg(s, i, a, b), 250, 3600), .006, .07) for s, i, a, b in ((T, 4, .25, .65), (T, 6, .25, .65))]
@@ -93,7 +93,7 @@ def down():      # 0-5 on stone, one man has the even ones, the other the odd on
     f = lambda i, a, b, L, r=1: shape(cut(F, i, a, b, L, 38, 2600, r, rel=12, o=.16), [(0, 0), (.14, 0), (.22, -7), (L, -16)]); B_ = [f(1, 14.85, 15.55, .40), f(1, 16.93, 17.58, .42), f(5, 1.52, 2.2, .46), f(5, 12.56, 12.9, .34, .92), f(1, 19.3, 20.0, .42, .92), f(1, 21.45, 22.15, .42, .95), fade(shape(band(seg(F, 6, .405, .95), 36, 2200), [(0, 0), (.3, -2), (.5, -12)]), .006, .2)]; return B_
 def dry(): return [np.pad(fade(band(seg(Y, 1, 19+k*.45, 19.5+k*.45), 900, 8000), .05, .3), (int(.03*SR), 0)) for k in (0, 1, 2, 3, 4, 5, 0)]      # the skirt under each of them, by itself: when two fall together, one of the two rustles less
 # how loud each set is: that of the borrowed sound it takes the place of
-LIST = {'rm-slow': (slow, -16), 'rm-quick': (quick, -17), 'rm-loose': (loose, -15.4), 'rm-stone': (stone, -14.5), 'rm-hit': (struck, -12), 'rm-drag': (drag, -18), 'rm-back': (back, -18), 'rm-cord': (cord, -20), 'rm-jerk': (jerk, -14.5), 'rm-creak': (creak, -22), 'rm-shove': (shove, -12.5), 'rm-effort': (effort, -23), 'rm-step': (lambda: step(12, 6500), -22), 'rm-soft': (lambda: earth(8), -25), 'rm-scuff': (scuff, -30), 'rm-fall': (fall, -14.5),
+LIST = {'rm-slow': (slow, -16), 'rm-quick': (quick, -17), 'rm-loose': (loose, -17.7), 'rm-stone': (stone, -14.5), 'rm-hit': (struck, -12), 'rm-drag': (drag, -18), 'rm-back': (back, -18), 'rm-cord': (cord, -20), 'rm-jerk': (jerk, -14.5), 'rm-creak': (creak, -22), 'rm-shove': (shove, -12.5), 'rm-effort': (effort, -23), 'rm-step': (lambda: step(12, 6500), -22), 'rm-soft': (lambda: earth(8), -25), 'rm-scuff': (scuff, -30), 'rm-fall': (fall, -14.5),
  'hl-breath': (breath, -22), 'hl-driven': (driven, -23), 'hl-stamp': (stamp, -11), 'hl-tight': (tight, -11.5), 'hl-strain': (strain, -24), 'hl-along': (along, -25), 'hl-coil': (coil, -22), 'hl-step': (lambda: bare(12, True), -17), 'hl-soft': (lambda: bare(8, False), -20), 'hl-cut': (rope_cut, -12), 'hl-shoulder': (shoulder, -11.5), 'hl-leaf': (leaf, -23), 'hl-down': (down, -14), 'hl-dry': (dry, -31)}
 # what she changed in finished takes (2027-01-02): it is done after the level is set, so the rest of the take stays as loud as it was
 _tail = lambda e: (lambda x: fade(shape(x, [(0, 0), (.045, 0), (.085, -5.5), (e-.05, -6.5)])[:int(e*SR)], .0001, .05))      # the end of the rope's break closed like a latch

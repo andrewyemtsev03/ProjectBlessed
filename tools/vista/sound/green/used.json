@@ -168,11 +168,17 @@
   "fs_319224": [
    "rope-soft-again 01"
   ],
+  "fs_383794": [
+   "rope-hook-again 02"
+  ],
   "fs_427973": [
    "rope-shove-again 02"
   ],
   "fs_435841": [
    "rope-drag-again 05"
+  ],
+  "fs_452587": [
+   "rope-hook-again 01"
   ],
   "fs_468267": [
    "rope-cord-tight 03"
@@ -462,6 +468,137 @@
   ],
   "fs_818505": [
    "meadow-grass 02"
+  ]
+ },
+ "foreman": {
+  "fs_106129": [
+   "foreman-air-and-leaves 02"
+  ],
+  "fs_106130": [
+   "foreman-air-and-leaves 03"
+  ],
+  "fs_137711": [
+   "foreman-ropes 03"
+  ],
+  "fs_167913": [
+   "foreman-chain-breaks 03"
+  ],
+  "fs_172413": [
+   "hauler-fall 05"
+  ],
+  "fs_179341": [
+   "foreman-foot 04"
+  ],
+  "fs_191511": [
+   "foreman-chain-breaks 01"
+  ],
+  "fs_191513": [
+   "foreman-chain 01",
+   "foreman-chain 02"
+  ],
+  "fs_235701": [
+   "hauler-fall 01"
+  ],
+  "fs_369981": [
+   "foreman-knock 03"
+  ],
+  "fs_381645": [
+   "foreman-sledge-strikes 08"
+  ],
+  "fs_403000": [
+   "foreman-pole-again 01"
+  ],
+  "fs_443633": [
+   "foreman-air-and-leaves 04"
+  ],
+  "fs_452579": [
+   "foreman-foot 02"
+  ],
+  "fs_455078": [
+   "foreman-chain 04"
+  ],
+  "fs_467014": [
+   "foreman-sledge-strikes 05"
+  ],
+  "fs_511256": [
+   "foreman-men-breathe 04"
+  ],
+  "fs_529396": [
+   "foreman-knock 01"
+  ],
+  "fs_547862": [
+   "foreman-ropes 02"
+  ],
+  "fs_569746": [
+   "foreman-foot 05"
+  ],
+  "fs_584891": [
+   "foreman-sledge-strikes 03"
+  ],
+  "fs_593948": [
+   "foreman-knock 04"
+  ],
+  "fs_624485": [
+   "foreman-ropes 01"
+  ],
+  "fs_663921": [
+   "foreman-chain-breaks 04"
+  ],
+  "fs_679108": [
+   "foreman-foot 06"
+  ],
+  "fs_679994": [
+   "foreman-chain-breaks 02"
+  ],
+  "fs_683787": [
+   "foreman-foot 01"
+  ],
+  "fs_735402": [
+   "foreman-air-and-leaves 05"
+  ],
+  "fs_763856": [
+   "foreman-men-breathe 01"
+  ],
+  "fs_764191": [
+   "foreman-men-breathe 02"
+  ],
+  "fs_764300": [
+   "foreman-men-breathe 03"
+  ],
+  "fs_766006": [
+   "foreman-sledge 06"
+  ],
+  "fs_811939": [
+   "foreman-steps 04"
+  ],
+  "fs_819656": [
+   "foreman-foot 03"
+  ],
+  "fs_828612": [
+   "foreman-knock 02"
+  ],
+  "fs_853538": [
+   "foreman-air-and-leaves 06"
+  ],
+  "jv_bigdrag": [
+   "foreman-sledge 01"
+  ],
+  "jv_bigwooddrag": [
+   "foreman-sledge 02",
+   "foreman-sledge 03",
+   "foreman-sledge 04"
+  ],
+  "jv_bigwoodscrape": [
+   "foreman-sledge 08"
+  ],
+  "jv_platoon": [
+   "foreman-steps 01"
+  ],
+  "jv_splinters": [
+   "foreman-sledge-strikes 04"
+  ],
+  "jv_stonewall": [
+   "foreman-sledge-strikes 01"
   ]
  }
 }
