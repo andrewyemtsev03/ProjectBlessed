@@ -1,5 +1,6 @@
 // The Green Mantis (id: mantis) in the fight: what the water and the ground show of her. Her rules and THE OWNER'S NUMBERS: mantis-rules.js. Her body: mantis.js. How they meet the fight: fight-great.js. cast, enter, Mind, Sound: as in fight-foe.js.
 import {GreatMind,castGreat,enterGreat} from './fight-great.js';import {Mantis,LENGTH,FEET} from './mantis-rules.js';import {MantisSound} from './mantis-snd.js';
+import {waters} from './water-warns.js';
 export {MantisSound as Sound};
 const R=Math.random,TAU=Math.PI*2,WHITE=.02;
 export const cast=o=>castGreat(o,'mantis','createMantis');
@@ -15,7 +16,7 @@ export class Mind extends GreatMind{
  grips(){const f=this.f;return f.dead?[]:[{id:'enemy',name:'back',x:f.x,y:f.y+2.05,z:f.z,nx:0,ny:1,nz:0,r:.4}]}
  // the two lanes of the scissors lie there together; when one has come down the other is left
  signs(){const m=this.m,q=m.hit,X=this.fx,f=this.f,S=f.state,on=q&&(S==='wind'||S==='strike');let mark=null;const Y=(x,z)=>this.arena.y(x,z)??f.y,L=(o,p)=>({soft:true,x:o.x,y:Y(o.x,o.z),z:o.z,face:o.face,half:o.half,r:0,R:o.R,p});
-  if(on){if(q.kind==='lane'){mark=L(q,q.p);if(f.move==='cut'&&m.pair?.length>1){const o=m.pair[m.first>0?1:0],T=m.T+m.W.moves.cut.out+m.W.moves.cut2.wind;mark={...mark,k:1,and:{...L(o,Math.min(1,f.st/T)),k:1}}}}else mark={soft:true,x:q.x,y:Y(q.x,q.z),z:q.z,face:0,a:-Math.PI,b:Math.PI,r:0,R:q.R,spot:true,p:q.p}}if(mark||this.marked){X.mark(mark);this.marked=!!mark}}
+  if(on){if(q.kind==='lane'){mark=L(q,q.p);if(f.move==='cut'&&m.pair?.length>1){const o=m.pair[m.first>0?1:0],T=m.T+m.W.moves.cut.out+m.W.moves.cut2.wind;mark={...mark,k:1,and:{...L(o,Math.min(1,f.st/T)),k:1}}}}else mark={soft:true,x:q.x,y:Y(q.x,q.z),z:q.z,face:0,a:-Math.PI,b:Math.PI,r:0,R:q.R,spot:true,p:q.p}}/* in the marsh it is the water that warns */if(mark&&this.deep(q.x+Math.sin(q.face||0)*(q.kind==='lane'?1.5:0),q.z+Math.cos(q.face||0)*(q.kind==='lane'?1.5:0))>.06){const w=this.world.own?.sea?.wake,d=(x,z)=>this.deep(x,z),t=Math.min(.05,Math.max(0,f.st-(this.wt??0)));this.wt=f.st;waters(w,d,mark,t);if(mark.and)waters(w,d,mark.and,t);mark=null}else this.wt=f.st;if(mark||this.marked){X.mark(mark);this.marked=!!mark}}
 
  /* ---- water, mud and leaf ---- */
  deep(x,z){return this.place_?.depth?.(x,z)??0}
