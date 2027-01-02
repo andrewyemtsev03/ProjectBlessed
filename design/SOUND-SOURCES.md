@@ -2165,3 +2165,44 @@ Failed already, not here again: a large group marching (somebody shouts the time
 | `02-many-men.wav` | a whole army, broader, nearly without gaps | 0 to 39 s, 39 s | [R11-19-Army Marching Steadily.flac](https://archive.org/details/Red_Library_Footsteps_3), USC School of Cinematic Arts / Sunset Editorial | `jv_march1119` |
 | `03-crunching-in-step.wav` | slow crunching in step, twenty. Honestly: made with a box of fries; short and dry, and it may be just right over the platoon | all of it, 14 s | [Marching Sound](https://freesound.org/s/771884/), lyghtningwither | `fs_771884` |
 | `04-feet-dragged-through-gravel.wav` | feet dragged through gravel: for the moment they lean in and slip | all of it, 7 s | [dragging feet in gravel](https://freesound.org/s/811939/), DigPro120 | `fs_811939` |
+
+## ape-arm-again
+
+The Bough apes: a long arm with hair on it comes down; a fist, a throw
+
+Heard as: borrowed: a club through the air; of the first folder nothing could serve (the rope woops, the boards belong to the twin blades)  
+Wanted: a heavy sleeve of fur swung fast, in a dry room, 40 cm from a shielded microphone. No fur was found that is free; these are thick and heavy cloths  
+Failed already, not here again: ape-air 01-03
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-heavy-cape-single-passes.wav` | FIRST CHOICE: a heavy cape swung in a studio, dry, eleven single passes .3 to .6 s long, silence between them, dark (most of it below 2 kHz) | 8.5 to 39 s, 30 s | [Large Wings / Superhero Cape Foley](https://freesound.org/s/711122/), Cultureshock007 | `fs_711122` |
+| `02-jacket-six-passes.wav` | a jacket, six single passes, lighter, silence between | all of it, 7 s | [Foley_Clothes_Jacket_Whoosh_Sequence_Stereo.wav](https://freesound.org/s/495390/), Nox_Sound | `fs_495390` |
+| `03-thick-blanket-single-throws.wav` | a big thick blanket thrown now and then; a faint hum at 300 Hz behind it that would be cut | 15.5 to 30 s, 14 s | [Couverture épaisse secouée.WAV](https://freesound.org/s/459679/), Ranne_Madsen | `fs_459679` |
+| `04-shirt-thrown.wav` | a shirt, five short hard passes; the lightest and quickest | all of it, 12 s | [Shirt Whoosh 1.wav](https://freesound.org/s/391448/), saturdaysoundguy | `fs_391448` |
+| `05-towel-swung.wav` | a wet or heavy towel, six passes without a pause, low and broad | all of it, 5 s | [Towel_swings](https://freesound.org/s/880891/), Varvara1983 | `fs_880891` |
+
+## ape-hoot-again
+
+The Bough apes: more hoots beside the four of the third round
+
+Heard as: the four baboon calls  
+Wanted: rough short contact calls of baboons or macaques: no bark, no laugh, no sung pitch  
+Failed already, not here again: ape-hoot 04, 06, 07, 08; every other monkey that is free: howlers, siamangs, gibbons (they sing), chimpanzees (they laugh or scream), people and machines that play one. No macaque and no second baboon recording was found under CC0
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-vervet-monkey-two-calls.wav` | the only new one: a vervet monkey, two rough short calls .25 s apart; an alarm, so it may be too much of a bark | all of it, 1 s | [Primates - Vervet Monkey, Take 3](https://freesound.org/s/867543/), TheKingOfGeeks360 | `fs_867543` |
+| `02-vervet-monkey-one-call.wav` | the same animal, one call, rough at the front, it sinks | 0.58 to 1 s, 1 s | [Primates - Vervet Monkey; Alarm Call](https://freesound.org/s/879962/), TheKingOfGeeks360 | `fs_879962` |
+
+## king-block-drag-again
+
+The Quarry King: his block over the paving, as long as he walks (a loop), and short pieces as it starts
+
+Heard as: borrowed: a club dragged, slowed down; of the first folder only three catches pass, every long pull resonates or growls  
+Wanted: a very heavy broad flat stone dragged slowly over rough dusted paving, microphone 1 to 2 m away, 15 to 30 s with small catches, no hollow concrete block  
+Failed already, not here again: king-block-drag 01-06
+
+| file | what is on it | of the recording | recording, author (all CC0) | key |
+|---|---|---|---|---|
+| `01-big-slab-in-a-park.wav` | FIRST CHOICE, and just what was asked for: a big slab of rock found in a park and dragged about, recorded close, nothing done to it: eight slow pulls of .6 to 1.6 s, each begins with a catch, silence between; the lowest part is strong near 150 Hz, no line that holds a note in the picture | all of it, 28 s | [Heavy Stone Scraping, Being Dragged](https://freesound.org/s/738784/), CheatinSloth | `fs_738784` |

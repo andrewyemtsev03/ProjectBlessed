@@ -59,11 +59,11 @@ Its own sounds are released (2027-01-02), and **in the game**. `js/hog-own-snd.j
 
 Hooves are stone or mud by what the ear says is under them (`place.under`). Only the whoosh of the toss is still borrowed (`club-air`).
 
-**The Barn hog** has the same sounds, 1.18 times as fast: higher, and shorter by as much. `roam-hog.js` hands that number over already (`high`), and `hog-own-snd.js` takes it; the blade that meets it keeps its own pitch. Clip `barn-hogs-from-the-tusk-hogs`. If the listener wants another animal for it: folder `barn-hog`. Since 2027-01-02 it holds fifteen: short grunts and snorts (01-08, 15), short squeals (10 first, then 11, 09, 12) and lighter hooves for meadow earth (13 first, 14). 01-03, 09, 10, 11 and 14 come from the Tusk hogs' own folders.
+**The Barn hog's own** (held, `barn-hogs`): `barn-feed`, `barn-grunt`, `barn-pain`, at their own pitch; cut by `tools/vista/sound/green/barn.py`. **The Barn hog** has the same sounds, 1.18 times as fast: higher, and shorter by as much. `roam-hog.js` hands that number over already (`high`), and `hog-own-snd.js` takes it; the blade that meets it keeps its own pitch. Clip `barn-hogs-from-the-tusk-hogs`. If the listener wants another animal for it: folder `barn-hog`. Since 2027-01-02 it holds fifteen: short grunts and snorts (01-08, 15), short squeals (10 first, then 11, 09, 12) and lighter hooves for meadow earth (13 first, 14). 01-03, 09, 10, 11 and 14 come from the Tusk hogs' own folders.
 
 ## The first field outside the Shore Gate
 
-Open grass, kept land going wild. Recordings to choose from lie in five folders (2027-01-02, nobody has heard them; [SOUND-SOURCES.md](SOUND-SOURCES.md)); nothing is cut. He comes out of the town's stone into width: this place is quieter than the jungle, and nothing in it is close but the grass. No tone, no bell, no choir of insects, nothing that calls in time.
+Open grass, kept land going wild. Cut from her picks by `tools/vista/sound/green/ground.py` and HELD (`meadow`, `unheard.js`) until she has heard it. He comes out of the town's stone into width: this place is quieter than the jungle, and nothing in it is close but the grass. No tone, no bell, no choir of insects, nothing that calls in time.
 
 | what | folder | how it will be cut |
 |---|---|---|
@@ -74,7 +74,7 @@ Open grass, kept land going wild. Recordings to choose from lie in five folders 
 | the falls behind him | `meadow-far` 01-04 | a dark breath from where they are, without a single drop; louder the nearer he is to the gate. Close by, the falls have sounds of their own |
 | the town behind him | `meadow-far` 05-07 | under the falls, hardly there, gone after some 60 m: that there are people, no word |
 
-The page will have to say where the field is (`hear(V,{meadow:[{ring:[..]}],..})`, as for `works` and `wet`), where the gate stands and where the falls are. None of that exists yet.
+**As it is built.** The field is the plan's `farm` land, from 108 m off the town's middle on; `hear(V,{meadow:[{ring:[..]}]})` says it otherwise. Beds, LUFS in the page: grass -49 (to -45 in a gust), air -48, which fades in between 90 and 300 m from the gorge, the falls -38 at the gorge, about -44 at the gate, gone at 520 m; they come from where the gorge opens (`GROUNDS.gorge`) and go round him as he turns. Single: a swell every 15 to 50 s, a stir every 5 to 20 s, one tick every 10 to 40 s. In tall grass (the clumps set by hand, `tallIn`) about every other step takes some stalks with it, never two within .9 s. No flies, no town, no bed of insects: her verdict.
 
 ## The Haulers
 
@@ -123,6 +123,8 @@ In the game since a72a8b0, every sound borrowed (`js/ropeman-snd.js`). Recording
 
 ## The Quarry King
 
+**Cut and HELD** (`quarryking`): `js/quarryking-own-snd.js`, `tools/vista/sound/green/king.py`. One line switches it on, in `fight-quarryking.js`: `import {KingSound} from './quarryking-own-snd.js'`. The drag and the rope that goes round are still borrowed; on top of them his own catch, the rope leaving the ground, and one rush as the block crosses the hero. Before the roar all strands fall silent for a quarter of a second. What follows is the plan from before.
+
 He is in the project since 6094a0a (card in `design/world/first-green/creatures.md`), every sound borrowed. Which names he needs, and how many of each, stands beside each line in `js/quarryking-snd.js` (`king-breath` 8, `king-sleep` 2, `king-cough` 6, `king-roar` 1 and so on): what is cut gets those names. Two are loops, `king-rope-air` and `king-block-drag`: there above all no tone and no hum that holds a pitch. Recordings to choose from lie in eleven folders (2027-01-02, nobody has heard them; [SOUND-SOURCES.md](SOUND-SOURCES.md)). The air round the block never holds a pitch; he beats his chest once, never in time; he roars once in the whole fight.
 
 | moment of the card | folder | how it will be cut |
@@ -142,6 +144,8 @@ He is in the project since 6094a0a (card in `design/world/first-green/creatures.
 What nobody has found: a cough of a large animal close by; the hum of a heavy rope that is not a tone; a slab really lifted out of a pavement; a thick rope really parting under load (what there is, is thin); steps of an ape on its knuckles.
 
 ## The Bough apes
+
+**Cut and HELD** (`apes`): `js/ape-own-snd.js`, `tools/vista/sound/green/apes.py`. One line switches it on, in `roam-ape.js` (load): `import('./ape-own-snd.js')`. Four hoots, not six. Still borrowed: the arms and the throw. What follows is the plan from before.
 
 They are in the project since e5119d2 (card in `design/world/first-green/creatures.md`), every sound borrowed; the wanted ones stand beside each line in `js/ape-snd.js`. Recordings to choose from lie in eight folders (2027-01-02, nobody has heard them; [SOUND-SOURCES.md](SOUND-SOURCES.md)). Never a laugh, never a tune: so one hoot for each warning, never the same height twice running, and never two apes' hoots so close that they make a row.
 

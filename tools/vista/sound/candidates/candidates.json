@@ -1163,5 +1163,28 @@
    ["jv_platoon", 0, 0, "small-platoon", "FIRST CHOICE: a small platoon in step, some seventy set-downs, each a little spread, as eight men are"],
    ["jv_march1119", 0, 39, "many-men", "a whole army, broader, nearly without gaps"],
    ["fs_771884", 0, 0, "crunching-in-step", "slow crunching in step, twenty. Honestly: made with a box of fries; short and dry, and it may be just right over the platoon"],
-   ["fs_811939", 0, 0, "feet-dragged-through-gravel", "feet dragged through gravel: for the moment they lean in and slip"]]}
+   ["fs_811939", 0, 0, "feet-dragged-through-gravel", "feet dragged through gravel: for the moment they lean in and slip"]]},
+"ape-arm-again": {"for": "The Bough apes: a long arm with hair on it comes down; a fist, a throw",
+ "heard": "borrowed: a club through the air; of the first folder nothing could serve (the rope woops, the boards belong to the twin blades)",
+ "wanted": "a heavy sleeve of fur swung fast, in a dry room, 40 cm from a shielded microphone. No fur was found that is free; these are thick and heavy cloths",
+ "failed": "ape-air 01-03",
+ "from": [
+  ["fs_711122", 8.5, 39, "heavy-cape-single-passes", "FIRST CHOICE: a heavy cape swung in a studio, dry, eleven single passes .3 to .6 s long, silence between them, dark (most of it below 2 kHz)"],
+  ["fs_495390", 0, 0, "jacket-six-passes", "a jacket, six single passes, lighter, silence between"],
+  ["fs_459679", 15.5, 0, "thick-blanket-single-throws", "a big thick blanket thrown now and then; a faint hum at 300 Hz behind it that would be cut"],
+  ["fs_391448", 0, 0, "shirt-thrown", "a shirt, five short hard passes; the lightest and quickest"],
+  ["fs_880891", 0, 0, "towel-swung", "a wet or heavy towel, six passes without a pause, low and broad"]]},
+"ape-hoot-again": {"for": "The Bough apes: more hoots beside the four of the third round",
+ "heard": "the four baboon calls",
+ "wanted": "rough short contact calls of baboons or macaques: no bark, no laugh, no sung pitch",
+ "failed": "ape-hoot 04, 06, 07, 08; every other monkey that is free: howlers, siamangs, gibbons (they sing), chimpanzees (they laugh or scream), people and machines that play one. No macaque and no second baboon recording was found under CC0",
+ "from": [
+  ["fs_867543", 0, 0, "vervet-monkey-two-calls", "the only new one: a vervet monkey, two rough short calls .25 s apart; an alarm, so it may be too much of a bark"],
+  ["fs_879962", 0.58, 1.2, "vervet-monkey-one-call", "the same animal, one call, rough at the front, it sinks"]]},
+"king-block-drag-again": {"for": "The Quarry King: his block over the paving, as long as he walks (a loop), and short pieces as it starts",
+ "heard": "borrowed: a club dragged, slowed down; of the first folder only three catches pass, every long pull resonates or growls",
+ "wanted": "a very heavy broad flat stone dragged slowly over rough dusted paving, microphone 1 to 2 m away, 15 to 30 s with small catches, no hollow concrete block",
+ "failed": "king-block-drag 01-06",
+ "from": [
+  ["fs_738784", 0, 0, "big-slab-in-a-park", "FIRST CHOICE, and just what was asked for: a big slab of rock found in a park and dragged about, recorded close, nothing done to it: eight slow pulls of .6 to 1.6 s, each begins with a catch, silence between; the lowest part is strong near 150 Hz, no line that holds a note in the picture"]]}
 }

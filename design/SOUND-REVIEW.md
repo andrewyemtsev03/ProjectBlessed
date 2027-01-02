@@ -506,6 +506,8 @@ Clips `watch5-ropemen-*`.
 | hooves | the Tusk hog's in mud; not 13, 14, 15 |
 | out | 04, the piglet, the rising screams: never funny |
 
+*Done, held (`barn-hogs`):* `barn-feed` 4, `barn-grunt` 3, `barn-pain` 3, beside the Tusk family; some of its breaths, grunts and squeals give way to them. The second pain lies at 2.20, .3 s before her seconds. The other snort (08) was not needed: the warning stays one. Clips `barn1-*`.
+
 **The meadow.**
 
 | what | take | not |
@@ -517,6 +519,8 @@ Clips `watch5-ropemen-*`.
 | insects | 02, single dry ticks at .55-.86, 2.45-2.75, 7.95-8.24, 10.85-11.16, one now and then, the talk behind them taken out; if that cannot be done, none | a bed of insects; flies |
 | air, very low, fading toward the gate as the falls take over | 04 at 4-13, 20-29; in reserve 01 at 7-16 | 02, 05, 06 |
 | far | 01 at 5-25: a dark distant rush from where the gorge is | the town (05-07): voices, a dog. The falls behind, the quiet field ahead |
+
+*Done, held (`meadow`):* three beds, `meadow_grass`, `meadow_air`, `meadow_far`, and single `meadow_gust` 3, `meadow_touch` 3, `meadow_brush` 3, `meadow_big` 1, `meadow_tick` 4. The ticks could be cleaned: nothing below 4.5 kHz is left; two of them lie .6 and .25 s before her seconds. Clips `meadow1-*`.
 
 **The Bough apes.**
 
@@ -531,6 +535,8 @@ Clips `watch5-ropemen-*`.
 | stone | earth 02 at .25-.67 (reserve 01 at .22-.62); stone 05 at .14-.72, 1.65-2.25, 6.17-6.85; body 06 at .16, 1.41, 2.70, 4.73, .15 to .22 s each; fists into earth 07 at 4.75-5.10, 6.27-6.6, 8.4-8.75, two different ones close together, one quieter | |
 | air | push-off 04 at 0-.48; arms: nothing here (03 woops). Wanted: a heavy sleeve of fur swung fast, dry room, 40 cm from a shielded microphone. The drop needs no long rush: branch, departure, landing | the boards |
 | lands | 07 near .15, 1.80, 3.40, 5.1, 6.8, a weaker hand before the main landing; dirt 03 at .80-1.12; stone 06 at .9-1.24; dead 09 at .18-1.02, less low weight | 01, 02 |
+
+*Done, held (`apes`):* twenty sets, `ape-*` (`ape-own-snd.js`). The arms through the air and the thrown stone stay borrowed. Looked for again: no macaque and no second baboon is to be had under CC0; one vervet monkey is laid out in `ape-hoot-again`. No sleeve of fur either; heavy cloths swung in a dry room in `ape-arm-again`. Clips `apes1-*`.
 
 **The Quarry King.**
 
@@ -547,6 +553,8 @@ Clips `watch5-ropemen-*`.
 | the rope breaks | fraying 04 at 11.03-11.58, 12.9-13.3, 13.47-13.88, 14.0-14.48; tension 03 at 5.55-6.48, 8.55-9.7; the break 05 whole 0-.20 with 06 at 2.7-3.08; silence just before he reacts | 01, 02, 07 |
 | THE ROAR, one only, as the rope breaks | 01 (the gorilla) at .15-1.42 at two thirds of its speed, some 1.9 s, its own breaks kept, the zoo's room trimmed, not drawn out. Stagger, very quiet: 04 at 6.8-7.65 | |
 | fall, in stages, no second roar | 02 at .28-.97, 7.63-8.58; 03 at 5.45-6.1, 9.35-10.05; 01 at .16-1.0; last air 06 at 1.57-2.9; against the guardian 04 at .94-1.56 | |
+
+*Done, held (`quarryking`):* 27 sets, `king-*` (`quarryking-own-snd.js`). Beside her seconds lay: the strikes of 01 (they begin at 2.62, 4.52, 6.64; the second held a line near 500 Hz, let down), the body on tiles (03 at 4.85 and 8.72), the breaths of 04 (.12 s earlier), the third catch (8.08). Both loops stay borrowed. Found for the drag: a big slab of rock dragged about in a park, recorded close: `king-block-drag-again`. Nothing was found for the rope in the air. Clips `king1-*`.
 
 ### The first field outside the Shore Gate
 

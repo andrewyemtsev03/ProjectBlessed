@@ -269,5 +269,199 @@
   "fs_862894": [
    "hauler-leaves 02"
   ]
+ },
+ "barn hogs": {
+  "fs_233180": [
+   "barn-hog 01"
+  ],
+  "fs_352698": [
+   "barn-hog 10"
+  ],
+  "fs_620078": [
+   "barn-hog 06"
+  ]
+ },
+ "apes": {
+  "bsb_1022": [
+   "ape-stone 05"
+  ],
+  "bsb_1835": [
+   "ape-lands 06"
+  ],
+  "bsb_1838": [
+   "ape-lands 03"
+  ],
+  "fs_319222": [
+   "ape-stone 01"
+  ],
+  "fs_319229": [
+   "ape-stone 02"
+  ],
+  "fs_334229": [
+   "ape-palms 01"
+  ],
+  "fs_504626": [
+   "ape-lands 09"
+  ],
+  "fs_593948": [
+   "ape-stone 06"
+  ],
+  "fs_733731": [
+   "ape-leaves 01"
+  ],
+  "fs_753427": [
+   "ape-stone 07"
+  ],
+  "fs_802602": [
+   "ape-palms 03"
+  ],
+  "fs_811809": [
+   "ape-climb 01",
+   "ape-climb 02"
+  ],
+  "fs_827322": [
+   "ape-climb 03"
+  ],
+  "fs_827435": [
+   "ape-air 04"
+  ],
+  "fs_862894": [
+   "ape-leaves 04"
+  ],
+  "fs_880997": [
+   "ape-lands 07"
+  ],
+  "jv_baboons": [
+   "ape-cough 01",
+   "ape-cough 02",
+   "ape-cough 03",
+   "ape-cough 04",
+   "ape-cough 06",
+   "ape-hoot 01",
+   "ape-hoot 02",
+   "ape-hoot 03",
+   "ape-hoot 05"
+  ]
+ },
+ "quarry king": {
+  "bsb_0554": [
+   "king-rope-breaks 03"
+  ],
+  "bsb_3426": [
+   "king-rope-air 05"
+  ],
+  "fs_233143": [
+   "king-breath 04"
+  ],
+  "fs_235701": [
+   "king-fall 03"
+  ],
+  "fs_349847": [
+   "king-rope-breaks 06"
+  ],
+  "fs_367821": [
+   "king-fists-and-chest 01"
+  ],
+  "fs_370715": [
+   "king-block-drag 01"
+  ],
+  "fs_381645": [
+   "king-slab 06"
+  ],
+  "fs_397054": [
+   "king-roar 01"
+  ],
+  "fs_403648": [
+   "king-rope-breaks 04"
+  ],
+  "fs_443607": [
+   "king-rope-air 04"
+  ],
+  "fs_443833": [
+   "king-rope-breaks 05"
+  ],
+  "fs_452579": [
+   "king-block-strikes 06"
+  ],
+  "fs_504626": [
+   "king-fall 01"
+  ],
+  "fs_51178": [
+   "king-breath 02",
+   "king-cough 01",
+   "king-cough 02",
+   "king-fall 06"
+  ],
+  "fs_513694": [
+   "king-block-strikes 04"
+  ],
+  "fs_567249": [
+   "king-slab 05"
+  ],
+  "fs_584891": [
+   "king-block-strikes 07"
+  ],
+  "fs_655328": [
+   "king-fists-and-chest 05"
+  ],
+  "fs_706679": [
+   "king-rope-air 01"
+  ],
+  "fs_734629": [
+   "king-fall 02"
+  ],
+  "fs_784295": [
+   "king-steps 04"
+  ],
+  "fs_788636": [
+   "king-steps 05"
+  ],
+  "jv_elerun": [
+   "king-steps 01"
+  ],
+  "jv_fallstone": [
+   "king-fall 04"
+  ],
+  "jv_heavystone": [
+   "king-block-strikes 01"
+  ],
+  "jv_horsebreath": [
+   "king-breath 05"
+  ],
+  "jv_hsnortloud": [
+   "king-cough 03"
+  ],
+  "jv_picktunnel": [
+   "king-slab 03"
+  ],
+  "nps_bisonrut": [
+   "king-roar 04"
+  ]
+ },
+ "meadow": {
+  "bsb_1813": [
+   "meadow-touch 04"
+  ],
+  "bsb_1816": [
+   "meadow-grass 03"
+  ],
+  "fs_529670": [
+   "meadow-insects 02"
+  ],
+  "fs_538410": [
+   "meadow-touch 02"
+  ],
+  "fs_559082": [
+   "meadow-touch 01"
+  ],
+  "fs_672330": [
+   "meadow-air 04"
+  ],
+  "fs_740274": [
+   "meadow-far 01"
+  ],
+  "fs_818505": [
+   "meadow-grass 02"
+  ]
  }
 }

@@ -91,3 +91,61 @@ Cut and layered by `tools/vista/sound/green/`. All are Creative Commons Zero 1.0
 | haulers | [Stomp](https://freesound.org/s/784295/) | dilly_deelin | hauler-stamp 02 |
 | haulers | [Running barefoot](https://freesound.org/s/788636/) | fuckdazeshit | hauler-stamp 05 |
 | haulers | [Dry leaves rustle and break](https://freesound.org/s/862894/) | lreeve | hauler-leaves 02 |
+| barn hogs | [Pig - Multiple Snorts 5 (2 pigs) - 96kHz.wav](https://freesound.org/s/233180/) | JarredGibb | barn-hog 01 |
+| barn hogs | [Angry Pig Oinking](https://freesound.org/s/352698/) | Jofae | barn-hog 10 |
+| barn hogs | [Pig_Breath_And_Grunt_03.flac](https://freesound.org/s/620078/) | wwstudioswastaken | barn-hog 06 |
+| apes | [Falling rock](https://bigsoundbank.com/fall-of-stone-s1022.html) | Joseph Sardin | ape-stone 05 |
+| apes | [Jumping on concrete  #1](https://bigsoundbank.com/jumping-on-concrete-1-s1835.html) | Joseph Sardin | ape-lands 06 |
+| apes | [Jumping on a dirt road  #2](https://bigsoundbank.com/jumping-on-dirt-road-2-s1838.html) | Joseph Sardin | ape-lands 03 |
+| apes | [Single Rock hit Dirt.wav](https://freesound.org/s/319222/) | worthahep88 | ape-stone 01 |
+| apes | [Single Rock hit dirt 2.wav](https://freesound.org/s/319229/) | worthahep88 | ape-stone 02 |
+| apes | [Punching Bag](https://freesound.org/s/334229/) | oscaraudiogeek | ape-palms 01 |
+| apes | [BODY FALL - V HVY - DIRT](https://freesound.org/s/504626/) | leonelmail | ape-lands 09 |
+| apes | [Cushion Impacts.wav](https://freesound.org/s/593948/) | mincedbeats | ape-stone 06 |
+| apes | [bush branches 005](https://freesound.org/s/733731/) | Simonus18 | ape-leaves 01 |
+| apes | [Hits & Fight - Punching](https://freesound.org/s/753427/) | Vrymaa | ape-stone 07 |
+| apes | [Soft Hand Impacts](https://freesound.org/s/802602/) | JelloApocalypse | ape-palms 03 |
+| apes | [VEGETree_ Fingers Scratching, Tree bark, Various Speeds, Recording 2,  Zoom F3, Contact Mic, Mono, 48Khs, 32 Bit_JW Audio](https://freesound.org/s/811809/) | JW_Audio | ape-climb 01, ape-climb 02 |
+| apes | [Dog Climbing Clawing Up a Tree](https://freesound.org/s/827322/) | qubodup | ape-climb 03 |
+| apes | [Dog Jumps Off Tree On Grass](https://freesound.org/s/827435/) | qubodup | ape-air 04 |
+| apes | [Dry leaves rustle and break](https://freesound.org/s/862894/) | lreeve | ape-leaves 04 |
+| apes | [land_grass.wav](https://freesound.org/s/880997/) | Mihacappy | ape-lands 07 |
+| apes | [ANMLPrim_Group of baboons talking and screaming_CS_USC.flac](https://archive.org/details/SSE_Library_ANIMALS) | USC School of Cinematic Arts / Sunset Editorial | ape-cough 01, ape-cough 02, ape-cough 03, ape-cough 04, ape-cough 06, ape-hoot 01, ape-hoot 02, ape-hoot 03, ape-hoot 05 |
+| quarry king | [Rope under tension](https://bigsoundbank.com/rope-s0554.html) | Joseph Sardin | king-rope-breaks 03 |
+| quarry king | [Large rope](https://bigsoundbank.com/big-rope-s3426.html) | Joseph Sardin | king-rope-air 05 |
+| quarry king | [Cow - Breath Multiple 3 - 96kHz.wav](https://freesound.org/s/233143/) | JarredGibb | king-breath 04 |
+| quarry king | [Bodyfall_tile floor.wav](https://freesound.org/s/235701/) | speedygonzo | king-fall 03 |
+| quarry king | [Cutting through rope](https://freesound.org/s/349847/) | simonjeffery13 | king-rope-breaks 06 |
+| quarry king | [Chest banging.wav](https://freesound.org/s/367821/) | shutup_outcast | king-fists-and-chest 01 |
+| quarry king | [Dragging block on concrete.mp3](https://freesound.org/s/370715/) | Jadester64 | king-block-drag 01 |
+| quarry king | [RockFall1b.wav](https://freesound.org/s/381645/) | AlanCat | king-slab 06 |
+| quarry king | [Gorillaschrei.wav](https://freesound.org/s/397054/) | J0ck0 | king-roar 01 |
+| quarry king | [Wood_Friction_Torque_Pressure_Rope.wav](https://freesound.org/s/403648/) | LamaMakesMusic | king-rope-breaks 04 |
+| quarry king | [22 Saltar Lazo.wav](https://freesound.org/s/443607/) | checholio | king-rope-air 04 |
+| quarry king | [43 Romper cuerda.wav](https://freesound.org/s/443833/) | checholio | king-rope-breaks 05 |
+| quarry king | [concrete cinder block drop on gravel.wav](https://freesound.org/s/452579/) | kyles | king-block-strikes 06 |
+| quarry king | [BODY FALL - V HVY - DIRT](https://freesound.org/s/504626/) | leonelmail | king-fall 01 |
+| quarry king | [Breath of cow.wav](https://freesound.org/s/51178/) | bodot | king-breath 02, king-cough 01, king-cough 02, king-fall 06 |
+| quarry king | [impact-stone-heavy.wav](https://freesound.org/s/513694/) | kasparsj | king-block-strikes 04 |
+| quarry king | [Gravel Falling](https://freesound.org/s/567249/) | iwanPlays | king-slab 05 |
+| quarry king | [big log on dirt throwing.wav](https://freesound.org/s/584891/) | KrystianPawlowski | king-block-strikes 07 |
+| quarry king | [boxing punching bag practice 2.wav](https://freesound.org/s/655328/) | 21100495 | king-fists-and-chest 05 |
+| quarry king | [Low Whoosh Bamboo 4](https://freesound.org/s/706679/) | Sadiquecat | king-rope-air 01 |
+| quarry king | [Body - Fall, heavy dangerous](https://freesound.org/s/734629/) | Vrymaa | king-fall 02 |
+| quarry king | [Stomp](https://freesound.org/s/784295/) | dilly_deelin | king-steps 04 |
+| quarry king | [Running barefoot](https://freesound.org/s/788636/) | fuckdazeshit | king-steps 05 |
+| quarry king | [ANMLWild_Elephant running by in dirt_CS_USC.flac](https://archive.org/details/SSE_Library_ANIMALS) | USC School of Cinematic Arts / Sunset Editorial | king-steps 01 |
+| quarry king | [FGHTBf_Fight and body falls on stone_CS_USC.flac](https://archive.org/details/SSE_Library_FIGHT) | USC School of Cinematic Arts / Sunset Editorial | king-fall 04 |
+| quarry king | [ROCKCrsh_Heavy stone falling onto stone_CS_USC.flac](https://archive.org/details/SSE_Library_ROCKS) | USC School of Cinematic Arts / Sunset Editorial | king-block-strikes 01 |
+| quarry king | [R23-49-Horse Breathing.flac](https://archive.org/details/Red_Library_Animals_Horses_4) | USC School of Cinematic Arts / Sunset Editorial | king-breath 05 |
+| quarry king | [R13-48-Horse Slow Approach and Loud Snort.flac](https://archive.org/details/Red_Library_Animals_Horses_2) | USC School of Cinematic Arts / Sunset Editorial | king-cough 03 |
+| quarry king | [R28-57-Dig Tunnel with Pick and Shovel.flac](https://archive.org/details/Red_Library_Tools) | USC School of Cinematic Arts / Sunset Editorial | king-slab 03 |
+| quarry king | [Bison rut (Yellowstone Sound Library)](https://www.nps.gov/yell/learn/photosmultimedia/sounds-bison.htm) | Jennifer Jerrett, National Park Service | king-roar 04 |
+| meadow | [Chinese silver grass  #3](https://bigsoundbank.com/miscanthus-sinensis-3-s1813.html) | Joseph Sardin | meadow-touch 04 |
+| meadow | [Chinese silver grass  #6](https://bigsoundbank.com/miscanthus-sinensis-6-s1816.html) | Joseph Sardin | meadow-grass 03 |
+| meadow | [french meadow on the ground.wav](https://freesound.org/s/529670/) | bruno.auzet | meadow-insects 02 |
+| meadow | [tall grass.wav](https://freesound.org/s/538410/) | artietheonemanpartie | meadow-touch 02 |
+| meadow | [Foley_Movement_High_Grass_Mono.wav](https://freesound.org/s/559082/) | Nox_Sound | meadow-touch 01 |
+| meadow | [Meadow prairie atmosphere with insect, subtle gust of wind, grass, cicada, distant bird in Agua Fría falls in Amazon rainforest](https://freesound.org/s/672330/) | felix.blume | meadow-air 04 |
+| meadow | [Distant Waterfall](https://freesound.org/s/740274/) | Skannemusic | meadow-far 01 |
+| meadow | [Tall Grass Brushing Together in the Wind with Small Waterfall master](https://freesound.org/s/818505/) | BenHarmSound | meadow-grass 02 |
