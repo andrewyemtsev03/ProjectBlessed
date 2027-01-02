@@ -37,6 +37,7 @@ export const VIEWS={
  foreman:{rest:{pitch:27,dist:19,fov:50,max:32},fight:{pitch:45,dist:20.8,fov:42,max:36}},
  /* one man, but his chips fly nine metres, and the blocks round him count */
  glasswings:{rest:{pitch:32,dist:15,fov:50,max:26},fight:{pitch:46,dist:15.5,fov:43,max:30}},
+ otters:{rest:{pitch:32,dist:16,fov:50,max:28},fight:{pitch:45,dist:16,fov:43,max:30}},
  mantis:{rest:{pitch:30,dist:15,fov:50,max:28},fight:{pitch:44,dist:16,fov:43,max:30}},
  nighthunter:{rest:{pitch:30,dist:15,fov:50,max:28},fight:{pitch:48,dist:16,fov:42,max:30}},
  mason:{rest:{pitch:28,dist:16,fov:50,max:28},fight:{pitch:44,dist:17,fov:42,max:32}},

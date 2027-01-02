@@ -7,7 +7,7 @@
 import {held} from './unheard.js';import {GreatSound,behind} from './great-snd.js';import {KingSound as Borrowed} from './quarryking-snd.js';
 export const LIST={'king-breath':3,'king-pant':3,'king-effort':3,'king-cough':6,'king-warn':1,'king-foot':5,'king-knuckle':6,'king-chest':3,'king-pound':4,'king-fists':3,'king-down':3,'king-touch':4,'king-grind':2,'king-drag':5,'king-slab':3,'king-burst':3,'king-sweep':3,'king-whip':2,'king-load':2,'king-tight':2,'king-fray':4,'king-part':1,'king-roar':1,'king-stagger':2,'king-guardian':2,'king-knees':2,'king-fall':2,'king-last':1,
  'club-air':3,/* wanted: rough air without a note, a weighted bundle on a thick frayed rope */'tyrant-flesh':5,'runner-body':3};
-const K=(n,o)=>['king-'+n,o];
+/* stone on stone and fists on it: hard and dry, nothing into the echo */const DRY=/^(slab|burst|touch|guardian|knuckle|pound|fists|down)$/,K=(n,o)=>['king-'+n,DRY.test(n)?{w:0,...o}:o];
 export const SAYS={
  step:[K('foot',{foot:1,far:16,g:.9})],knuckle:[K('knuckle',{foot:1,far:14,g:.7})],fall:[K('fall',{far:32}),K('last',{voice:4,wait:.95,far:16})],
  breath:[K('breath',{voice:0,far:16})],cough:[K('cough',{voice:1,far:24,g:1.1})],
