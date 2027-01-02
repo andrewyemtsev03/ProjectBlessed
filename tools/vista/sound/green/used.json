@@ -1019,6 +1019,15 @@
   "bsb_1632": [
    "west-ark-cloth 04"
   ],
+  "bsb_1787": [
+   "rows-linen 01"
+  ],
+  "bsb_1789": [
+   "rows-linen 03"
+  ],
+  "bsb_1791": [
+   "rows-linen 02"
+  ],
   "bsb_3002": [
    "green-insects 03"
   ],
@@ -1027,6 +1036,9 @@
   ],
   "bsb_3425": [
    "north-rope-pegs 02"
+  ],
+  "fs_140047": [
+   "watcher-seat 01"
   ],
   "fs_195193": [
    "west-ark-timbers 03"
@@ -1039,6 +1051,9 @@
   ],
   "fs_316728": [
    "north-log-steps 02"
+  ],
+  "fs_328436": [
+   "rows-boards 04"
   ],
   "fs_345846": [
    "gold-mill-sails 01"
@@ -1057,6 +1072,9 @@
   ],
   "fs_438357": [
    "west-ark-timbers 01"
+  ],
+  "fs_452553": [
+   "rows-keels 01"
   ],
   "fs_452621": [
    "slow-cord-knock 02"
@@ -1077,8 +1095,14 @@
   "fs_464799": [
    "slow-lapping 04"
   ],
+  "fs_481106": [
+   "rows-keels 02"
+  ],
   "fs_483123": [
    "slow-reeds-touch 01"
+  ],
+  "fs_493248": [
+   "rows-nets 03"
   ],
   "fs_508845": [
    "north-wood-ticks 02"
@@ -1095,6 +1119,9 @@
   "fs_530385": [
    "gold-chalk-steps 04"
   ],
+  "fs_530437": [
+   "watcher-plumb 01"
+  ],
   "fs_554128": [
    "north-log-slides 01"
   ],
@@ -1110,11 +1137,17 @@
   "fs_578136": [
    "north-log-steps 03"
   ],
+  "fs_583057": [
+   "watcher-masks 01"
+  ],
   "fs_612964": [
    "west-creek-wade 04"
   ],
   "fs_613567": [
    "slow-reeds-touch 05"
+  ],
+  "fs_637809": [
+   "rows-nets 01"
   ],
   "fs_638843": [
    "slow-mud-wade 01",
@@ -1154,17 +1187,26 @@
   "fs_761354": [
    "south-kiln-fire 01"
   ],
+  "fs_772129": [
+   "rows-nets 04"
+  ],
   "fs_779752": [
    "gold-straw-steps 01"
   ],
   "fs_783810": [
    "south-dye-drips 01"
   ],
+  "fs_797995": [
+   "watcher-seat 02"
+  ],
   "fs_801791": [
    "north-bark-steps 01"
   ],
   "fs_801818": [
    "north-log-slides 02"
+  ],
+  "fs_815316": [
+   "rows-boards 01"
   ],
   "fs_815419": [
    "south-pit-drip 03"
