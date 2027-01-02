@@ -4,7 +4,7 @@
 export const N=1024,SIZE=40,HALF=.44,HOLES=8,DENTS=4,FADE=20,cl=x=>x<0?0:x>1?1:x,ss=x=>{x=cl(x);return x*x*(3-2*x)};
 export class KingGround{
  constructor(w){this.w=w;const g=this.g=w.g,U=GPUTextureUsage;this.t=g.tex('the block\'s way',N,N,'rg8unorm',{usage:U.TEXTURE_BINDING|U.COPY_DST});this.m=new Uint8Array(N*N*2);this.at=null;this.last=null;this.age=0;this.any=false;this.holes=[];this.dents=[];this.f=new Float32Array(4+(HOLES+DENTS)*8);this.b=g.buf('the King\'s floor',this.f,GPUBufferUsage.UNIFORM);this.dirty=null;this.furrow=Array.from({length:64},(_,i)=>.55+.45*Math.abs(Math.sin(i*12.9898)*43758.5453%1))}
- async load(){const g=this.g,w=this.w;await g.load(['carve','king-ground']);this.p=g.draw('the King\'s floor',['king-ground'],{targets:['rgba16float'],blend:'over'});w.lays.push(p=>{const W=w.fight;if(!this.any||!W?.go||!this.at)return;this.p.use(p,{K:this.b,T:this.t,R:W.R,tGo:W.go,tD:w.pipe.gD,g0:w.pipe.g0,g1:w.pipe.g1});p.draw(3)});return this}
+ async load(){const g=this.g,w=this.w;await g.load(['carve','king-ground']);this.p=g.draw('the King\'s floor',['king-ground'],{targets:['rgba16float'],blend:'over'});w.lays.push(p=>{const W=w.fight;if(!this.any||!W?.go||!this.at||!this.p.p/* its shader is still being made */)return;this.p.use(p,{K:this.b,T:this.t,R:W.R,tGo:W.go,tD:w.pipe.gD,g0:w.pipe.g0,g1:w.pipe.g1});p.draw(3)});return this}
  clear(){this.m.fill(0);this.dirty=[0,0,N-1,N-1];this.last=null;this.at=null;this.any=false;this.holes=[];this.dents=[];this.lines=0}
  middle(x,z){if(this.at&&Math.hypot(x-this.at[0],z-this.at[1])<SIZE/2-1.5)return;/* out of the map: a new one, and the old line is given up */this.at=[x,z];this.m.fill(0);this.dirty=[0,0,N-1,N-1];this.last=null}
  lifts(){this.last=null}

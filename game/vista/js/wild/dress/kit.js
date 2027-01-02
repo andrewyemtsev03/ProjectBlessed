@@ -129,5 +129,9 @@ Object.assign(KIT,{drowned_face:set('drowned_face'),watch_masks:set('watch_masks
 Object.assign(KIT,{great_fig:set('great_fig',{under:true,crown:[24,60,36]}),fig_inn:set('fig_inn',{under:true,solid:[4.6,2.7]}),cairn_lamp:{file:'town/cairn-lamp',tint:[.92,.90,.84],grey:.3,solid:.42}});
 /* THE SAME PLANTS GONE DRY: the meadow's grasses golden, for the Long Gold and the edge of the marsh, and the reeds the colour of straw */
 for(const [n,tint] of [['meadow_grass',[2.35,1.72,.66]],['meadow_grass_b',[2.1,1.62,.70]],['meadow_grass_c',[2.2,1.66,.74]],['meadow_grass_d',[2.25,1.60,.62]],['reed',[1.55,1.22,.72]],['reed_b',[1.62,1.30,.80]]])KIT[n.replace('meadow_','dry_').replace('reed','dry_reed')]={...KIT[n],tint,grey:.12,maybe:undefined};
+/* WHAT LIES ON THE TRODDEN PLAIN: an ox that did not get up again, and what the herd drops */
+Object.assign(KIT,{ox_bones:{file:'court/props/ox_bones',tint:[.92,.88,.78]},ox_skull:{file:'court/props/ox_skull',tint:[.92,.88,.78]},limb_bones:{file:'sundial/ruins/limb_bones',tint:[.9,.86,.76]},ribs_loose:{file:'sundial/ruins/ribs_loose',tint:[.9,.86,.76]},dung:{file:'shore/rock',tint:[.21,.15,.09],moss:0,grey:.5,shade:false}});
+/* THE SUN TERRACES: the line of the next cut, five metres to a piece, its peg at -x; and the white stone at the end of every step */
+Object.assign(KIT,{mark_rope:works('mark_rope'),mark_peg:works('mark_peg',{of:'wood'}),end_stone:{file:'world/green/block/block',tint:[1.22,1.17,1.06],grey:.3,moss:.06}});
 /* from how far off each shorter list is taken, in lengths of the thing itself; beyond the last it is not drawn */
 export const FAR=[9,26,70,230];
