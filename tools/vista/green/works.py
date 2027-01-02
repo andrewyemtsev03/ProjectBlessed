@@ -107,6 +107,9 @@ def ground_pictures():
     u=np.arange(w)[None,:]/w;A2=A*cl((1-u-(noise(h,w,px*.35,R)-.5)*.5-(noise(h,w,px*.03,R)-.5)*.35-.12)/.12);write('track_end',C,A2,gx,gy)
 def stone_picture():
     E=tone(pic('yard-break'),.85,.82,(1.05,1,.90));n=E.shape[0];m=n//8;C=E[:n-m].copy();t=cl(np.arange(m)/m)[:,None,None];C[:m]=C[:m]*t+E[n-m:]*(1-t);D=C[:,:n-m].copy();t=t.transpose(1,0,2);D[:,:m]=D[:,:m]*t+C[:,n-m:]*(1-t);D=np.asarray(im(D).resize((1024,1024),Image.LANCZOS),'f4')/255;g=np.pad(D,((8,8),(8,8),(0,0)),'wrap');gx,gy=relief(g,np.ones(g.shape[:2]),2.2,1.6);write('broken',D,np.ones((1024,1024)),gx[8:-8,8:-8],gy[8:-8,8:-8])
+def break_pictures():# what was broken today: rubble (a metre and a quarter), a split face (half a metre)
+    for n,w,k in(('rubble',.55,2.6),('split',.60,4.2)):
+        E=pic('rock-'+n);m=E.shape[0]//10;t=cl(np.arange(m)/m)[:,None,None];C=E[:-m].copy();C[:m]=C[:m]*t+E[-m:]*(1-t);D=C[:,:-m].copy();t=t.transpose(1,0,2);D[:,:m]=D[:,:m]*t+C[:,-m:]*(1-t);D=np.asarray(im(D).resize((1024,1024),Image.LANCZOS),'f4')/255;D=cl(D.mean()*(D/D.mean())**(1.15 if n=='rubble' else 1.9));D=tone(D,.8,w/float(D.mean()),(1.03,1.,.925));D=D/D.mean((0,1))*w*np.array([1.075,1.,.85]);g=np.pad(D,((8,8),(8,8),(0,0)),'wrap');gx,gy=relief(g,np.ones(g.shape[:2]),k,1.2);write(n,D,np.ones((1024,1024)),gx[8:-8,8:-8],gy[8:-8,8:-8])
 def wood_pictures():# left: bark-less timber, three wide four high..: upper three quarters the wood (grain along u, repeats), under it the four ends
     E=tone(pic('yard-wood'),.95,.86,(1.02,1,.97));n=E.shape[0];m=n//8;C=E[:,:n-m].copy();t=cl(np.arange(m)/m)[None,:,None];C[:,:m]=C[:,:m]*t+E[:,n-m:]*(1-t);D=C[:n-m].copy();t=t.transpose(1,0,2);D[:m]=D[:m]*t+C[n-m:]*(1-t);D=np.asarray(im(D).resize((1024,1024),Image.LANCZOS),'f4')/255;g=np.pad(D,((8,8),(8,8),(0,0)),'wrap');gx,gy=relief(g,np.ones(g.shape[:2]),2.4,1.);write('timber',D,np.ones((1024,1024)),gx[8:-8,8:-8],gy[8:-8,8:-8])
     F=tone(np.asarray(Image.open(os.path.join(art,'yard-ends.webp')).convert('RGB').resize((1024,1024),Image.LANCZOS),'f4')/255,.9,.84);gx,gy=relief(F,np.ones((1024,1024)),2.,1.);write('ends',F,np.ones((1024,1024)),gx,gy)
@@ -216,19 +219,53 @@ def stone(R,size,n=14,flat_=1.,col=1.):
     if size>.34:return boulder(R,size,flat_,col)
     big=False;k=.8# one broken stone: the hull of a few points, its faces sharp
     p=unit(R.normal(size=(n,3)))*R.uniform(.80 if big else .72,1,(n,1))*(1-(.20*cl(np.sin(np.arange(n)*9.1))[:,None] if big else 0))*np.array([1,.62*flat_,.72])*size/2;h=ConvexHull(p);T=p[h.simplices];c=np.cross(T[:,1]-T[:,0],T[:,2]-T[:,0]);N=np.repeat(unit(c)[:,None],3,1);ax=abs(unit(c)).argmax(1);o=R.uniform(0,1,2);U=np.stack([T[i][:,[(1,2),(0,2),(0,1)][ax[i]]]/k+o for i in range(len(T))]);return part('stones','broken',T,N,U,np.arange(len(T)*3),col*R.uniform(.88,1.1))
+def shard(R,size,flat_=.45,col=1.,skin='split'):# a piece broken off: level faces that meet in sharp edges: a slab between two planes, its sides struck off one by one
+    from scipy.spatial import HalfspaceIntersection as HS
+    k=int(R.integers(4,7));a=(np.arange(k)+R.uniform(-.32,.32,k))/k*2*np.pi+R.uniform(0,6);up=R.uniform(-.9,.9,k);H=[[*(unit(np.array([R.normal()*.16,s,R.normal()*.16]))),-flat_*.5*R.uniform(.7,1.1)] for s in(-1,1)]+[[*unit(np.array([math.cos(t),u,math.sin(t)])),-R.uniform(.24,.54)*(1 if i%2 else .74)] for i,(t,u) in enumerate(zip(a,up))]+[[*unit(R.normal(size=3)),-R.uniform(.36,.46)] for _ in range(2)]
+    p=HS(np.array(H),np.zeros(3)).intersections;p=p[np.unique(np.round(p,4),axis=0,return_index=True)[1]];h=ConvexHull(p);T=p[h.simplices]*size;n=h.equations[:,:3];N=np.repeat(n[:,None],3,1);ax=abs(n).argmax(1);o=R.uniform(0,1,2);U=np.stack([T[i][:,[(1,2),(0,2),(0,1)][ax[i]]]/.5+o+ax[i]*.37 for i in range(len(T))]);sh=.95+.12*np.sin(np.round(n@np.array([3.1,7.7,5.3]),2)*9);return part('stones',skin,T,N,U,np.arange(len(T)*3),np.repeat(sh,3)[:,None]*col*np.ones(3))
+def cleave(L,n,d,R,rough=.03):# a body struck along a plane: what lies before it stays, and where it parted there is a fresh face
+    n=unit(np.asarray(n,float));u=unit(np.cross(n,[.3,.8,.5]));v=np.cross(n,u);E=np.stack([u,v,n]);o=[];S=[]
+    for p in L:
+        q=part(p['node'],p['skin'],p['P']@E.T,p['N']@E.T,p['U'],p['I']);z=q['P'][:,2][q['I']]
+        if (z<d).all():o.append(p);continue
+        if (z>=d).all():continue
+        c,g=clip_z(q,lambda x:d+0*x,-1)
+        if len(c['I'])==0:continue
+        c.update(node=p['node'],skin=p['skin'],P=(c['P']@E).astype('f4'),N=(c['N']@E).astype('f4'),C=np.broadcast_to(p['C'][0],c['P'].shape).copy());o.append(c)
+        if len(g):S.append(g.reshape(-1,2))
+    if S:
+        g=np.concatenate(S);m=(g.min(0)+g.max(0))/2;a=np.arctan2(g[:,1]-m[1],g[:,0]-m[0]);w=float(np.ptp(g,axis=0).max());K=44;t=np.round((a+np.pi)/(2*np.pi)*K).astype(int)%K;far=np.hypot(*(g-m).T);ring=[g[np.where(t==i)[0][far[t==i].argmax()]] for i in range(K) if (t==i).any()]
+        if len(ring)>4 and w>.02:
+            g=np.array(ring);k=len(g);ph=R.uniform(0,6.28,6);F=R.normal(size=(6,2))*np.array([3,3,6,6,11,11])[:,None]/w;ho=lambda q:np.abs(np.sin(q@F.T+ph)).mean(1)*w*rough*2.2;P=[];U=[]
+            for f in(1,.72,.38):q=m+(g-m)*f;P.append(np.c_[q,d-ho(q)*(f<1)]);U.append(q)
+            P.append(np.c_[m[None],d-ho(m[None])]);U.append(m[None]);P=np.concatenate(P);U=np.concatenate(U);I=[]
+            for r in range(2):
+                for i in range(k):j=(i+1)%k;I+=[(r*k+i,r*k+j,r*k+k+j),(r*k+i,r*k+k+j,r*k+k+i)]
+            I+=[(2*k+i,2*k+(i+1)%k,3*k) for i in range(k)];T=P[np.array(I)];c=np.cross(T[:,1]-T[:,0],T[:,2]-T[:,0]);c*=np.sign(c[:,2:3]+1e-12);N=np.repeat(unit(c)[:,None],3,1)*.7+np.array([0,0,.3]);o.append(part('stones','split',T.reshape(-1,3)@E,N.reshape(-1,3)@E,U[np.array(I)].reshape(-1,2)/.5+R.random(2),np.arange(len(T)*3),R.uniform(.98,1.10)))
+    return o
+def chunk(R,size,B):# a piece of the yard's own block: its dressed old skin on one side, everywhere else the break
+    e=unit(np.array([R.choice([-1,1]),1,R.choice([-1,1])])*np.array([R.uniform(.5,1),R.uniform(.55,1),R.uniform(.5,1)]));c=B['P'][int((B['P']/np.ptp(B['P'],axis=0)@e+R.normal(size=len(B['P']))*.07).argmax())].astype(float)-e*size*.26;g=(np.arange(10)+.5)/10;th=np.arange(10)*2.39996;ns=np.stack([np.sqrt(1-(1-2*g)**2)*np.cos(th),1-2*g,np.sqrt(1-(1-2*g)**2)*np.sin(th)],1)+R.normal(size=(10,3))*.24;L=[dict(B,node='stones',skin='block')]
+    near=(np.linalg.norm(B['P'][B['I']]-c,axis=2).min(1)<size*1.3);J,inv=np.unique(B['I'][near],return_inverse=True);L=[part('stones','block',B['P'][J],B['N'][J],B['U'][J],inv.reshape(-1,3),1.04)]
+    for n in ns[R.permutation(10)]:n=unit(n);L=cleave(L,n,float(c@n)+size*R.uniform(.30,.50),R)
+    A=np.concatenate([p['P'] for p in L]);m=(A.min(0)+A.max(0))/2;k=size/np.ptp(A,axis=0).max();return[move(p,None,-m*k,k) for p in L]
 def heaps():
-    def heap(name,a,b,h,seed,nt,classes,peak=1.25):
-        R=rnd(seed);ph=R.uniform(0,6.28,5);rim=lambda t:1+.10*np.sin(2*t+ph[0])+.07*np.sin(3*t+ph[1])+.05*np.sin(5*t+ph[2])+.03*np.sin(9*t+ph[3]);bump=R.uniform(0,6.28,(7,3));Fq=R.uniform(1.5,6,(7,2))/max(a,.8)*1.3
-        def top(x,z):
-            t=np.arctan2(z/b,x/a);r=np.hypot(x/a,z/b)/rim(t);y=h*np.maximum(0,1-r**1.05)**peak*(1+.0*r)*1.0;s=sum(np.sin(x*Fq[i,0]+z*Fq[i,1]+bump[i,0]) for i in range(7))/7;return y*(1+.45*s)+.05*s*np.maximum(0,1-r)-np.maximum(0,r-.96)*.35-.008
-        nr=max(7,nt//5);t=np.arange(nt+1)/nt*2*np.pi;r=(np.arange(nr+1)/nr)**.85*1.08;TT,RR=np.meshgrid(t,r);k=RR*rim(TT);X=np.cos(TT)*a*k;Z=np.sin(TT)*b*k;Y=top(X,Z);e=.02;N=np.stack([-(top(X+e,Z)-top(X-e,Z))/2/e,np.ones_like(X),-(top(X,Z+e)-top(X,Z-e))/2/e],-1);o=(np.arange(nr)[:,None]*(nt+1)+np.arange(nt)).ravel();q=part('heap','chip',np.stack([X,Y,Z],-1),unit(N),np.stack([X,Z*1.0+Y*.6],-1)/2.5,np.concatenate([np.stack([o,o+nt+1,o+1],1),np.stack([o+1,o+nt+1,o+nt+2],1)]),(.92+.14*cl(Y/h))[...,None].reshape(-1,1));L=[q]
-        for n,(s0,s1),out,fl,pts,sunk in classes:
+    B=glb('block');B['I']=np.asarray(B['I']);small=np.array([.72,.80,.72]);Bk=dict(B,P=B['P']*small.astype('f4'))
+    def heap(name,a,b,h,seed,nt,classes,peak=1.15,big=(),lop=0.):
+        R=rnd(seed);ph=R.uniform(0,6.28,6);rim=lambda t:1+.10*np.sin(2*t+ph[0])+.07*np.sin(3*t+ph[1])+.05*np.sin(5*t+ph[2])+.04*np.sin(9*t+ph[3])+.03*np.sin(17*t+ph[4]);bump=R.uniform(0,6.28,7);Fq=R.uniform(1.5,6,(7,2))*R.choice([-1,1],(7,2))/max(a,.8)*1.3
+        def top(x,z):# tipped out basket after basket: a long side where it slid, a short one
+            t=np.arctan2(z/b,x/a);r=np.hypot(x/a-lop*np.maximum(0,1-np.hypot(x/a,z/b)),z/b)/rim(t);y=h*np.maximum(0,1-r)**peak;s=sum(np.sin(x*Fq[i,0]+z*Fq[i,1]+bump[i]) for i in range(7))/7;return y*(1+.55*s)+.06*min(h,.8)*s*np.maximum(0,1-r)-np.maximum(0,r-.94)*.35-.008
+        nr=max(8,nt//4);t=np.arange(nt+1)/nt*2*np.pi;r=(np.arange(nr+1)/nr)**.85*1.05;TT,RR=np.meshgrid(t,r);k=RR*rim(TT);X=np.cos(TT)*a*k;Z=np.sin(TT)*b*k;Y=top(X,Z);e=.02;N=np.stack([-(top(X+e,Z)-top(X-e,Z))/2/e,np.ones_like(X),-(top(X,Z+e)-top(X,Z-e))/2/e],-1);o=(np.arange(nr)[:,None]*(nt+1)+np.arange(nt)).ravel();L=[part('heap','rubble',np.stack([X,Y,Z],-1),unit(N),np.stack([X,Z],-1)/1.25+.2,np.concatenate([np.stack([o,o+nt+1,o+1],1),np.stack([o+1,o+nt+1,o+nt+2],1)]),(.80+.22*cl(Y/h))[...,None].reshape(-1,1))]
+        def lay(parts,s,x,z,sunk,tilt,high):
+            y=max(0,float(top(np.array(x),np.array(z))));g=unit(np.array([-(top(x+.05,z)-top(x-.05,z))/.1,1.,-(top(x,z+.05)-top(x,z-.05))/.1]));M=rot('z',-math.asin(cl(g[0],-.9,.9)))@rot('x',math.asin(cl(g[2],-.9,.9)))@rot('x',R.normal()*tilt)@rot('z',R.normal()*tilt)@rot('y',R.uniform(0,6.28))
+            for p in parts:L.append(move(p,M,(x,y+high*(.5-sunk),z)))
+        for n,(s0,s1),(r0,r1),fl,sunk,tilt in classes:
             for i in range(n):
-                u=math.sqrt((i+.5)/n)*out;t_=i*2.39996+R.uniform(-.5,.5);x,z=math.cos(t_)*a*u*rim(t_),math.sin(t_)*b*u*rim(t_);s=R.uniform(s0,s1);y=max(0,float(top(np.array(x),np.array(z))));g=np.array([-(top(x+.05,z)-top(x-.05,z))/.1,1.,-(top(x,z+.05)-top(x,z-.05))/.1]);g=unit(g);A=rot('y',R.uniform(0,6.28));M=rot('z',-math.asin(cl(g[0],-.9,.9)))@rot('x',math.asin(cl(g[2],-.9,.9)))@rot('x',R.normal()*.35)@rot('z',R.normal()*.35)@A;L.append(move(stone(R,s,pts,fl),M,(x,y+s*.31*fl*(1-sunk*2),z)))
+                u=math.sqrt(r0*r0+(r1*r1-r0*r0)*(i+.5)/n);t_=i*2.39996+R.uniform(-.6,.6);s=s0+(s1-s0)*R.random()**1.8;f=fl*R.uniform(.42,1.15);lay([shard(R,s,f,R.choice([.86,.95,1.02,1.09]))],s,math.cos(t_)*a*u*rim(t_),math.sin(t_)*b*u*rim(t_),sunk,tilt,s*f*.8)
+        for s,u,t_ in big:lay(chunk(R,s,Bk),s,math.cos(t_)*a*u*rim(t_),math.sin(t_)*b*u*rim(t_),.22,.25,s*.72)
         write_model(name,L)
-    heap('chip_heap_s',.62,.52,.24,31,40,[(150,(.05,.12),1.25,.35,8,.3),(16,(.12,.19),1.1,.5,10,.3)])
-    heap('chip_heap_m',1.35,1.10,.55,32,56,[(330,(.06,.15),1.15,.35,8,.3),(40,(.15,.28),1.05,.5,12,.3)])
-    heap('chip_heap_l',2.9,2.0,1.05,33,72,[(330,(.08,.20),1.12,.35,8,.3),(90,(.20,.42),1.02,.6,14,.3),(17,(.50,.95),.80,.85,24,.25)],1.15)
+    heap('chip_heap_s',.62,.52,.25,31,36,[(85,(.05,.13),(0,.95),.34,.25,.35),(75,(.03,.10),(.85,1.28),.35,.1,.2),(9,(.14,.22),(.2,1.0),.4,.25,.3)])
+    heap('chip_heap_m',1.35,1.10,.55,32,52,[(170,(.07,.19),(0,1.),.36,.25,.35),(130,(.04,.13),(.86,1.2),.36,.1,.2),(28,(.18,.34),(.2,1.0),.42,.25,.3)],lop=.15)
+    heap('chip_heap_l',2.9,2.0,1.15,33,72,[(330,(.09,.26),(0,1.),.38,.25,.35),(190,(.05,.16),(.88,1.14),.36,.1,.2),(70,(.24,.46),(.15,1.03),.45,.25,.3)],1.05,[(.98,.80,.5),(.72,.97,1.05),(.62,.62,.15),(.86,.50,2.5),(.70,.88,2.15),(1.05,.90,3.5),(.60,1.06,3.95),(.66,.66,4.3),(.90,.86,5.3),(.58,1.02,5.75),(.80,.28,5.0),(.56,.35,1.2)],lop=.18)
 def log(node,C,r,R,cells=True,K=14,grow=None):# a round timber along the line C, its ends sawn
     C=np.asarray(C,float);r=np.broadcast_to(np.asarray(r,float),len(C)).copy();r=r*(1+R.normal(size=len(C))*.018);p=tube(node,'timber',C,r,K,1.,1.);u=p['U'].copy();o=R.uniform(0,1,2);c=2*math.pi*float(r.mean())/1.2;p['U']=np.stack([u[:,1]/1.2+o[0],u[:,0]*max(.25,c)+o[1]],1).astype('f4');p['C'][:]=R.uniform(.86,1.1);L=[p]
     for e,i in((0,0),(1,len(C)-1)):
@@ -309,6 +346,6 @@ def lashing():# over `block` at y 1.35 on `sledge`, same place and turn as both
     for x,dx in((-1.10,-.2),(2.15,.25)):# loose ends
         o,i,y=beam(x,1);C=spline([(x,y-.45,o+.05),(x+dx*.3,y-.75,o+.11),(x+dx*.7,.12,o+.20),(x+dx*1.6,.05,o+.50),(x+dx*3.6,.05,o+.66)],.08);L.append(tube('ropes','rope',C,r));L+=fray('ropes',C[-1],C[-1]-C[-3],R,r,10,.25,0,0.)
     write_model('sledge_lashing',L)
-MODELS=dict(king_ropes=king_ropes,king_rope_ends=king_rope_ends,king_hair=king_hair,ground=lambda:(flat('yard_ground','yard_ground',5.,3.8),flat('yard_ground_b','yard_ground_b',4.2,2.4)),tracks=tracks,heaps=heaps,timber=timber,wedges=wedges,rollers=block_on_rollers,lashing=lashing);PICS=dict(p_ground=ground_pictures,p_stone=stone_picture,p_wood=wood_pictures,p_hair=hair_picture,p_worn=groove_picture)
+MODELS=dict(king_ropes=king_ropes,king_rope_ends=king_rope_ends,king_hair=king_hair,ground=lambda:(flat('yard_ground','yard_ground',5.,3.8),flat('yard_ground_b','yard_ground_b',4.2,2.4)),tracks=tracks,heaps=heaps,timber=timber,wedges=wedges,rollers=block_on_rollers,lashing=lashing);PICS=dict(p_ground=ground_pictures,p_stone=stone_picture,p_break=break_pictures,p_wood=wood_pictures,p_hair=hair_picture,p_worn=groove_picture)
 if __name__=='__main__':# a word or more: only those
     ask=sys.argv_;[f() for n,f in {**PICS,**MODELS}.items() if not ask or n in ask]

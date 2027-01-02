@@ -11,6 +11,7 @@ def cutout(n,w,h):a=Image.open(os.path.join(art,n+'.webp')).convert('RGBA').resi
 def pictures():
     S=Image.open(RAW+'/fern-trunk/stem_c.png').convert('RGB');S=S.crop((0,20,S.width,1190)).rotate(90,expand=True);F=square1(np.asarray(S,'f4')/255,1024,1024,10);g=F.mean(-1,keepdims=True);F=F/np.maximum(g,.02)*np.where(g>.34,.34+(g-.34)*.42,g);put('fernbark',tone(F,.66,1.0),2.6)
     c,a=cutout('camp-fern-end',512,512);put('fernend',tone(bleed(c,a),.8,.9),2.)
+    put('fernroots',tone(square1(pic('fern-roots')),.46,1.45,(1.02,1.,.90)),2.6);c,a=cutout('fern-tufts',1024,683);put('ferntufts',tone(bleed(c,a),.46,1.25,(1.02,1.,.90)),2.,1.2,a);c,a=cutout('fern-hewn',768,768);put('fernhewn',tone(bleed(c,a),.85,.92),2.6,1.2,a);put('torn',tone(square1(pic('wood-torn')),.66,1.28,(1.,1.,1.)),3.)
     c,a=cutout('camp-hide',1024,1024);put('hide',tone(bleed(c,a),.62,.90,(1.,.99,.93)),1.5,1.5,a);c,a=cutout('camp-shells',1024,768);put('shells',tone(bleed(c,a),.85,.92),2.2,1.2,a)
     put('midden',tone(square1(pic('camp-midden')),.85,.85),2.6);put('hemp',tone(square1(pic('camp-hemp')),.72,1.18),2.)
     R=rnd(3);n=256;h=noise(n,n,40,R,True)*.5+noise(n,n,9,R,True)*.5;rust=cl((noise(n,n,30,R,True)*.6+noise(n,n,7,R,True)*.4-.5)*5)[...,None];put('iron',(np.array([.25,.245,.24])*(1-rust)+np.array([.33,.20,.12])*rust)*(.75+.5*h[...,None]),3.)
@@ -136,22 +137,42 @@ def hide_frame():
         L.append(cord([p+B.n*.008-out_*.0,(p+f)/2+B.n*.03,f+B.n*.066,f+out_*.066,f-B.n*.05],.0095,R,step=.06,K=5,col=1.05));L.append(lash(f,V(1,0,0) if e else B.u,.062,R,2,.010))
     for i in range(3):L.append(move(stone(R,R.uniform(.16,.22),12,.5),rot('y',i*2.),(-.35+i*.33+R.normal()*.05,.04,1.25+R.normal()*.08)))# scrapers
     write_model('hide_frame',L)
-def fernlog(R,a,b,r,cap=(1,1),K=16):# a trunk of the tree fern, its scars standing out
-    a,b=V(*a),V(*b);C=even(np.array([a,b]),.085);n=len(C);t=np.linspace(0,1,n);s=unit(np.cross(b-a,[0,1,0]));C=C+s*(np.sin(t*np.pi)*R.normal()*.05)[:,None]+V(0,1,0)*(np.sin(t*np.pi*1.3)*R.normal()*.008)[:,None];p=tube('logs','fernbark',C,r*(1.05-.10*t),K,1.46);B_=np.asarray(Image.open(f'{OUT}/fernbark_c.png').convert('L').resize((128,128),Image.BOX),'f4')/255;B_=blur(B_,1.5);o=R.random(2);u=p['U'];U=np.stack([u[:,1]*.24/.24+o[0],u[:,0]+o[1]],1);h=B_[(U[:,1]%1*127).astype(int),(U[:,0]%1*127).astype(int)]-B_.mean();p['P']=(p['P']+p['N']*(h*.13)[:,None]).astype('f4');p['P'].reshape(n,K+1,3)[:,K]=p['P'].reshape(n,K+1,3)[:,0];p['U']=U.astype('f4');p['C'][:]=R.uniform(.95,1.2);L=[p]
-    for e,i in((0,0),(1,n-1)):
-        ring=p['P'].reshape(n,K+1,3)[i];m=unit(C[i]-C[1 if e==0 else -2]);A=np.arange(K+1)/K*2*np.pi;rr=np.linspace(.5,1,2);c=C[i]+m*.01;P=np.vstack([ring+m*.004,[c]]);U=np.vstack([np.stack([.5+np.cos(A)*.47,.5+np.sin(A)*.47],1),[[.5,.5]]]);L.append(part('logs','fernend',P,np.broadcast_to(m,P.shape),U,[(k,k+1,K+1) for k in range(K)],1.15))
+def fernlog(R,a,b,r,K=20):# a trunk of the tree fern: a mantle of roots that swells toward its foot (a), the stubs of old stalks standing out of it above, its ends struck off with the axe
+    a,b=V(*a),V(*b);d=unit(b-a);l=np.linalg.norm(b-a);C=even(np.array([a,b]),.10);n=len(C);t=np.linspace(0,1,n);s=unit(np.cross(d,[0,1,0]));up=np.cross(s,d);C=C+s*(np.sin(t*np.pi)*R.normal()*.045)[:,None];A=np.arange(K+1)/K*2*np.pi;ph=R.uniform(0,6.28,8);L=[]
+    def rad(t,A):return r*(.95+.17*(1-t)**2.2+.040*np.sin(A*2+t*3+ph[0])+.035*np.sin(A*3-t*9+ph[1])+.030*np.sin(A*5+t*17+ph[2])+.028*np.sin(A*7-t*31+ph[3])+.03*np.sin(t*23+ph[4]))
+    def at(i_t,A,h=0.):c=np.stack([np.interp(i_t,t,C[:,k]) for k in range(3)],-1);o=s*np.cos(A)[...,None]+up*np.sin(A)[...,None];return c+o*(rad(i_t,A)+h)[...,None],o
+    T,Q=np.meshgrid(t,A,indexing='ij');Q=Q.copy();Q[:,-1]=Q[:,0]+0;P,o_=at(T,Q);P[:,-1]=P[:,0];e=.01;dt=(at(np.clip(T+e,0,1),Q)[0]-at(np.clip(T-e,0,1),Q)[0]);da=at(T,Q+.05)[0]-at(T,Q-.05)[0];N=np.cross(dt,da);N*=np.sign((N*o_).sum(-1,keepdims=True));o=(np.arange(n-1)[:,None]*(K+1)+np.arange(K)).ravel();L.append(part('logs','fernroots',P,N,np.stack([np.broadcast_to(np.arange(K+1)/K*2,T.shape)+R.random(),T*l/.72],-1),np.concatenate([np.stack([o,o+K+1,o+1],1),np.stack([o+1,o+K+1,o+K+2],1)]),R.uniform(.95,1.12)))
+    tip=lambda e_:np.array([.5,.5])+e_*.05
+    ns=int(l*26)
+    for i in range(ns):# stubs, in the steep spirals in which the leaves stood; none where the mantle is thick
+        q=.22+.75*(i+.5)/ns+R.normal()*.006;w=i*2.39996+ph[5]+R.normal()*.12
+        if R.random()>cl((q-.22)*1.5):continue
+        p,o1=at(V(q),V(w));p,o1=p[0] if p.ndim>1 else p,o1[0] if o1.ndim>1 else o1;k=unit(o1*.80+d*.62);m=R.uniform(.025,.065);z=R.uniform(.021,.033);side=np.cross(k,d);side=unit(side);v=np.cross(side,k);g=np.arange(7)/6*2*np.pi;ring=side*np.cos(g)[:,None]*z*1.35+v*np.sin(g)[:,None]*z*.75;lo=p-k*.03+ring*1.25;hi=p+k*m+ring+d[None]*np.sin(g)[:,None]*z*.5;PP=np.vstack([lo,hi]);NN=np.vstack([ring,ring]);L.append(part('logs','fernroots',PP,NN,np.stack([np.r_[g,g]/20,np.r_[g*0,g*0+.15]],1)+R.random(2),[(j,j+1,j+8) for j in range(6)]+[(j,j+8,j+7) for j in range(6)],V(1.25,1.12,.92)));cc=hi.mean(0);L.append(part('logs','fernhewn',np.vstack([hi,[cc]]),np.broadcast_to(k,(8,3)),np.vstack([V(.53,.52)+np.stack([np.cos(g),np.sin(g)],1)*.05,[[.53,.52]]]),[(j,j+1,7) for j in range(6)],R.uniform(.72,1.0)))
+    for i in range(int(l*15)):# roots that have come loose, hanging
+        q=R.random()**1.35;w=R.uniform(0,2*np.pi);p,o1=at(V(q),V(w),.004);p=p.reshape(3);o1=o1.reshape(3);f=unit(-d*.75+o1*.10+np.cross(d,o1)*R.normal()*.5) if R.random()<.6 else unit(V(0,-1,0)+o1*.6-d*.3);j=int(R.integers(4));h=R.uniform(.20,.42);wd=h*.45;sd=unit(np.cross(f,o1));G=[];U=[]
+        for y in range(4):
+            v=y/3
+            for x in(-1,1):
+                g=p+f*h*v+sd*x*wd*.5+o1*(.010+.022*v*v)+V(0,-.05*v*v,0);r_=g-np.interp(1,[1,2],[0,0]);c=C[np.argmin(((C-g)**2).sum(1))];rr=np.linalg.norm(g-c);g=c+(g-c)*max(1,(r*.99)/max(rr,1e-6)) if q>.03 else g;g[1]=max(g[1],.012);G.append(g);U.append(((j+.5+x*.46)/4,.02+v*.90))
+        I=[(y*2+a_,y*2+b_,y*2+c_) for y in range(3) for a_,b_,c_ in((0,1,3),(0,3,2))];c=R.uniform(.8,1.1);m=part('logs','ferntufts',G,np.broadcast_to(o1,(8,3)),U,I,c);L.append(m);b2={**m,'I':m['I'][:,::-1].copy(),'P':(m['P']-o1*.003).astype('f4')};L.append(b2)
+    for e_,i,sg in((0,0,-1),(1,n-1,1)):# the axe came from two sides: broad facets that meet in a ridge
+        c=C[i];m=d*sg;R0=rad(V(float(e_)),A[:-1]);nf=5;fa=R.uniform(0,6.28)+np.arange(nf)*2*np.pi/nf+R.normal(size=nf)*.2;fl=R.uniform(.25,.75,nf);rs=(0,.25,.5,.75,1.,1.16);KK=K;P=[];U=[]
+        for q in rs:
+            for k in range(KK):
+                w=A[k];x,y=math.cos(w)*q,math.sin(w)*q;dp=min(.52+fl[j]*.0-fl[j]*(x*math.cos(fa[j])+y*math.sin(fa[j])) for j in range(nf))*r*.62 if q<1.05 else -.05;P.append(c+(s*math.cos(w)+up*math.sin(w))*R0[k]*q+m*(max(dp,-.02)+.006));U.append((.5+x*.432,.5-y*.432))
+        I=[(a_*KK+k,a_*KK+(k+1)%KK,(a_+1)*KK+(k+1)%KK) for a_ in range(len(rs)-1) for k in range(KK)]+[(a_*KK+k,(a_+1)*KK+(k+1)%KK,(a_+1)*KK+k) for a_ in range(len(rs)-1) for k in range(KK)];P=np.array(P);U=np.array(U);I=np.array(I);X=P[I];cr=np.cross(X[:,1]-X[:,0],X[:,2]-X[:,0]);ok=np.linalg.norm(cr,axis=1)>1e-9;I,X,cr=I[ok],X[ok],cr[ok];cr*=np.sign((cr*m).sum(1))[:,None];L.append(part('logs','fernhewn',X.reshape(-1,3),np.repeat(unit(cr)[:,None],3,1),U[I].reshape(-1,2),np.arange(len(I)*3),1.12))
     return L
 def fern_logs():
-    R=rnd(341);L=[];r=.215;l=3.3
+    R=rnd(341);L=[];r=.205;l=3.3
     for x in(-1.0,1.0):L+=pole((x,.07,-.85),(x,.07,.85),.075,R)
     for row,n in enumerate((3,2,1)):
-        for i in range(n):z=(i-(n-1)/2)*r*2.10;y=.15+r+row*r*1.80;s=R.uniform(-.16,.16);k=r*R.uniform(.93,1.04);f=R.choice([-1,1]);L+=fernlog(R,(-f*l/2+s,y,z),(f*l/2*R.uniform(.9,1.02)+s,y,z+R.normal()*.01),k)
+        for i in range(n):z=(i-(n-1)/2)*r*2.16;y=.16+r+row*r*1.84;s=R.uniform(-.14,.14);f=R.choice([-1,1]);L+=fernlog(R,(-f*l/2+s,y,z),(f*l/2*R.uniform(.88,1.)+s,y,z+R.normal()*.02),r*R.uniform(.94,1.03))
     for x in(-.95,1.05):
-        for s in(-1,1):L+=pole((x,-.05,s*(r*3.55)),(x+R.normal()*.02,.92,s*(r*3.4)),.040,R,K=8)
-        t=[(x,.62,r*3.5),(x+.02,1.02,r*2.0),(x,1.36,0),(x-.02,1.02,-r*2.0),(x,.62,-r*3.5)];L.append(cord(t,.024,R,step=.1))
-    L+=fernlog(R,(-1.75,.20,1.55),(.95,.20,1.15),.205)# one still to be laid on
-    # leaf stalks hewn off it
-    for i in range(26):x,z=R.uniform(-1.6,1.7),R.uniform(1.0,2.0);a=R.uniform(0,6.28);h=R.uniform(.10,.26);d=V(math.cos(a),0,math.sin(a))*h;p=V(x,.025,z);L.append(tube('logs','fernbark',np.array([p,p+d*.5+V(0,.01,0),p+d]),np.array([.022,.019,.008]),K=5,turn=1.46,col=1.25))
+        for s in(-1,1):L+=pole((x,-.05,s*(r*3.75)),(x+R.normal()*.02,.92,s*(r*3.6)),.040,R,K=8)
+        t=[(x,.62,r*3.7),(x+.02,1.05,r*2.2),(x,1.40,0),(x-.02,1.05,-r*2.2),(x,.62,-r*3.7)];L.append(cord(t,.026,R,step=.1))
+    L+=fernlog(R,(-1.68,.215,1.55),(.90,.20,1.15),.20)# one still to be laid on
+    for i in range(64):# what the axe threw out: pale chips of the pith by its ends, and cut stalks
+        x0,z0=((-1.85,1.55),(1.10,1.15),(1.85,.3))[i%3];x,z=x0+R.normal()*.24,z0+R.normal()*.24;q=shard(R,R.uniform(.05,.14),.28,R.uniform(.6,.9),'fernhewn');q['node']='logs';q['U']=(V(.53,.50)+(q['U']-q['U'].mean(0))*.12).astype('f4');L.append(move(q,rot('y',R.uniform(0,6)),(x,.02,z)))
     write_model('fern_logs',L)
 def tally_post():
     R=rnd(351);L=[];H=2.15
@@ -195,9 +216,22 @@ def sledge_runner():
         m,c=cutx(b0,lo,1,1.3);k=[q for q in c0 if q['P'][:,0].min()>lo+.25 and(hi is None or q['P'][:,0].max()<hi-.25)];spl=[(lo,-1)]
         if hi is not None:m,c2=cutx(m,hi,-1,2.1);c=c+c2;spl.append((hi,1))
         g=[m]+k+c
-        for x,sg in spl:# torn fibres
-            for i in range(26):
-                z,y=R.uniform(1.34,1.84),R.uniform(.50,.94);l=R.uniform(.14,.46);p=V(x-sg*.16,y,z);d=V(sg,R.normal()*.10,R.normal()*.10);g.append(tube('beam','timber',np.array([p,p+d*l*.6+V(0,R.normal()*.01,0),p+d*(l+.14)]),np.array([.036,.024,.002])*R.uniform(.7,1.3),K=5,turn=1.,col=V(1.2,1.06,.86)*R.uniform(.85,1.1)))
+        for x,sg in spl:# it gave way under the load: torn open from below, long splinters of the fresh wood, old grey skin on the outermost, short and crushed at the top
+            z0,z1,y0,y1=1.335,1.845,.47,.95;nz,ny=7,6;ey=np.linspace(y0,y1,ny+1);ez=np.linspace(z0,z1,nz+1);ey[1:-1]+=R.normal(size=ny-1)*.010;ez[1:-1]+=R.normal(size=nz-1)*.012
+            for j in range(ny):
+                for i in range(nz):
+                    v=(j+.5)/ny;e=i in(0,nz-1) or j in(0,ny-1);ln=((.62-.50*v if sg>0 else .16+.44*v)*R.uniform(.45,1.35)+.05)*(R.choice([.12,.3,.55]) if j==ny-1 or i in(0,nz-1) else 1.);a0=V(x-sg*.34,0,0);c=V(0,(ey[j]+ey[j+1])/2,(ez[i]+ez[i+1])/2);h,w=(ey[j+1]-ey[j])*.54,(ez[i+1]-ez[i])*.54;tw=R.normal()*.05;dr=V(0,R.normal()*.05-.03*(v<.3),R.normal()*.05);rows=[];ks=(0,.45,.72,.9,1.);ta=(1,1,.86,.55,.10);sl=R.uniform(-.8,.8,2)
+                    for k,f in zip(ks,ta):
+                        m=a0+c+V(sg*(.34+ln)*k,0,0)+dr*(k**3);rows.append([m+V(0,(h*p_*(f if k>.5 else 1)+h*(1-f)*sl[0]),(w*q_*(f**.6)+w*(1-f**.6)*sl[1])) for p_,q_ in((-1,-1),(1,-1),(1,1),(-1,1))])
+                    G=np.array(rows);F_=[]
+                    for a_ in range(4):
+                        for k in range(3+1):
+                            q=[G[k,a_],G[k,(a_+1)%4],G[k+1,(a_+1)%4],G[k+1,a_]];nn=unit(np.cross(q[1]-q[0],q[3]-q[0]));cc=(G[k].mean(0)+G[k+1].mean(0))/2;nn=nn*np.sign(nn@(np.mean(q,0)-cc)+1e-12);F_.append((q,nn,a_))
+                    out_=(j==0,i==0,j==ny-1,i==nz-1);side=(3,0,1,2);o=R.random(2)
+                    for q,nn,a_ in F_:
+                        old={0:i==0,1:j==ny-1,2:i==nz-1,3:j==0}[a_];q=np.array(q);g.append(part('beam','timber' if old else 'torn',q,np.broadcast_to(nn,(4,3)),np.stack([q[:,0]/.55+o[0],(q[:,1]+q[:,2])/.55+a_*.3+o[1]],1),[(0,1,2),(0,2,3)],(.62 if old else R.uniform(.88,1.15))))
+            for i in range(9):# slivers that lifted out of its back
+                z=R.uniform(z0+.05,z1-.05);l=R.uniform(.35,.8);b_=x-sg*R.uniform(.25,.55);P=spline([(b_,y1-.03,z),(b_+sg*l*.5,y1+.0+R.random()*.02,z+R.normal()*.02),(b_+sg*l,y1+R.uniform(.05,.16),z+R.normal()*.05)],.12);g.append(tube('beam','torn',P,np.linspace(.030,.004,len(P)),K=5,turn=1.,col=R.uniform(.85,1.1)))
         o=V((lo+(hi or 5.4))/2,.45,1.6)
         for q in g:q['P']=(q['P']-o).astype('f4')
         for q in g:L.append(move(q,M,V(*at)+(V(2.0,.05,-.1) if hi is None else V(-.75,.06,.55)),.62 if 0 else (.62,.62,.62)))
