@@ -68,7 +68,7 @@ export class Foreman extends Great{
   let best=null;for(const q of[-1,-.6,-.3,0,.3,.6,1]){const E={x:D.x,z:D.z,yaw:D.yaw,k:q*most};let free=0;for(;free<10;free+=1.25){const P=[[SLEDGE.l+.3+free,1.2],[SLEDGE.l+.3+free,-1.2]];const r=this.lead;if(r>=0)P.push([this.reach(r)+.5+free,1.15],[this.reach(r)+.5+free,-1.15]);let ok=true;for(const [s,u] of P){const [x,z]=this.ahead(s,u,E);if(!H.stands(x,z,.35)){ok=false;break}}if(ok){const [x,z]=this.ahead(free+1.5,0,E),r1=hyp(x-cx,z-cz);if(r1>Y&&r1>hyp(D.x-cx,D.z-cz)+.1)ok=false}if(!ok)break}
    const v=Math.min(free,8.75)-Math.abs(q*most-want)*24;if(!best||v>best.v)best={v,k:q*most,free}}
   return best}
- drives(dt,h){const D=this.D,f=this.f,S=f.state,G=FOREMAN.sledge;D.drag=0;if(this.phase)return;if(S==='strike'&&f.move==='run')return;
+ drives(dt,h){const D=this.D,f=this.f,S=f.state,G=FOREMAN.sledge;if(this.phase)return;if(S==='strike'&&f.move==='run')return;
   let want=0,k=D.k;if(S==='hunt'&&!this.homing&&!h.out&&!this.alive.some(q=>q.iced)){if((this.go_-=dt)<=0){this.go_=.22;this.way=this.steers(h)}const w=this.way;if(w.free<1.3){/* nowhere to go: they haul it round by the nose */const o=turn(Math.atan2(this.yard[0]-D.x,this.yard[1]-D.z),D.yaw);this.round_??=o<0?-1:1;k=0;if(D.v<.3){D.yaw+=this.round_*.34*dt;D.drag=.5}}else{this.round_=undefined;want=G.v;k=w.k}}
   D.v+=cl(want-D.v,-9*dt,2.4*dt);D.k+=cl(k-D.k,-.2*dt,.2*dt);if(D.v>.01){D.yaw+=D.k*D.v*dt;D.x+=Math.sin(D.yaw)*D.v*dt;D.z+=Math.cos(D.yaw)*D.v*dt;D.drag=D.v}}
  // on foot: he comes no farther than the chain, and in the end the sledge comes after him
@@ -116,7 +116,7 @@ export class Foreman extends Great{
  over(more=0){super.over(more);this.f.cool=Math.max(more,this.W.cool[this.phase])}
  // another's word for the same: nobody moves a boss by a blow
  seized(){return false}
- step(dt){const f=this.f,h=this.H.hero();this.dt_=dt;super.step(dt);if(f.dead){this.crew(dt,h);return}
+ step(dt){const f=this.f,h=this.H.hero();this.dt_=dt;/* before all else: the blows say in super.step() how hard it grinds */this.D.drag=0;super.step(dt);if(f.dead){this.crew(dt,h);return}
   if(f.state==='wind'){if(f.move==='round'){/* the chain comes tight, the sledge turns on the spot until it lies across it */const k=f.st/this.T,r=mix(this.r0,6,ss((k-.22)/.6)),y=this.a0+this.side*Math.PI/2;this.carry(this.a0,r,this.yaw0+turn(y,this.yaw0)*ss((k-.18)/.62));this.D.drag=k>.18&&k<.84?2.2:0}
    /* from far off he comes down upon the spot: two steps and the staff */if(f.move==='foot'&&this.spot&&f.st>this.T-.26)this.lunges(dt)}else if(f.state==='strike'&&f.move==='foot')this.lunges(dt);/* and into the staff he steps, as far as it is long */else if(f.state==='strike'&&f.move==='staff'&&this.phase){const was={x:f.x,z:f.z};f.x+=Math.sin(f.face)*3.8*dt;f.z+=Math.cos(f.face)*3.8*dt;this.H.keep(f,f.r*.8,was)}
   this.drives(dt,h);if(f.move==='takes'&&f.state==='strike'&&f.st>.25&&f.st<.6){const D=this.D,a=Math.atan2(f.x-D.x,f.z-D.z);if(hyp(f.x-D.x,f.z-D.z)>4.2){D.x+=Math.sin(a)*1.6*dt;D.z+=Math.cos(a)*1.6*dt}D.drag=1.6}

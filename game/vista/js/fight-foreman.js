@@ -43,7 +43,15 @@ export class Mind extends GreatMind{
  // the beams over the chips: two furrows, chips before the runners, the grinding
  grinds(dt){const D=this.m.D,g=this.fx?.g,v=D.drag;if(!g||!(dt>0))return;if(v>.15){const s=Math.sin(D.yaw),c=Math.cos(D.yaw),turns=this.f.move==='round';if(turns)floor?.lifts();else floor?.tracks(D.x,D.z,D.yaw,cl(.55+v/8));
    for(const k of[1,-1]){if(R()<dt*(3+v*3.2)){/* low, and gone behind it */const w=turns?pn()*2.4:2.3-R()*4,u=k*(turns?1.3:1),x=D.x+s*w+c*u,z=D.z+c*w-s*u,y=this.arena.y(x,z)??this.f.y;g.puff(x,y+.08,z,c*k*.9+pn()*.3-s*v*.1,.25+R()*.35,-s*k*.9+pn()*.3-c*v*.1,.55+R()*.45,.12+R()*.06+v*.02,.34,.3)}if(R()<dt*v*7){const x=D.x+s*(turns?pn()*2.4:2.5)+c*k,z=D.z+c*(turns?pn()*2.4:2.5)-s*k,y=this.arena.y(x,z)??this.f.y;g.bit(x+pn()*.2,y+.05,z+pn()*.2,c*k*1.5+s*v*.3+pn(),.6+R()*1.8,-s*k*1.5+c*v*.3+pn(),.35+R()*.4,.006+R()*.012,2,1)}}
+   if(v>3)this.tears(v,dt,turns);
    if(v>4)this.fx.cam.shake=Math.max(this.fx.cam.shake,.045*v*this.near(26));this.snd.drags?.(v,D.x,D.z,dt)}else floor?.lifts();floor?.step(dt);const l=this.body.chain;if(l.P)this.snd.chain?.(l.move,l.P[20].x,l.P[20].z,dt)}
+ // run or swung it tears the floor up. The dust is the place's own (gpu/sundial.js: lit by the sun, and it covers): a shade darker than the floor, out from under both beams, left behind in the furrows. Chips fly out of it, pale ones that catch the sun and dark ones. All of it is gone within a second and a half
+ tears(v,dt,turns){const D=this.m.D,g=this.fx.g,A=this.fx.world?.weather,h=cl(v/8),s=Math.sin(D.yaw),c=Math.cos(D.yaw),n=q=>{const w=q*dt*(.4+.6*h);return Math.floor(w)+(R()<w%1?1:0)},
+   at=(w,u)=>{const x=D.x+s*w+c*u,z=D.z+c*w-s*u;return[x,(this.arena.y(x,z)??this.f.y),z]};if(!A?.puff||!A.grain)return;
+  for(const k of[1,-1]){const e=turns?1.35:1.05;
+   for(let i=n(120);i--;){const[x,y,z]=at(2.2-R()*4.8,k*(e+R()*.3)),o=k*(.8+R()*1.7),b=-R()*.9;A.puff(x,y+.10,z,c*o*1.3+s*b,.45+R()*1.3,c*b-s*o*1.3,.42+R()*.42,.95+R()*.5,.97,-1/* stone */)}
+   for(let i=n(420);i--;){const[x,y,z]=at(turns?pn()*2.5:2.5-R()*3.4,k*(e+R()*.1)),o=k*(1+R()*3.2),f=(turns?.15:.35)*v*R();A.grain(x,y+.05,z,c*o+s*f,1.8+R()*3.4,c*f-s*o,.014+R()*R()*.042+(R()<.6?4:6)/* chips, pale or dark */)}
+   for(let i=n(60);i--;){const[x,y,z]=at(turns?pn()*2.5:2.5-R()*2,k*e),o=k*(1+R()*3),f=.35*v*R();g.bit(x,y+.06,z,c*o+s*f,1.4+R()*3.2,c*f-s*o,.35+R()*.4,.014+R()*.016,2.4,1)}}}
  // nothing of the lane's wave of sand here: the sledge does it itself
  sand(){const X=this.fx;for(const v of this.m.rings){X.pass({x:v.x,y:this.arena.y(v.x,v.z)??this.f.y,z:v.z,r0:v.was,r:v.at,k:1});this.wall(v)}}
  // the ring of his staff is chips, as high as a knee, and gone at once
