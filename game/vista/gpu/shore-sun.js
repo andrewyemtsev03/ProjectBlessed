@@ -7,9 +7,9 @@ const _c=new THREE.Vector3();
 const falls=(o,A)=>{if(o.kind==='many'||o.kind==='strip')return true;const b=o.kind==='own'?o.m.boundingSphere||o.m.geometry.boundingSphere:null,s=o.kind==='stiff'&&o.ball;if(!b&&!s)return true;const M=o.m.matrixWorld,e=A.elements,r=(b?b.radius:s[3])*M.getMaxScaleOnAxis()+2;if(b)_c.copy(b.center);else _c.set(s[0],s[1],s[2]);_c.applyMatrix4(M);
  return Math.abs(e[0]*_c.x+e[4]*_c.y+e[8]*_c.z+e[12])<1+r*Math.hypot(e[0],e[4],e[8])&&Math.abs(e[1]*_c.x+e[5]*_c.y+e[9]*_c.z+e[13])<1+r*Math.hypot(e[1],e[5],e[9])};
 export class Sun extends Court{
- constructor(world){super(world);this.box0=this.near;this.at=[1e9,1e9]}
+ constructor(world){super(world);this.box0=this.near;this.at=[1e9,1e9,0]}
  // the hero is there
- follow(p){const x=Math.round(p.x/LEAP)*LEAP,z=Math.round(p.z/LEAP)*LEAP;if(x===this.at[0]&&z===this.at[1])return;this.at=[x,z];const b=this.box0;this.near={min:[b.min[0]+x,b.min[1],b.min[2]+z],max:[b.max[0]+x,b.max[1],b.max[2]+z]};this.due=true;this.fit()}
+ follow(p){const x=Math.round(p.x/LEAP)*LEAP,z=Math.round(p.z/LEAP)*LEAP,/* up a stair as well (js/place-steps.js: climbs) */y=this.box0.climbs?Math.round(p.y/LEAP)*LEAP:0;if(x===this.at[0]&&z===this.at[1]&&y===this.at[2])return;this.at=[x,z,y];const b=this.box0;this.near={min:[b.min[0]+x,b.min[1]+y,b.min[2]+z],max:[b.max[0]+x,b.max[1]+y,b.max[2]+z]};this.due=true;this.fit()}
  fit(){const d=this.dir,m=new THREE.Matrix4().lookAt(d,new THREE.Vector3(),UP),V=m.clone().transpose(),a=this.box(this.near,V),b=this.box(this.far,V),z1=b.max.z+.5,z0=Math.min(a.min.z,b.min.z)-.5,w=a.max.x-a.min.x,h=a.max.y-a.min.y,N=this.N||4096;
   a.min.x=Math.round(a.min.x/w*N)*w/N;a.max.x=a.min.x+w;a.min.y=Math.round(a.min.y/h*N)*h/N;a.max.y=a.min.y+h;const mk=q=>{const P=new THREE.Matrix4().makeOrthographic(q.min.x,q.max.x,q.max.y,q.min.y,-z1,-z0,THREE.WebGPUCoordinateSystem);return P.multiply(V)};
   this.A=mk(a);this.B=mk(b);const F=frame,W=b.max.x-b.min.x,H=b.max.y-b.min.y;F.uMoonDir.value.copy(d);F.uMoonVP.value.copy(this.A);F.uMoonK.value.set(1/w,1/h,z1-z0);F.uSunF.value.set(w/W,h/H,(a.min.x-b.min.x)/W,(b.max.y-a.max.y)/H)}

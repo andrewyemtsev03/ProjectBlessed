@@ -14,6 +14,8 @@ export const PLACES={
  haulers:{name:'The Haulers',gpu:'./place-sundial.js',foe:true,packs:['hauler'],lone:[],gold:[0,0],anchors:{start:{position:[0,11],rotationY:3.1416},pack:[{id:'haulers',position:[-1,-7.5],radius:5.5}]}},
  quarryking:{name:'The Quarry King',gpu:'./place-sundial-king.js',foe:true,packs:[],lone:['quarryking'],gold:[0,0],anchors:{start:{position:[0,11],rotationY:3.1416},lone:[{id:'quarryking',position:[0,-3.5],rotationY:0}]}},
  shore:{name:'The Lost Shore',gpu:'./place-shore.js',packs:['dead'],lone:['wheel'],gold:[18,45]},
+ // the landing where the Hermit sleeps and the Black Breath begins (place-steps.js)
+ steps:{name:'The Drowned Steps',gpu:'./place-steps.js',packs:[],lone:['hermit'],gold:[18,45]},
  // the open country (world.html alone): its packs come and go with their ground, js/wild/packs.js
  wild:{name:'The open country',gpu:'./wild/place.js',packs:['hog'],lone:[],gold:[0,0]},
  // the trial ground: the red court of the Broken Wheels with stand-ins and anchors of its own. Nobody is led here but by the address
