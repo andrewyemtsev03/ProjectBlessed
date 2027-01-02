@@ -93,8 +93,23 @@ In a place: `kind:'foreman'` at a `lone` spot, the middle of the sledge; rotatio
 
 The great fight of the Drowned Steps (`?enemy=hermit`): `js/hermit-rules.js` (his fight, THE OWNER'S NUMBERS on top, ours marked "proposal"), `fight-hermit.js` (marks, targets, water, grit, tide), `hermit.js` (crab and stone: no clips, every foot is set down by code), `hermit-snd.js` (all borrowed; what is wanted stands there), `roam-hermit.js`, `place-sundial-hermit.js` (trial landing), `gpu/landing-water.js` with `gpu/wgsl/hermit-water.wgsl` (the sea on the trial landing; it reads the shore's textures and waves and changes none of its files).
 
-**What a place must answer.** `place.slab(x,z)`: true where a slab lies, false on sand. `place.depth(x,z)`: metres of water there just now, 0 where it is dry. `place.setTide(v)`: the fight calls it every step, v 0 (out) to 1 (in). Optional: `place.mouth(open)` when he dies. The game works on a COPY of what `build()` returns, so a function that reads `place.tide` from its own object sees the old value: keep the tide in an object of your own, as the trial landing does. Optional for the white water of the Wave: `world.own.sea.surge(x,z,face,half,k,run)`.
+**What a place must answer.** `place.slab(x,z)`: true where a slab lies, false on sand. `place.depth(x,z)`: metres of water there just now, 0 where it is dry. `place.setTide(v)`: the fight calls it every step, v 0 (out) to 1 (in). Optional: `place.mouth(open)` when he dies. The game works on a COPY of what `build()` returns, so a function that reads `place.tide` from its own object sees the old value: keep the tide in an object of your own, as the trial landing does. The Wave brings its own water (`gpu/hermit-wave.js`, hung behind the place's `own.water`): it needs only `place.ground` and `place.depth`, and has no mark on the ground.
 
 In a place: `kind:'hermit'` at a `lone` spot, the point he sleeps on; rotationY is the way he looks. Level ground about 21 m round it without solids, slabs and sand mixed, somewhere to step up more than .45 m higher than the ground he stands on: there the hero is safe from the Wave. Leash 26 m.
 
-The stone, G and W = work folders: `1_shape.mjs guardian.glb G h9` (the original sculpt of the gate's guardian), `hermit/head.py G W`, `5_near.mjs W 32000 '[]'`, `6_bake.py W unwrap`, `6_bake.py W bake color|ao|rm|normal 2048 .16`, `hermit/headpaint.py W`, `FOE_DIR=world/foes 9_pack.mjs W 9000`. The crab, C: `hermit/crab.py shape C`, `5_near.mjs C 11500 '[]'`, `hermit/crab.py make C`, `FOE_DIR=world/foes 9_pack.mjs C 13000`. Look at him: `hermit/look.mjs part,part` (sleep wake walk claw jam shears roll heave tide wave split bare die).
+The stone, G and W = work folders: `1_shape.mjs guardian.glb G h9` (the original sculpt of the gate's guardian), `hermit/head.py G W`, `5_near.mjs W 32000 '[]'`, `6_bake.py W unwrap`, `6_bake.py W bake color|ao|rm|normal 2048 .16`, `hermit/headpaint.py W`, `FOE_DIR=world/foes 9_pack.mjs W 9000`. The crab, C: `hermit/crab.py shape C`, `5_near.mjs C 11500 '[]'`, `hermit/crab.py make C`, `FOE_DIR=world/foes 9_pack.mjs C 16000`. Look at him: `hermit/look.mjs part,part` (sleep wake walk claw jam shears roll heave tide wave split bare die).
+
+## The Ford crabs
+
+`?enemy=fordcrabs`. Built by the Hermit's way, no generation: two painted plates (`fordcrab/ref/`), every piece of shell blown up into a solid of its own.
+
+    python fordcrab/crab.py shape C
+    HERO_MODULES=.. node ../shore-foes/5_near.mjs C 4600 '[]'
+    python fordcrab/crab.py make C
+    HERO_MODULES=.. FOE_DIR=world/foes node ../shore-foes/9_pack.mjs C 3600
+
+14,310 triangles near, 3,246 far. No clips: `js/fordcrab.js` poses it every picture from what the rules say, `js/roam-fordcrab.js` has the rules with the owner's numbers on top, `js/fordcrab-snd.js` the (borrowed) sounds, `js/place-sundial-ford.js` the trial shallows. Look: `HERO_MODULES=.. node fordcrab/look.mjs near | sand | claws | last`.
+
+What a place gives: a pack anchor `kind:'fordcrab'` on sand under 0 to .4 m of water, radius 4 or more; the waterline (`anchors.water` or `place.water(x,z)`: they lie only where it says water, and follow him 6 m from it); `place.depth(x,z)` for the splashes.
+
+The Palm thieves are to be a coat on this body: other plates in `ref/`, the same `PIECES`, `kind` in `rest.json`, and a table of their own beside `NUMBERS`.
