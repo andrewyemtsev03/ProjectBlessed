@@ -10,7 +10,7 @@
    CHESTS: `chests` of a stretch: [{id, at: [x, z], yaw: degrees, after, gold, chance}], the hidden ones of every place one can roam (js/roam-chest.js), made when he first comes near one of them. after: whose kill opens it (the id of a lone one): until then it cannot be opened
    ROPE MEN have a sling and hook each (`lines`), which is brought in with its own man; some 12 m of even ground, and less than 14 m from a pack of Haulers the two wake as one watch */
 import {KINDS,ALONE} from '../roam-places.js';import {Lone,castLone} from '../roam-lone.js';import {stage} from '../fight-cast.js';import {kindOf} from '../roam.js';import {Chests} from '../roam-chest.js';import {STRETCHES,TILE} from './dress/plan.js';import {SHEET} from './dress/sheet.js';
-export const WHO={'Tusk hogs':'hog','Barn hogs':'barnhog','Haulers':'hauler','Rope men':'ropeman','The Quarry King':'quarryking','The Foreman':'foreman','Bough apes':'ape'},LOAD=220,COME=150,GO=190;
+export const WHO={'Tusk hogs':'hog','Barn hogs':'barnhog','Haulers':'hauler','Rope men':'ropeman','The Quarry King':'quarryking','The Foreman':'foreman','Bough apes':'ape','Ford crabs':'fordcrab'},LOAD=220,COME=150,GO=190;
 const rest=()=>new Promise(f=>requestAnimationFrame(f)),far=(a,b)=>Math.hypot(a.at[0]-b.at[0],a.at[1]-b.at[1]);
 const ALL=Object.values(SHEET).flatMap(s=>s.packs);
 export const GROUNDS=STRETCHES.flatMap(s=>{const L=(s.sheet||[]).flatMap(id=>SHEET[id].packs);return[...L,...ALL.filter(p=>s.packs?.[p.id]&&!L.includes(p))].map(p=>{const own=s.packs?.[p.id];return own===null?null:{id:p.id,kind:WHO[p.kind]||p.kind,at:p.at,r:p.r,size:p.count,...own}}).filter(Boolean)});
