@@ -42,7 +42,7 @@ def lock(T,bone,p0,o,d,l,r,z_,v_,fall):
  S.at['lock']=(int(20+np.clip(z_,0,1)*1800),int(20+np.clip(v_,0,1)*560),170,54);p0=np.array(p0,float);o=np.array(o,float);d=un(np.array(d,float));tube(T,S,[p0-o*.04,p0+d*l*.35+o*.030,p0+d*l*.72+o*.028+np.array([0,-fall*.35,0]),p0+d*l+np.array([0,-fall,0])+o*.012],np.array([.9,1.,.72,.06])*r,bone,'lock',3,.62)
 for i in range(700):
  z=R.uniform(-2.45,1.98);a=R.uniform(.25,np.pi*.98)*R.choice([1,-1])
- if abs(a)<1.30 and -2.2<z<.95 and R.rand()<.70:continue# the garden grows there
+ if abs(a)<1.78 and -2.3<z<1.10:continue# the garden grows there, and once it is off no single hairs may stand along its edge
  side=np.sin(abs(a));o=out_(z,a);o=o if o@(ring(z,np.array([a]))[0]*[1,1,0])>0 else -o;dn=np.array([0,-1.,0]);d=un(dn-o*(dn@o))*(.25+.9*side)+np.array([0,0,-1.])*(.95-.45*side)+o*(.10+.05*R.rand());under=max(0,-np.cos(a));l=R.uniform(.30,.55)*(1-.35*(z>1.1))*(1+.25*under);soft(lambda T:lock(T,'S1',ring(z,np.array([a]))[0],o,d,l,R.uniform(.030,.050),(z-Z0)/(Z1-Z0),abs(a)/np.pi*.9,l*(.10+.45*under+.20*side)))
 # ---- the head: small, gentle, far too small for the rest of it
 TH=np.eye(4);TH[2,3]=2.10-.10;rig(lambda:loft(M,S,'head',mH,'Head',1.08,.72,(.70,.70),30,16,side=1,at=TH))
